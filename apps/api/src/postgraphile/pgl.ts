@@ -5,6 +5,7 @@ import { PgSimplifyInflectionPreset } from '@graphile/simplify-inflection'
 import { ReasonableLimitsPlugin } from '@haathie/postgraphile-reasonable-limits'
 import { TargetedConditionsPlugin } from '@haathie/postgraphile-targeted-conditions'
 import { ArmorPlugin } from './plugins/ArmorPlugin.js'
+import { TokenLimitPlugin } from './plugins/TokenLimitPlugin.js'
 import { SmartTagsPlugin } from './plugins/SmartTagsPlugin.js'
 import { PgCubePlugin } from './plugins/PgCubePlugin.js'
 import { IdToNodeIdPlugin } from './plugins/IdToNodeIdPlugin.js'
@@ -30,11 +31,14 @@ import { env } from '../env.js'
 import { getApiConsumerFromRequestContext } from './requestContext.js'
 
 const IS_DEVELOPMENT = env.NODE_ENV === 'development'
+const EXECUTION_TIMEOUT_MS = 10_000
+export const MAX_REQUEST_LENGTH = 16_384
 
 const PGL_Preset: GraphileConfig.Preset = {
   extends: [PostGraphileAmberPreset, PgSimplifyInflectionPreset],
   plugins: [
     OTELPlugin,
+    TokenLimitPlugin,
     ArmorPlugin,
     PgCubePlugin,
     IdToNodeIdPlugin,
@@ -58,6 +62,10 @@ const PGL_Preset: GraphileConfig.Preset = {
   pgServices: [
     makePgService({
       connectionString: env.POSTGRES_CONNECTION_STRING,
+      poolConfig: {
+        // Grafast's execution timeout cannot cancel a running query
+        statement_timeout: EXECUTION_TIMEOUT_MS,
+      },
       schemas: ['public'],
     }),
   ],
@@ -67,7 +75,7 @@ const PGL_Preset: GraphileConfig.Preset = {
       /** Planning timeout in ms */
       planning: 500,
       /** Execution timeout in ms */
-      execution: 10_000,
+      execution: EXECUTION_TIMEOUT_MS,
     },
     context(requestContext, args) {
       return {
@@ -77,7 +85,7 @@ const PGL_Preset: GraphileConfig.Preset = {
     },
   },
   grafserv: {
-    maxRequestLength: 16_384, // 16KB
+    maxRequestLength: MAX_REQUEST_LENGTH,
     maskError(error) {
       Sentry.withScope((scope) => {
         scope.setContext('graphql_error', {
