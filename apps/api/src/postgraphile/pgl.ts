@@ -5,6 +5,7 @@ import { PgSimplifyInflectionPreset } from '@graphile/simplify-inflection'
 import { ReasonableLimitsPlugin } from '@haathie/postgraphile-reasonable-limits'
 import { TargetedConditionsPlugin } from '@haathie/postgraphile-targeted-conditions'
 import { ArmorPlugin } from './plugins/ArmorPlugin.js'
+import { TokenLimitPlugin } from './plugins/TokenLimitPlugin.js'
 import { SmartTagsPlugin } from './plugins/SmartTagsPlugin.js'
 import { PgCubePlugin } from './plugins/PgCubePlugin.js'
 import { IdToNodeIdPlugin } from './plugins/IdToNodeIdPlugin.js'
@@ -28,6 +29,7 @@ import { defaultMaskError } from 'postgraphile/grafserv'
 import { OTELPlugin } from '@haathie/postgraphile-otel'
 import { env } from '../env.js'
 import { getApiConsumerFromRequestContext } from './requestContext.js'
+import { EXECUTION_TIMEOUT_MS, MAX_REQUEST_BYTES } from './limits.js'
 
 const IS_DEVELOPMENT = env.NODE_ENV === 'development'
 
@@ -35,6 +37,7 @@ const PGL_Preset: GraphileConfig.Preset = {
   extends: [PostGraphileAmberPreset, PgSimplifyInflectionPreset],
   plugins: [
     OTELPlugin,
+    TokenLimitPlugin,
     ArmorPlugin,
     PgCubePlugin,
     IdToNodeIdPlugin,
@@ -58,6 +61,11 @@ const PGL_Preset: GraphileConfig.Preset = {
   pgServices: [
     makePgService({
       connectionString: env.POSTGRES_CONNECTION_STRING,
+      poolConfig: {
+        // PostgreSQL cancels slow queries itself. Grafast's execution timeout cannot
+        // stop a step that is already running. A startup parameter adds no round trips.
+        statement_timeout: EXECUTION_TIMEOUT_MS,
+      },
       schemas: ['public'],
     }),
   ],
@@ -67,7 +75,7 @@ const PGL_Preset: GraphileConfig.Preset = {
       /** Planning timeout in ms */
       planning: 500,
       /** Execution timeout in ms */
-      execution: 10_000,
+      execution: EXECUTION_TIMEOUT_MS,
     },
     context(requestContext, args) {
       return {
@@ -77,7 +85,8 @@ const PGL_Preset: GraphileConfig.Preset = {
     },
   },
   grafserv: {
-    maxRequestLength: 16_384, // 16KB
+    // Also enforced by the Koa body parser, which reads the body first.
+    maxRequestLength: MAX_REQUEST_BYTES,
     maskError(error) {
       Sentry.withScope((scope) => {
         scope.setContext('graphql_error', {

@@ -2,10 +2,10 @@ import './utils/sentry.js'
 import './utils/environment.js'
 import * as Sentry from '@sentry/node'
 
-import bodyParser from 'koa-bodyparser'
 import Koa from 'koa'
 import { grafserv } from 'postgraphile/grafserv/koa/v2'
 import { eventOutboxRelay } from './realtime/eventOutboxRelay.js'
+import { bodyParser } from './middleware/bodyParser.js'
 import { routeAccessMiddleware } from './middleware/routeAccess.js'
 import { pgl } from './postgraphile/pgl.js'
 import { initializeRealtimeSse, shutdownRealtimeSse } from './realtime/sse/sseService.js'
@@ -16,7 +16,7 @@ import { Redis } from './utils/redis.js'
 const koaApp = new Koa()
 Sentry.setupKoaErrorHandler(koaApp)
 
-koaApp.use(bodyParser())
+koaApp.use(bodyParser)
 koaApp.use(routeAccessMiddleware)
 
 const serv = pgl.createServ(grafserv)
