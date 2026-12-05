@@ -38,6 +38,7 @@
 - Use Drizzle for database access
 - Use `db.transaction()` for multi-step database writes
 - Keep app runtime instances process-local; do not share live Redis, BullMQ, or DB clients across apps
+- Comments explain why, never what. Do not restate what the code already says. "What" comments are allowed only on code that is very hard to read, or code that is not important to understand, such as dev tools and one-time scripts
 
 # Workflow
 
