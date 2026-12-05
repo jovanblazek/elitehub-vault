@@ -60,7 +60,7 @@ export const FactionStateConditionPlugins = FILTER_COLUMNS.flatMap((column) =>
           throw new Error("Missing pg resource 'factionStates'.")
         }
 
-        const arrayCodec = factionStatesResource.codec.attributes[column]?.codec
+        const arrayCodec = factionStatesResource.codec.attributes?.[column]?.codec
         const itemCodec = arrayCodec?.arrayOfCodec
         const itemType = itemCodec ? build.getGraphQLTypeByPgCodec(itemCodec, 'input') : null
 
