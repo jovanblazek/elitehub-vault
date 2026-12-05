@@ -29,9 +29,10 @@ import { defaultMaskError } from 'postgraphile/grafserv'
 import { OTELPlugin } from '@haathie/postgraphile-otel'
 import { env } from '../env.js'
 import { getApiConsumerFromRequestContext } from './requestContext.js'
-import { EXECUTION_TIMEOUT_MS, MAX_REQUEST_BYTES } from './limits.js'
 
 const IS_DEVELOPMENT = env.NODE_ENV === 'development'
+const EXECUTION_TIMEOUT_MS = 10_000
+export const MAX_REQUEST_LENGTH = 16_384
 
 const PGL_Preset: GraphileConfig.Preset = {
   extends: [PostGraphileAmberPreset, PgSimplifyInflectionPreset],
@@ -62,8 +63,7 @@ const PGL_Preset: GraphileConfig.Preset = {
     makePgService({
       connectionString: env.POSTGRES_CONNECTION_STRING,
       poolConfig: {
-        // PostgreSQL cancels slow queries itself. Grafast's execution timeout cannot
-        // stop a step that is already running. A startup parameter adds no round trips.
+        // Grafast's execution timeout cannot cancel a running query
         statement_timeout: EXECUTION_TIMEOUT_MS,
       },
       schemas: ['public'],
@@ -85,8 +85,7 @@ const PGL_Preset: GraphileConfig.Preset = {
     },
   },
   grafserv: {
-    // Also enforced by the Koa body parser, which reads the body first.
-    maxRequestLength: MAX_REQUEST_BYTES,
+    maxRequestLength: MAX_REQUEST_LENGTH,
     maskError(error) {
       Sentry.withScope((scope) => {
         scope.setContext('graphql_error', {

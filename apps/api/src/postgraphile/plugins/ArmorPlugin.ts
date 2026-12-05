@@ -11,6 +11,4 @@ const armor = new ApolloArmor({
 })
 const protection = armor.protect()
 
-// Only validation rules apply here. ApolloArmor's token limit is an Apollo plugin,
-// so TokenLimitPlugin enforces the token limit instead.
 export const ArmorPlugin = addValidationRules('ArmorPlugin', protection.validationRules)
