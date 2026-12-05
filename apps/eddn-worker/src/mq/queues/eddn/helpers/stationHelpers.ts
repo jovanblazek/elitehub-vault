@@ -25,6 +25,10 @@ import {
 import { prepareStationWritePayload } from './stationServices.js'
 import logger from '../../../../utils/logger.js'
 
+// The journal omits StationAllegiance for independent stations.
+// Unpopulated systems send an empty SystemAllegiance instead, so this default is station-only.
+const DEFAULT_STATION_ALLEGIANCE = 'Independent'
+
 /**
  * Checks if a station should be excluded based on its government type
  */
@@ -45,7 +49,7 @@ const buildStationDataFromLocation = (
   systemId,
   controllingFactionId,
   distanceFromStar: message.DistFromStarLS!, // Validated in hasRequiredStationData and later using zod
-  allegiance: mapAllegiance(message.StationAllegiance),
+  allegiance: mapAllegiance(message.StationAllegiance ?? DEFAULT_STATION_ALLEGIANCE),
   government: mapGovernment(message.StationGovernment),
   economy: mapEconomy(message.StationEconomy),
   economies: message.StationEconomies?.map((economy) => ({
@@ -69,7 +73,7 @@ const buildStationDataFromDocked = (
   systemId,
   controllingFactionId,
   distanceFromStar: message.DistFromStarLS,
-  allegiance: mapAllegiance(message.StationAllegiance),
+  allegiance: mapAllegiance(message.StationAllegiance ?? DEFAULT_STATION_ALLEGIANCE),
   government: mapGovernment(message.StationGovernment),
   economy: mapEconomy(message.StationEconomy),
   economies: message.StationEconomies?.map((economy) => ({
@@ -119,7 +123,7 @@ export const upsertStationFromLocation = async (
     {
       Name: message.StationFaction.Name,
       Government: message.StationGovernment ?? 'Unknown',
-      Allegiance: message.StationAllegiance ?? 'Independent',
+      Allegiance: message.StationAllegiance ?? DEFAULT_STATION_ALLEGIANCE,
     },
   ])
 
@@ -143,7 +147,7 @@ export const upsertStationFromDocked = async (
     {
       Name: message.StationFaction.Name,
       Government: message.StationGovernment,
-      Allegiance: message.StationAllegiance ?? 'Independent',
+      Allegiance: message.StationAllegiance ?? DEFAULT_STATION_ALLEGIANCE,
     },
   ])
 
