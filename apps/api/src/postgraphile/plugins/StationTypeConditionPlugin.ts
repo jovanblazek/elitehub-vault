@@ -45,7 +45,7 @@ export const StationTypeConditionPlugin = addPgTableCondition(
       throw new Error("Missing pg resource 'stations'.")
     }
 
-    const stationTypeCodec = stationsResource.codec.attributes.stationType?.codec
+    const stationTypeCodec = stationsResource.codec.attributes?.stationType?.codec
     const stationType = stationTypeCodec
       ? build.getGraphQLTypeByPgCodec(stationTypeCodec, 'input')
       : null

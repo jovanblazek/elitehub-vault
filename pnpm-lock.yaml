@@ -66,17 +66,17 @@ importers:
         specifier: 3.2.0
         version: 3.2.0(@envelop/core@5.6.0)(@escape.tech/graphql-armor-types@0.7.0)
       '@graphile/simplify-inflection':
-        specifier: 8.0.0
-        version: 8.0.0
+        specifier: 9.0.1
+        version: 9.0.1
       '@haathie/postgraphile-otel':
         specifier: 0.1.0
-        version: 0.1.0(postgraphile@5.0.3(ibaq6hdjq7fwr66wbulswqblwq))
+        version: 0.1.0(postgraphile@5.2.2(7qje7capksoggdbig7ceujgld4))
       '@haathie/postgraphile-reasonable-limits':
         specifier: 0.2.0
-        version: 0.2.0(postgraphile@5.0.3(ibaq6hdjq7fwr66wbulswqblwq))
+        version: 0.2.0(postgraphile@5.2.2(7qje7capksoggdbig7ceujgld4))
       '@haathie/postgraphile-targeted-conditions':
         specifier: 0.1.1
-        version: 0.1.1(postgraphile@5.0.3(ibaq6hdjq7fwr66wbulswqblwq))
+        version: 0.1.1(postgraphile@5.2.2(7qje7capksoggdbig7ceujgld4))
       '@sentry/node':
         specifier: 10.73.0
         version: 10.73.0(@opentelemetry/core@2.11.0(@opentelemetry/api@1.9.1))
@@ -102,8 +102,8 @@ importers:
         specifier: 8.23.0
         version: 8.23.0
       postgraphile:
-        specifier: 5.0.3
-        version: 5.0.3(ibaq6hdjq7fwr66wbulswqblwq)
+        specifier: 5.2.2
+        version: 5.2.2(7qje7capksoggdbig7ceujgld4)
       rate-limiter-flexible:
         specifier: 11.2.0
         version: 11.2.0
@@ -298,22 +298,22 @@ packages:
     resolution: {integrity: sha512-ooWCrlZP11i8GImSjTHYHLkvFDP48nS4+204nGb1RiX/WXYHmJA2III9/e2DWVabCESdW7hBAEzHRqUn9OUVvQ==}
     engines: {node: '>=0.1.90'}
 
-  '@dataplan/json@1.0.0':
-    resolution: {integrity: sha512-mSBzlhKTZWeXYq/j8U+8/9sVToeVQW4TYfTaEwZvE6fFHJTIzBK38dgOPTN+Vp/Wk7iiRT+GYd8RWE6aMFpNDg==}
+  '@dataplan/json@1.0.2':
+    resolution: {integrity: sha512-bk2joNsWI3AVI949RpER3VBr59p1c1d/AHeg4XxPSMQE5NYfkb7Vv8L3l4TaIivewE2heduj6Fi3U53tAvny7Q==}
     engines: {node: '>=22'}
     peerDependencies:
       grafast: ^1.0.0-rc.8
 
-  '@dataplan/pg@1.0.3':
-    resolution: {integrity: sha512-DdgPF+Mg8KntTAC5lW/4w34s74NLCgBgpbw3+PtBhi2QC66acD7noVWZAgzUx/ATouLE9gUiKqHnva89vcNEjA==}
+  '@dataplan/pg@1.2.2':
+    resolution: {integrity: sha512-6pWsWrc25USPhI3wbKOJauSxJST+XPzwRCifozez+56FBw7oLlyLG0rSLBpKHW9WKFIqTbtyXRe8+1SaeAxt0Q==}
     engines: {node: '>=22'}
     peerDependencies:
-      '@dataplan/json': ^1.0.0
-      grafast: ^1.0.2
+      '@dataplan/json': ^1.0.2
+      grafast: ^1.2.2
       graphile-config: ^1.0.0-rc.5
       graphql: ^16.9.0
       pg: ^8.7.1
-      pg-sql2: ^5.0.1
+      pg-sql2: ^5.0.2
     peerDependenciesMeta:
       pg:
         optional: true
@@ -854,12 +854,12 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@graphile/lru@5.0.0':
-    resolution: {integrity: sha512-NeRBDdUd/l4H284HrYL2/wNHv/FmW5stAMPFAiBZanLHwq9J3suZTtyN5CwTxUFA/vgqzu0B1/9XtIEaJYEKig==}
+  '@graphile/lru@5.0.1':
+    resolution: {integrity: sha512-qbAcza2wHgeFJgn0970mHCkgeMeYb8oqkciNZDunaULc5640cvGxqKEPhYTRpOE5zUgT9pZm+mAiyiu1hfyuHw==}
     engines: {node: '>=22'}
 
-  '@graphile/simplify-inflection@8.0.0':
-    resolution: {integrity: sha512-fzC4zz456Km8oZQMiBU03kgSRQxT+aS3sEdEQIcvkfdUhJKlIk81ll8UaxLLkl/WRb7TByNM1VfrY9mEa4w9kw==}
+  '@graphile/simplify-inflection@9.0.1':
+    resolution: {integrity: sha512-CS5dVUNSX7quc9K7S590+H4KZMJUwsrr4bAN62cX3bevYNXpobJpX8IFBh4KnXnXiL3YO9McQqIQYCNXSSscIg==}
 
   '@graphiql/plugin-doc-explorer@0.4.4':
     resolution: {integrity: sha512-N+AVh4KFjX8ooZUXj3jBPmz8rshXM0kIl+vV6TiyQgMZtGSpPohIn2NdSYc8ukRmZEfMzYT9gqLw4446SXz1lw==}
@@ -934,8 +934,8 @@ packages:
   '@internationalized/date@3.12.4':
     resolution: {integrity: sha512-M1dEn4c1U1HsSlaVR8upZtSqvXrTkHDfv18H01uCSJyjVLDxnBR38v/fMxecmlwXKR4i9HeZcmgQAPE6A+aGJQ==}
 
-  '@internationalized/number@3.6.9':
-    resolution: {integrity: sha512-GgWy2caO/+hV9sT/oCTWGHvbjmJMPT9kkXzoKRLnkEq7adghhR7UprhvY9sXrKfrp3NcDfhF6QQHXR1KfQbB8g==}
+  '@internationalized/number@3.6.10':
+    resolution: {integrity: sha512-3O/Lxb+GVotSWoHnDdAAMk1EZGvONa7hAKr+YCCMsSjpfbCg0Z7Yx1QrQueTCfJR+unaIBQ+yJqrN53WNPwyfA==}
 
   '@internationalized/string@3.2.10':
     resolution: {integrity: sha512-PDx6//vHSpRnHfxqMqto11zQvhsaU74O3mKv2F/0eicGZcl9NLjQmGlbHz/LsJh5tLKp4A4L7ZVTzN1/MmMTvA==}
@@ -1069,6 +1069,7 @@ packages:
   '@opentelemetry/sdk-trace-base@2.11.0':
     resolution: {integrity: sha512-H19x/TX/LZdqiYOjM7fqtSxwlplC5pgelavqbQdHbhdq0q/AI/TGkM2dfGuuynTXmJPeF2HoZVoPDu+TGoW78A==}
     engines: {node: ^18.19.0 || >=20.6.0}
+    deprecated: Use @opentelemetry/sdk-trace package
     peerDependencies:
       '@opentelemetry/api': '>=1.3.0 <1.10.0'
 
@@ -1214,11 +1215,14 @@ packages:
     resolution: {integrity: sha512-//0sR/cow/s4ICQaYoAobOl4aU8cjU6x/V24V7XkKotb9+O+3zySIYp146vpaobYHnxa4pZX8NkV54Z5AwbDKA==}
     engines: {node: '>=12'}
 
-  '@radix-ui/primitive@1.2.0':
-    resolution: {integrity: sha512-KABY+VMIRPJL+Vyzv/335FEhXXD/xDv8BMb1kl48/aXJZMH0LtHCTx5ga5RnxaEP3nZHtmTLf1P9vanmFX46bw==}
+  '@radix-ui/env-check@0.0.2':
+    resolution: {integrity: sha512-5eEzhiA55VIUnlnNZJHIzfeieB5+5h6+RBwaIaX+29S3GDO/eSEBI1vPFGH1xIOFGgxhzuiaWbvEPBiYZvqkQQ==}
 
-  '@radix-ui/react-arrow@1.1.17':
-    resolution: {integrity: sha512-67jjcVvxjXCCStnTW3Z+M7jmaFMuMR7M2JgpDzH4w7JSRrikmzhjfYgP/09ECb8n7whnsgh1ifJ+Ie96qEj+pQ==}
+  '@radix-ui/primitive@1.2.1':
+    resolution: {integrity: sha512-qvhGhQS6TNRAyaYT9nfZukkmGefcJm6zy37ODd1TERc1VKf3Lw8W9p8hTR6DhISzWcBlYAYeyYqudpBTHCcf+w==}
+
+  '@radix-ui/react-arrow@1.1.18':
+    resolution: {integrity: sha512-OzOUjPsdXXmOvnwzQzpOcKYS7hhB2WLNsC10lT4UIuWJpQBCTm3hZvwUOo9kzmW/lR1JZK5GxHmQyY5/+qhilg==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -1230,8 +1234,8 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@radix-ui/react-collection@1.2.0':
-    resolution: {integrity: sha512-+yiQzqcc7Sy7/5s0jrMCjpPRFB3538VNrXPWdTLZhE/SCfgEws4aI6lHWN/vvcnyhHndROWBzqmqB4QBrITZ9Q==}
+  '@radix-ui/react-collection@1.2.1':
+    resolution: {integrity: sha512-FQl4nWMLORoTV/5HHwRrzcjkKn7CRZUkp5a5mf3sRzI1CxSlSoz8yqoxEOvLbcCY+HhMFSu+pc3pOUz+bARuCA==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -1243,8 +1247,8 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@radix-ui/react-compose-refs@1.1.5':
-    resolution: {integrity: sha512-+48PbAAbq3didjJxa+OaWY2ZwgAKsNiRGyeHKszblZMQ+kcpd9pAaT11cMkGEie0vsOi3QdeTE6d5Fe3Gn61kA==}
+  '@radix-ui/react-compose-refs@1.1.6':
+    resolution: {integrity: sha512-FtYCMA62EkojLYUyZ8NbSNbnsCrcv5S65KAFSLEcl+5Np+dOgeaDzd3IeYPpl4VOEy88sLLj+uOi6gJnYBsp1Q==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
@@ -1252,8 +1256,8 @@ packages:
       '@types/react':
         optional: true
 
-  '@radix-ui/react-context@1.3.0':
-    resolution: {integrity: sha512-v5AYEocMISkbJ+1fTXzZpiFv7NRr3D2WiYbLIKf+FkmJ8VkP6d503eV2n34MFussHXY1pcoq3yfJiQH77dc4Mg==}
+  '@radix-ui/react-context@1.3.1':
+    resolution: {integrity: sha512-sl8so9aSh5OLy7C+v4OBAtAb4L1ZdFdGelEY4e3QwOF6zCIwioe+cS8Lbr/jU5dMTmItwXe/HQuoZl+PJvK6QA==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
@@ -1261,30 +1265,8 @@ packages:
       '@types/react':
         optional: true
 
-  '@radix-ui/react-dialog@1.3.1':
-    resolution: {integrity: sha512-+0E4qvVTwjAWra9sEhJ+9BTsvHE00zkUuNw1VGh7S+Gc13dfYk+S1PVQdchWDj+XYHhAai7Z7IpzXVDCGsDplg==}
-    peerDependencies:
-      '@types/react': '*'
-      '@types/react-dom': '*'
-      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-      '@types/react-dom':
-        optional: true
-
-  '@radix-ui/react-direction@1.2.0':
-    resolution: {integrity: sha512-FtRA52a/r+LKStFT+neLUm+8vSe7wbzkbQGGeU8ixFiwC8NU14Evoq9ATECqL3eGbcUzJR4fyfA4KkK/q6dfqg==}
-    peerDependencies:
-      '@types/react': '*'
-      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-
-  '@radix-ui/react-dismissable-layer@1.2.1':
-    resolution: {integrity: sha512-KIfDcAsx+oVylFZ4xryVKusJUrLLhTQmfnJW4kwk4Km5myvhHCrj04hnWWUC166+xD4DHdH8tQGylwYX1h6+Pg==}
+  '@radix-ui/react-dialog@1.3.2':
+    resolution: {integrity: sha512-P7sbVX38nlfQCg2flo2Szy0w6kOQ2mg5dT3IQLLhTDFwVInjar+e0vu6r/gXyp/AnOHSVCnHtQN+p0SXvQ8uow==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -1296,8 +1278,17 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@radix-ui/react-dropdown-menu@2.2.1':
-    resolution: {integrity: sha512-XsHcmYG2AcqnvTqrOXXWcMrhquEIlqucizuDH1MV/qMRW+DndpBCMvNeTRXOxqmG1H5j89M/+I0/34Zdd+zDcQ==}
+  '@radix-ui/react-direction@1.2.1':
+    resolution: {integrity: sha512-H4gUbUTFrZPVXgW1zUG3XasYO3L4gdyD5dgwARsinuo8kVUPOna6G8aGZBdfwJl4sq64Ncfans0PP69muLg5JQ==}
+    peerDependencies:
+      '@types/react': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
+  '@radix-ui/react-dismissable-layer@1.2.2':
+    resolution: {integrity: sha512-IwUx+CCfd8+WDlbeT6iEV+zUjYMLF+yB968N6PZHPjxYSwcT5c/zpRTXfe2sT7tx+puWfwH+q5+j2L7MecGh+w==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -1309,17 +1300,8 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@radix-ui/react-focus-guards@1.2.0':
-    resolution: {integrity: sha512-MPm5R0iRGUDrDnPNxmLBkv+X7pN4XKzt+MbWJEuJQsH3NFH4omrbpXpucyYCCKTSt+na/ZxGhEWQrWTZ0285cA==}
-    peerDependencies:
-      '@types/react': '*'
-      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-
-  '@radix-ui/react-focus-scope@1.3.1':
-    resolution: {integrity: sha512-ugeMhbXt4y5S2T1GnIqbWDKEN962PDwnX1fN0eKOOgf5f63Dh2mn8F1FUySlgW0iF6GiVsRF32DzuDIWTUyQJg==}
+  '@radix-ui/react-dropdown-menu@2.2.2':
+    resolution: {integrity: sha512-vCDqKjswUwC1FrPpkUicGztaZYVYEm4xGWrf8GzLlSmEqsv3Te2KXag7ji9u0LIrO9swkhmnlQKdQSIYE90N8w==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -1331,8 +1313,8 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@radix-ui/react-id@1.1.4':
-    resolution: {integrity: sha512-TMQp2llA+RYn7JcjnrMnz7wN4pcVttPZnRZo52PLQsoLVKzNlVwUeHmfePgTgRluXFvlD3GD5g5MOVVTJCO0qA==}
+  '@radix-ui/react-focus-guards@1.2.1':
+    resolution: {integrity: sha512-wHJeQYs2Mj6eFjPjhRfwdXpPKri7L/sswF3MUaG+b4a2vyKSmLDx1BUxoY2RWX3c1pC8LkRI5Me1FlzvLTeZbQ==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
@@ -1340,21 +1322,8 @@ packages:
       '@types/react':
         optional: true
 
-  '@radix-ui/react-menu@2.2.1':
-    resolution: {integrity: sha512-G34BsU90SBj5foYpz8pQqq/Q0Dlfyyl6KitWEfRwXC0QvfwhWNAwS49DWP2+rRJ0iwv20Z2Qx7Sk+T03bGo5JA==}
-    peerDependencies:
-      '@types/react': '*'
-      '@types/react-dom': '*'
-      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-      '@types/react-dom':
-        optional: true
-
-  '@radix-ui/react-popper@1.4.0':
-    resolution: {integrity: sha512-yCWRvLeGv9Pz3+efwHqGPp70mZ56r3kfIgQVF56Oj2aAa4uP/Tb+IE59wNcc+758rctqbCKx4LbK8II/r7Bn0Q==}
+  '@radix-ui/react-focus-scope@1.3.2':
+    resolution: {integrity: sha512-HomUhP0f2HbU90iqNq67b9911RupcesgymBObbtcbu2l7NoZELHcfcw4DTk3qU7lpTFIYB9M24qGxBywOwY/4g==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -1366,8 +1335,17 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@radix-ui/react-portal@1.2.0':
-    resolution: {integrity: sha512-StX7xXnaRU41VvFtMm9zlhVGz8XF6GmWWTXftkQaY+tqVkbs/R9UmAp5mLzHHapk5hM9RMZQvO/3usyIP/g42g==}
+  '@radix-ui/react-id@1.1.5':
+    resolution: {integrity: sha512-BJKoH8TUAViemawpe7/YHAuG2fNXRnrBje/NX+wKkr91KA7sellVSF4YFAdHvbVimVlAlTqgC+x84tXhXzx+BA==}
+    peerDependencies:
+      '@types/react': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
+  '@radix-ui/react-menu@2.2.2':
+    resolution: {integrity: sha512-I/hpWlsxNCggQoBGyUlXiB15V3JziqM3/DF8vK24cGWWpfyIy1mzXaAQIoy2N0tYzP4WK2PlNs36wCcveKkXRw==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -1379,8 +1357,8 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@radix-ui/react-presence@1.1.11':
-    resolution: {integrity: sha512-Z7/atlkab36Z8hm+V8zYc79r0W+tiOB1o0tun1By94JyadkekLQmtEAnBSP9XKXBNQsStoStS4+gX10JpS5akA==}
+  '@radix-ui/react-popper@1.4.1':
+    resolution: {integrity: sha512-FWuNe9CnVN0KIfGZSqRdZX44D5my9zDEHiw73FcPJO94fef+k98GzMEwfP1pY0WpUJ85IProAwFUcJBp1PmV9w==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -1392,8 +1370,8 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@radix-ui/react-primitive@2.2.0':
-    resolution: {integrity: sha512-HCTSPMNqv55Qk0IX4geJbpyXazmqulcimwuyjxTkKi29v+QZbG2Zho9BnbBq4YS2PF+KlNb2CXoLz66uUmblkg==}
+  '@radix-ui/react-portal@1.2.1':
+    resolution: {integrity: sha512-kLJQ65JOdrIIWMMzf3L17Ai9fe0O6F9+W5Fz5jpX9Bt5sx2Te4DSZ1hwkjs9gzFynCUQp7PpJQMp/DHUX02VLw==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -1405,8 +1383,8 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@radix-ui/react-roving-focus@1.2.1':
-    resolution: {integrity: sha512-UwraORzVUeEPMclhO1p0vz0qI+TbdDLO9i+FiOqhJyHKwdpCRCck9yVEscUnAMIzCiuNoQa8D4A9bIpOPXGt6Q==}
+  '@radix-ui/react-presence@1.1.12':
+    resolution: {integrity: sha512-1TAmaWjt7MgRDWGKSm5Iw8mld7CxMeZV6cR0Btff5+Jc7elXcWZuiyHaljWNMMcIsoUIjeWnMY0pB9xZbMNMfg==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -1418,17 +1396,8 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@radix-ui/react-slot@1.5.0':
-    resolution: {integrity: sha512-tyYd9ddPXAysAbdbD9eYxgwpCSv6f3PncqVSNKQFSR5lcJVLz3cb/pANDoYrLiHBpXv7skortyUgGUWsYuPPFQ==}
-    peerDependencies:
-      '@types/react': '*'
-      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-
-  '@radix-ui/react-tooltip@1.4.1':
-    resolution: {integrity: sha512-NxLFGSFtZ78zVfcoOhTwR1xwqo5qx1Jh8Pw6FMZ9McCaqfRzz7/gIRahs2Oy5XlPgQ+8QkUcKbN5B0U44J/kCg==}
+  '@radix-ui/react-primitive@2.2.1':
+    resolution: {integrity: sha512-Sw+ipIMJ7xVkPaxzCUMklakKOMbxUIA1RCgVg4UhMnU9aRwBT78eevoRJAL9KwCC6wbuHcUu4Ay+nPsCwLYMoQ==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -1440,71 +1409,8 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@radix-ui/react-use-callback-ref@1.1.5':
-    resolution: {integrity: sha512-Y5GBf4NKeADoXI1geiMlMuMoURT3k9MizzzKhGb/m55H94aGigZ01PIpkvsO6lML13BA6XYAXSJ6gza7vTn5nw==}
-    peerDependencies:
-      '@types/react': '*'
-      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-
-  '@radix-ui/react-use-controllable-state@1.3.0':
-    resolution: {integrity: sha512-TAcBI7bw2ljYCbv4+zuTSd6zICu8pRt6SDN2vJ/Z06K2MXh6I9WYFe/A9ovlFDtR5HVHGm5iDxDoABm/++dbKg==}
-    peerDependencies:
-      '@types/react': '*'
-      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-
-  '@radix-ui/react-use-effect-event@0.0.5':
-    resolution: {integrity: sha512-7cshFL8HGS/7HEiHH+9kL9HBwp2sa9yX18Knwek6KYWmXwM7pegMgta2AXMQKI+rq3JnfSj9x8wYqFMTdG1Jgg==}
-    peerDependencies:
-      '@types/react': '*'
-      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-
-  '@radix-ui/react-use-is-hydrated@0.1.3':
-    resolution: {integrity: sha512-umO/aJ+82CpOnhDZUTbILCQf7kU/g0iv+oGs/Q8jw7IkhWBzaEP4sA268PhFAJTFetbwp3ICc6ktpI4TqtxcIw==}
-    peerDependencies:
-      '@types/react': '*'
-      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-
-  '@radix-ui/react-use-layout-effect@1.1.4':
-    resolution: {integrity: sha512-K20DkRkUwDnxEYMBPcg3Y6voLkEy5p5QQmszZgLngKKiC7dzBR/aEuK3w1qlx2JWDUNH6FluahYdgR3BP+QbYw==}
-    peerDependencies:
-      '@types/react': '*'
-      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-
-  '@radix-ui/react-use-rect@1.1.4':
-    resolution: {integrity: sha512-cSOCh6JlkmfjLyNcLiu2nB4v+nm+dkZ+Q5KHWk/soo4U7ZLiEQFKHK9/YmtBHjfCEaU43IBKQOc4/uJmCaiCTQ==}
-    peerDependencies:
-      '@types/react': '*'
-      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-
-  '@radix-ui/react-use-size@1.1.5':
-    resolution: {integrity: sha512-V1McDQkMGzgivwqdu7u96APs7oi0Jvj9LTzgq3WWrDZqxWdAqU9yZnZQqk5OizGFR8badUQwZsrlao7MOlWYOA==}
-    peerDependencies:
-      '@types/react': '*'
-      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-
-  '@radix-ui/react-visually-hidden@1.2.13':
-    resolution: {integrity: sha512-feijiN1oPk4rck4u9Dm9tsU4mT6Wp9oeEEhaz1WUEs1VuqLf8xzsFG+Qk+uWq6TnMH9O+WRECRg0NftyP9E4Fw==}
+  '@radix-ui/react-roving-focus@1.2.2':
+    resolution: {integrity: sha512-Igmd/PJBV5ylq5zJbxOQ09vtQDpWuWUu/VFDKxjhavg/yivNzGWnSi20Ip53YQBqZOjQ26KjdgQuWTTRSsfLEg==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -1516,8 +1422,106 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@radix-ui/rect@1.1.3':
-    resolution: {integrity: sha512-JtyZR+mqgBibTo8xea3B6ZRmzZiM/YeVBtUkas6zMuXjAlfIFIW2FgqeM9eLyvEaYX66vr6DJMK+4U6LV0KhNw==}
+  '@radix-ui/react-slot@1.5.1':
+    resolution: {integrity: sha512-En8Iba9ZpqaeYN/hNL9+KyuadNCfwTxwfuubEAuQd+F9/UA4SLegTKuPkLB39CreRdH9OqtBsduzb2R4TcMx7Q==}
+    peerDependencies:
+      '@types/react': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
+  '@radix-ui/react-tooltip@1.4.2':
+    resolution: {integrity: sha512-v2rD0rC/FLU5F6yp6kNjzWk63yEYXMTjFK+/Pv6O7Cd2BBJ9jauAz0ojGMq7mGtRqNqYKL0aBOIlQe6wNFbUJg==}
+    peerDependencies:
+      '@types/react': '*'
+      '@types/react-dom': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      '@types/react-dom':
+        optional: true
+
+  '@radix-ui/react-use-callback-ref@1.1.6':
+    resolution: {integrity: sha512-4MAQsd3gimaumJ2KfhJNOGzAgnrv1k2Imww5m0PsjK47eh7bAAnXM8GhP+dGLbKnpTK+jSqJWlS4VWRPQH29Hw==}
+    peerDependencies:
+      '@types/react': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
+  '@radix-ui/react-use-controllable-state@1.3.1':
+    resolution: {integrity: sha512-TP64CH8228fPvXk0HVh0OSm0IRyqNNh4vl4aNLZT7nO7sgiCSwPlkA5XbVRI9EGvcZJSGc5VulrMdJFjPUSkCg==}
+    peerDependencies:
+      '@types/react': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
+  '@radix-ui/react-use-effect-event@0.0.6':
+    resolution: {integrity: sha512-gPMwQFi5Nt+CawSORQ+wTDHl36dGpy7LHcts/FS7xSbFcDPBPoFRWduHtIVngydVAerxo4xeqtu2d05kDrDFng==}
+    peerDependencies:
+      '@types/react': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
+  '@radix-ui/react-use-is-hydrated@0.1.4':
+    resolution: {integrity: sha512-/YBw+N3MGOcnlLQaAaSdGd0WDGpWStwm8IXgY6TUBcm/oKR5zOzSrr5KPGQFfUZsRmylkdrOvLBpbw44wFbt8g==}
+    peerDependencies:
+      '@types/react': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
+  '@radix-ui/react-use-layout-effect@1.1.5':
+    resolution: {integrity: sha512-pcceu8i4sVNC6Ajc2b6WEAIFmKtD00oDiwqIuUyA0q3veVUMDUJs1UzPUkBklaK1ecR8Nbnb6QJNEPZFDjMJFA==}
+    peerDependencies:
+      '@types/react': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
+  '@radix-ui/react-use-rect@1.1.5':
+    resolution: {integrity: sha512-PU6qLQO7ervHERWHORhjxXrtSdX2g7Qt1Vb1SPc+u3d/XpVtKxcirpgav3Hhl5mZrPvE+VyN2QT8JrFfGNx0yA==}
+    peerDependencies:
+      '@types/react': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
+  '@radix-ui/react-use-size@1.1.6':
+    resolution: {integrity: sha512-wNSAEiqF3HzUQdzWKdU3dKLjEaaOfWZF1eKzmHlSum4P2+E4ZyZW1hOItfEZ9igUiTSP7UsrZ8AniouP/52iPg==}
+    peerDependencies:
+      '@types/react': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
+  '@radix-ui/react-visually-hidden@1.2.14':
+    resolution: {integrity: sha512-jIhHTreT5FjBpZgC7ztsA+ELdBATlCVIPSOp372JzvwFtJb63ozsU8ADJBJo8IVLE70vaFT6O0ywf2spbgWFTg==}
+    peerDependencies:
+      '@types/react': '*'
+      '@types/react-dom': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      '@types/react-dom':
+        optional: true
+
+  '@radix-ui/rect@1.1.4':
+    resolution: {integrity: sha512-1VHE+ydUhKgZZWzIi1cymaFyHNXDq4RKm3/0RFtXlUEp0m0V3M7bZohM4hQNk9EsybFJZRB0yj0q6zaD6x7u/A==}
 
   '@react-aria/focus@3.22.1':
     resolution: {integrity: sha512-CPxtkyrBi/HYY5P3lE/57sQ6qfa0lN8E55TOm89H0kNGv0lKt+/0zP7lWERzBjRr5IxBVrQX4gFEowBN52LPaA==}
@@ -1531,10 +1535,14 @@ packages:
       react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
       react-dom: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
 
-  '@react-types/shared@3.37.0':
-    resolution: {integrity: sha512-VNlZuifu4tHdxWPfHvoMfKsHA9kVTCGkduv5vKVTdinm8wHFJNhyVB5RzIMiRFj0q3RKoCbP68u2zaoBSiFueg==}
+  '@react-types/shared@3.37.1':
+    resolution: {integrity: sha512-DLNmpRSXx9+D9c76yvwSiGKvQhFSpC+jKpDW1Eb6MSB9iyNKYVYMFPhjV4vRV6s84hHxjx/CMhSVeg0Z8ql7NA==}
     peerDependencies:
+      '@types/react': ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
 
   '@rolldown/binding-android-arm-eabi@1.2.15':
     resolution: {integrity: sha512-aLcgK9gIJ3YRvrrtfSBbRa27F5WrpiTaPulnFpsHPxpUHgFlSgnU4854MHwoRGEBhfRJDWCS2WQ7lIjskE9Olw==}
@@ -1720,8 +1728,8 @@ packages:
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
-  '@swc/helpers@0.5.23':
-    resolution: {integrity: sha512-5lSsMOTXURePglDfvuAQUqkGek9Hg2kksOYay2m0+XR++b2NWYL/4sWyuvVBIs8oKnJaxkdi9whaL/sqN13afw==}
+  '@swc/helpers@0.5.24':
+    resolution: {integrity: sha512-6tcXo4kA8HgGO7AVmawB57RYi/piBPYVHVcO6dXjX+SZw8GoHmi262sp4v2Ha2kNP9Cx84qei27yT+fjS1lxgg==}
 
   '@t3-oss/env-core@0.13.11':
     resolution: {integrity: sha512-sM7GYY+KL7H/Hl0BE0inWfk3nRHZOLhmVn7sHGxaZt9FAR6KqREXAE+6TqKfiavfXmpRxO/OZ2QgKRd+oiBYRQ==}
@@ -1740,14 +1748,14 @@ packages:
       zod:
         optional: true
 
-  '@tanstack/react-virtual@3.14.22':
-    resolution: {integrity: sha512-zNiB9IF3prySTfAUrj9tPHjD/lonBYkfxrPP4v4ITUx+qwHajJR5cY/xirjvwc+KWkur10GX3TpsbKh7JkD8Lw==}
+  '@tanstack/react-virtual@3.14.32':
+    resolution: {integrity: sha512-ptjGbGvyEm8zhdO8gdqLIz7QsS6cbWy5TRd6mhmir+U64Ka8NHa1qb6s6DSe97y/2eaU7WOxTA64DiooomXDbw==}
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
-  '@tanstack/virtual-core@3.19.7':
-    resolution: {integrity: sha512-gxy5SvH0mFRJ0YujtrflB/1HAu9Wn1KGvL0bjZfQkYVVMsIpQiwcf1mR06/ViN4NjllUb4HNCjqE9FGwgTvMCQ==}
+  '@tanstack/virtual-core@3.19.17':
+    resolution: {integrity: sha512-oPqgWxdEaEVPdksi76yQ0IuLWA/mPv/ThES3pbTVicrnHOhDAYJMWOrigfPwgTZO0LrebMM/TEW8/VqZWpNCrw==}
 
   '@turbo/darwin-64@2.10.12':
     resolution: {integrity: sha512-9nKgKoF6ZOUsM+or0OtNf+TTJSfGvDNP7ZFv/ZGWVwOSCkumyctQiTeHwB4UNljHTnC41AqylgbunLDHoccNrA==}
@@ -1827,11 +1835,8 @@ packages:
   '@types/koa@3.0.3':
     resolution: {integrity: sha512-TdtNEJ7sYSrFQcVuS2ySsVqnq5EyE3oJbnfFJvkC9UtGP4Kpem5KE7r+ivHIbIAQAofSqnlB5D3vkfYO69TQpg==}
 
-  '@types/node@22.20.1':
-    resolution: {integrity: sha512-EANqOCF9QFyra+4pfxUcX9STKJpCLjMbObVzljIJomAWSnuSIEAvyzEU53GaajbXJEgdh0iEcPL+DGvpUd4k1Q==}
-
-  '@types/node@22.20.5':
-    resolution: {integrity: sha512-U2+DNr+wSjpsTS/wZGYHq7GcwfuSmKiKvoPvK22zwTlRhU91yOniN4qRR5KhIjvif7ysw/dz/hKmfDH0Ris4aA==}
+  '@types/node@22.20.7':
+    resolution: {integrity: sha512-F/Mcc4pD3YwXQCG50hb8BjB5RmrOere6hge7n2XHf0V8tpkZOVEjwYv9Ql7n0MpMn8Bv7+q12P9w6UHsBm0Sfw==}
 
   '@types/node@24.19.2':
     resolution: {integrity: sha512-93d49wCWJkCyN87MxLpNN6KXPCwFw7bVUg79mGUV1OS40JGWwVCr8n61DXCSqz7CV6/VfPkb7xec7uP2M+QHWQ==}
@@ -2147,6 +2152,7 @@ packages:
   cron-parser@4.9.0:
     resolution: {integrity: sha512-p0SaNjrHOnQeR8/VnfGbmg9te2kfyYSQ7Sc/j/6DtPL3JQvKxmjO9TSjNFpujqV3vEYYBvNNvXSxzyksBWAx1Q==}
     engines: {node: '>=12.0.0'}
+    deprecated: v4 is no longer maintained, upgrade to v5
 
   cross-spawn@7.0.6:
     resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
@@ -2474,8 +2480,8 @@ packages:
     resolution: {integrity: sha512-2kCCtc+JvcZ86IGAz3Z2Y0A1baIz9fL31pH/0S1IqZr9Iwnjq8izfPtrCyQKO6TLMPELLsQMre7VDqeIKCsHkA==}
     engines: {node: '>=18'}
 
-  follow-redirects@1.16.1:
-    resolution: {integrity: sha512-FNvFGzoMLWmE6Yj9spb/zjd7yiNCHiAW9/Tg9CXrQ8wuu32HtlJOwWO11OJafl5FfY3DxTdQ0vj42zU1kvv5jg==}
+  follow-redirects@1.16.3:
+    resolution: {integrity: sha512-toOSoqN6d51Wjf1aOFJYcoVv1aND9rj/CwjLU0Vz40oDuSpWDayCeKe4JpL5NL0WdFvoOOCI3BRo69HahjbR1A==}
     engines: {node: '>=4.0'}
     peerDependencies:
       debug: '*'
@@ -2565,8 +2571,8 @@ packages:
   graceful-fs@4.2.11:
     resolution: {integrity: sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ==}
 
-  grafast@1.0.2:
-    resolution: {integrity: sha512-E3PH6hfOfhlJxMmiBplWs3KDmJTIQr/iZ9hs4c73k3pLk9Tx2nSdVNBVIe7D1stejgPbyC6wRxLfXtJmDx2P7A==}
+  grafast@1.2.2:
+    resolution: {integrity: sha512-anQTPezGRhXoEzlwSdYjbpGwWjrbPfDSyHI0NrZStEifq5LECM0S/ThBE4dZ1Qwgb7UXnqH9UaxT7z/VdMaB9A==}
     engines: {node: '>=22'}
     peerDependencies:
       '@envelop/core': ^5.0.0
@@ -2575,14 +2581,14 @@ packages:
       '@envelop/core':
         optional: true
 
-  grafserv@1.0.0:
-    resolution: {integrity: sha512-9w0zwYSHS10DfHOAQhaCVvJnOFuk+YY+nZZqG0ZOqFbner3Zf4GvqfWlNETdmUQdB6dnISfGZCkIaSZt5R7wCQ==}
+  grafserv@1.0.4:
+    resolution: {integrity: sha512-zQs8zZb46QyUartjjILaSTwBjeWtX3yLHRtxg949VOb+V7yQ1HL940n6ar0zO+dHqxXRteBt7bBI6iwadL064w==}
     engines: {node: '>=22'}
     peerDependencies:
       '@envelop/core': ^5.0.0
       '@whatwg-node/server': ^0.9.64
       grafast: ^1.0.0-rc.8
-      graphile-config: ^1.0.0
+      graphile-config: ^1.1.3
       graphql: ^16.9.0
       h3: ^1.13.0
       hono: ^4.6.15
@@ -2599,8 +2605,8 @@ packages:
       ws:
         optional: true
 
-  graphile-build-pg@5.0.2:
-    resolution: {integrity: sha512-8vkg1x5UcooFogPCp+3EUt6qqWX8NG01gANoVFUk9yK2c8DW+aQaF37LAaa96r9JR4FE0yeO2zk6WvOOemk2dg==}
+  graphile-build-pg@5.2.2:
+    resolution: {integrity: sha512-EESaU2u7Jd+xSaXFk+ASrnRP9o8KxjoKfD5kUNiEbKc/pO0mMF//QlEERu49jD1KmtCDzTBc2GUCWU1w26g+oQ==}
     engines: {node: '>=22'}
     peerDependencies:
       '@dataplan/pg': ^1.0.0-rc.7
@@ -2615,20 +2621,20 @@ packages:
       pg:
         optional: true
 
-  graphile-build@5.0.2:
-    resolution: {integrity: sha512-ELhDDZ2Y3ZWmF+ZziEd9ytMxFnmBoCX4/1My2Jhifr1FUD9IzWFhzH2qAWKmTvDrIy7b6jc4SV23lWmTbiD3ZA==}
+  graphile-build@5.2.1:
+    resolution: {integrity: sha512-bHh2+fe6CuntyX4xNkUhmLtsuC47Ado4xpypBhGywWL05JvlTyfUaX4xB2ml+WT++PLaTIBBzjz6zVolPU+SSQ==}
     engines: {node: '>=22'}
     peerDependencies:
       grafast: ^1.0.0-rc.8
       graphile-config: ^1.0.0-rc.5
       graphql: ^16.9.0
 
-  graphile-config@1.0.1:
-    resolution: {integrity: sha512-sVdSWNmetW/WZKVQ0Dii2kCu0Le6X6qwuBRecWg575iOMjbZgxo+b4oVeSOTtR6NTKuLsMYQBkzSaeoAKOPB+A==}
+  graphile-config@1.1.3:
+    resolution: {integrity: sha512-qiwlxPHdEdaVKa4/khNmaHVgdsvLi/irWkUdzrxOdSwPLMJBmjqRrkLwWH4OM9ojLCgZPu1GJkxBnf8oEnRsdQ==}
     engines: {node: '>=22'}
 
-  graphile-utils@5.0.3:
-    resolution: {integrity: sha512-imT1voKDD6qGtlYVLfye9Wo33zgV8LzT7hPxF4SZMekx+iyEH8PmR4gWMqScMPfo69cL49zGwy+0hETAr9kXrg==}
+  graphile-utils@5.1.1:
+    resolution: {integrity: sha512-sSqY9eyIIqtCAIprrUO0RS6qmmQeOn1DswTd4Fc4y7Q8zXUlAtRHUMJ/zAubtRQd4cB5KvGSWlJU8vbv1Zktvw==}
     engines: {node: '>=22'}
     peerDependencies:
       '@dataplan/pg': ^1.0.0-rc.7
@@ -2655,8 +2661,8 @@ packages:
     peerDependencies:
       graphql: ^15.5.0 || ^16.0.0 || ^17.0.0
 
-  graphql-ws@6.4.1:
-    resolution: {integrity: sha512-a3MzY5u+tCHHwuyimzxMAHZQ6TY7bOpkQURtKXE5kKIkBdsZ2axlb7sLzMpzGFO4guhws9FyMVB1onyX58pO4w==}
+  graphql-ws@6.4.3:
+    resolution: {integrity: sha512-wdnv6+iQF0U3rPeaoCALqyFHLE7zansTAqBnsrbwyzgj/Iu0kaglAsA8k3nGDHu9AmeGOQI3uH6C+ojz3DO9AA==}
     engines: {node: '>=20'}
     peerDependencies:
       '@fastify/websocket': ^10 || ^11
@@ -3178,6 +3184,7 @@ packages:
 
   node-abort-controller@3.1.1:
     resolution: {integrity: sha512-AGK2yQKIjRuqnc6VkX2Xj5d+QW8xZ87pa1UK6yA6ouUyuxfHuMP6umE5QK7UmTeOAymo+Zx1Fxiuw9rVx8taHQ==}
+    deprecated: This package is no longer needed on supported Node.js versions. Node.js 16+ includes AbortController and AbortSignal as built-in globals. All Node.js versions requiring this polyfill are end-of-life. Use the built-in globals instead.
 
   node-addon-api@8.9.2:
     resolution: {integrity: sha512-VijLXbi3UACN69I0JVXJsX4tjACjNoQDgv2gTF6sx2wWEi8tkSg2eX8p5gSIFi8z2+DL3oHmY6OyKce38SDolg==}
@@ -3423,8 +3430,8 @@ packages:
     resolution: {integrity: sha512-WCtabS6t3c8SkpDBUlb1kjOs7l66xsGdKpIPZsg4wR+B3+u9UAum2odSsF9tnvxg80h4ZxLWMy4pRjOsFIqQpw==}
     engines: {node: '>=4.0.0'}
 
-  pg-introspection@1.0.1:
-    resolution: {integrity: sha512-HwxpCEWygpRPfvFf7IVtEPchtjl1Fw0TxzCYXJIQdTEFio/AcGnp2XI5x+LpowbyEa3XgB9L5gvw2D0Jqji4eA==}
+  pg-introspection@1.0.2:
+    resolution: {integrity: sha512-wI/qb/UkAlzTsNV9brtE44lOGPdFg7G4eOQ9WLizg+Fcpacl4FfZmD0nTg+kKH+0Ab9QFmQfHGzwVuGWsIWpPg==}
     engines: {node: '>=22'}
 
   pg-pool@3.14.0:
@@ -3435,8 +3442,8 @@ packages:
   pg-protocol@1.16.0:
     resolution: {integrity: sha512-sILXutLVjCLjcDuOmvhX5e2Z4cS5qG/6Bu3VkpFwdf/633ElGLpEh9bgmuI5I4sqKqkifQiGyiCcx1HdtrK7tg==}
 
-  pg-sql2@5.0.1:
-    resolution: {integrity: sha512-DdOZNUBhuBuGcq3UgUNsYE9FPdPzw9YA1K/WQxutNhC17DA/CImapyamv6lliVvdAVNZ+CWB1z+p7SmSJmkezw==}
+  pg-sql2@5.0.2:
+    resolution: {integrity: sha512-wbJDMnqnnSM4l1dviXS9oit5wyenRZhHCRKLgjmg2dltoPxKaoomqQKJB6wlTkd1d75VZsovtB1T5VigiHY8uA==}
     engines: {node: '>=22'}
 
   pg-types@2.2.0:
@@ -3500,23 +3507,23 @@ packages:
     resolution: {integrity: sha512-YUbWYCgErwnMAVkjUnYa+KlMBzGpHwiIt/DE7f0G33AuX2LH9UcTk6KgWxd3zRU+pN3u/C+Xl3EnMLM4Hea7Sg==}
     engines: {node: ^10 || ^12 || >=14}
 
-  postgraphile@5.0.3:
-    resolution: {integrity: sha512-gO8xOusrIykV65V1rmkqnUz3ZjDU+1y09uWruUshP+t811JFsEZsE7d3UJNjAxgrBcndU0CzgmEWCbvbD3kehA==}
+  postgraphile@5.2.2:
+    resolution: {integrity: sha512-MUJsjeeMZuaWYOzPmm+JZZ4Xx9SXIO/j2dUT0hTLzVM7SfOhY4AHVefRiTQTBI20mYg6eKUK8a4A6FwRyKVTEg==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
-      '@dataplan/json': ^1.0.0
-      '@dataplan/pg': ^1.0.3
+      '@dataplan/json': ^1.0.2
+      '@dataplan/pg': ^1.2.2
       '@envelop/core': ^5.0.0
-      grafast: ^1.0.2
-      grafserv: ^1.0.0
-      graphile-build: ^5.0.2
-      graphile-build-pg: ^5.0.2
-      graphile-config: ^1.0.1
+      grafast: ^1.2.2
+      grafserv: ^1.0.4
+      graphile-build: ^5.2.1
+      graphile-build-pg: ^5.2.2
+      graphile-config: ^1.1.3
       graphql: ^16.9.0
       pg: ^8.7.1
-      pg-sql2: ^5.0.1
-      tamedevil: ^0.1.1
+      pg-sql2: ^5.0.2
+      tamedevil: ^0.1.2
     peerDependenciesMeta:
       '@envelop/core':
         optional: true
@@ -3543,11 +3550,6 @@ packages:
 
   postgres-range@1.1.4:
     resolution: {integrity: sha512-i/hbxIE9803Alj/6ytL7UHQxRvZkI9O4Sy+J3HGc4F4oo/2eQAjTSNJ0bfxyse3bH0nuVesCk+3IRLaMtG3H6w==}
-
-  prettier@3.9.10:
-    resolution: {integrity: sha512-skGHTH1Yb9QvaTC4hWnRTzEYtCpApF0UMBPz+t/0ZPzP8ihefo/btKd+QA7pUE0fEwA1SbS/NmhyEcstdXOIdA==}
-    engines: {node: '>=14'}
-    hasBin: true
 
   prettier@3.9.6:
     resolution: {integrity: sha512-OpN0zzVdiaiAhxpuuj5efpIS4sY9j7bY6uR5mnj5yPzGkdkjNKSJeUThPb60Jw29QuAZgA4o+/iB49kFiaBX6g==}
@@ -3601,11 +3603,15 @@ packages:
     resolution: {integrity: sha512-y3bGgqKj3QBdxLbLkomlohkvsA8gdAiUQlSBJnBhfn+BPxg4bc62d8TcBW15wavDfgexCgccckhcZvywyQYPOw==}
     hasBin: true
 
-  react-aria@3.53.1:
-    resolution: {integrity: sha512-dikisyOjJd3D2fFrIDWmVWzqiLz5B86GzZv1zxs7xI4dVc0JIz/1Wa52I20gYvVL2WXeFXlygYsle/QcOMhtcg==}
+  react-aria@3.54.0:
+    resolution: {integrity: sha512-i87UGNJbmto2Zz2ZNxWqnU1ajuR33K4FixxaYGl/BbkluBlllj0xRhz4S6F0+N5846NTbONquF0OytIaBeGQJA==}
     peerDependencies:
+      '@types/react': ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
       react-dom: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
 
   react-compiler-runtime@19.1.0-rc.1:
     resolution: {integrity: sha512-wCt6g+cRh8g32QT18/9blfQHywGjYu+4FlEc3CW1mx3pPxYzZZl1y+VtqxRgnKKBCFLIGUYxog4j4rs5YS86hw==}
@@ -3617,10 +3623,10 @@ packages:
     peerDependencies:
       react: ^17.0.0 || ^18.0.0 || ^19.0.0 || ^0.0.0-experimental
 
-  react-dom@19.2.6:
-    resolution: {integrity: sha512-0prMI+hvBbPjsWnxDLxlCGyM8PN6UuWjEUCYmZhO67xIV9Xasa/r/vDnq+Xyq4Lo27g8QSbO5YzARu0D1Sps3g==}
+  react-dom@19.3.1:
+    resolution: {integrity: sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==}
     peerDependencies:
-      react: ^19.2.6
+      react: ^19.3.1
 
   react-remove-scroll-bar@2.3.8:
     resolution: {integrity: sha512-9r+yi9+mgU33AKcj6IbT9oRCO78WriSj6t/cF8DWBZJ9aOGPOTEDvdUDz1FwKim7QXWwmHqtdHnRJfhAxEG46Q==}
@@ -3642,10 +3648,14 @@ packages:
       '@types/react':
         optional: true
 
-  react-stately@3.51.0:
-    resolution: {integrity: sha512-YJcmkAXu2XOQP97hO/qz/cC3qv9kni3oVhwBlxWr358BHePJUpY15XwL3YSRMKxYt4EkslPqAz11JRirMfANGw==}
+  react-stately@3.52.0:
+    resolution: {integrity: sha512-Qubi31XB+08TlfpHY3H9U7SSGTOcCixvXcm2FsMhJzZdYgJDkVoEAOGPrVqgp+PX3Ohk2h3WWaTySX7HyhjW5Q==}
     peerDependencies:
+      '@types/react': ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
 
   react-style-singleton@2.2.3:
     resolution: {integrity: sha512-b6jSvxvVnyptAiLjbkWLE/lOnR4lfTtDAl+eUC7RZy+QQWc6wRzIV2CE6xBuMmDxc2qIihtDCZD5NPOFl7fRBQ==}
@@ -3657,8 +3667,8 @@ packages:
       '@types/react':
         optional: true
 
-  react@19.2.6:
-    resolution: {integrity: sha512-sfWGGfavi0xr8Pg0sVsyHMAOziVYKgPLNrS7ig+ivMNb3wbCBw3KxtflsGBAwD3gYQlE/AEZsTLgToRrSCjb0Q==}
+  react@19.3.1:
+    resolution: {integrity: sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==}
     engines: {node: '>=0.10.0'}
 
   read-package-up@11.0.0:
@@ -3726,8 +3736,8 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
-  ruru-types@2.0.0:
-    resolution: {integrity: sha512-7dBZHeU8Pnj0V+tLiPzr8RhpdsNuAwu5yhZqcolu6pzpItLG/LKKzN+gKAiCp17z6Lfpdu7bXs+9JS39PO+VxA==}
+  ruru-types@2.0.1:
+    resolution: {integrity: sha512-Mi3FcKQfS029D8BJ8CFpYZWOZXIGtLLisFaY8EMMoj4yQqL1BVzeob6It88a/OaBMkBhr45unyTRRA/iX8F5oQ==}
     engines: {node: '>=22'}
     peerDependencies:
       graphql: ^16.9.0
@@ -3739,8 +3749,8 @@ packages:
       react-dom:
         optional: true
 
-  ruru@2.0.2:
-    resolution: {integrity: sha512-WYTeVEdEcz9vZQCjXsH4wVlbRyv6lik4IjFtktk6xrkQR4dVmzJYQ3NpFkM1/+349v/RjRcZ6nB6mwyc83lNKA==}
+  ruru@2.0.4:
+    resolution: {integrity: sha512-LfGOd4mHJLn64ncHWIASjjztXwR3co18pOe9VQ7C9X4xUvDEz2YnDqFYDdQmHD0a8kHzMYVzhfy2zNNBMIuPQQ==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -3757,9 +3767,6 @@ packages:
   safe-buffer@5.1.2:
     resolution: {integrity: sha512-Gd2UZBJDkXlY7GbJxfsE8/nvKkUEU1G38c1siN6QP6a9PT9MmHB8GnpscSmMJSoF8LOIrt8ud/wPtojys4G6+g==}
 
-  safe-buffer@5.2.1:
-    resolution: {integrity: sha512-rp3So07KcdmmKbGvgaNxQSJr7bGVSVk5S9Eq1F+ppbRo70+YeaDxkw5Dd8NPN+GD6bjnYm2VuPuCXmpuYvmCXQ==}
-
   safe-stable-stringify@2.5.0:
     resolution: {integrity: sha512-b3rppTKm9T+PsVCBEOUR46GWI7fdOs00VKZ1+9c1EWDaDMvjQc6tUwuFyIprgGgTcWoVHSKrU8H31ZHA2e0RHA==}
     engines: {node: '>=10'}
@@ -3767,8 +3774,8 @@ packages:
   safer-buffer@2.1.2:
     resolution: {integrity: sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==}
 
-  scheduler@0.27.0:
-    resolution: {integrity: sha512-eNv+WrVbKu1f3vbYJT/xtiF5syA5HPIMtf9IgY/nKg0sWqzAUEvqY/xm7OcZc/qafLx/iO9FgOmeSAp4v5ti/Q==}
+  scheduler@0.28.0:
+    resolution: {integrity: sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==}
 
   secure-json-parse@4.1.0:
     resolution: {integrity: sha512-l4KnYfEyqYJxDwlNVyRfO2E4NTHfMKAWdUuA8J0yve2Dz/E/PdBepY03RvyJpssIpRFwJoCD55wA+mEDs6ByWA==}
@@ -3953,15 +3960,15 @@ packages:
     resolution: {integrity: sha512-zFObLMyZeEwzAoKCyu1B91U79K2t7ApXuQfo8OuxwXLDgcKxuwM+YvcbIhm6QWqz7mHUH1TVytR1PwVVjEuMig==}
     engines: {node: '>=14.18'}
 
-  tabbable@6.5.1:
-    resolution: {integrity: sha512-dMCuwDUY6Noz3zVKLefBC4wq+aJV20yc7vWmM7uTNGwtQSFF5kX7OUIUsxuVajz/bdt5Xqdah3/0NLjth+cM5A==}
+  tabbable@6.5.2:
+    resolution: {integrity: sha512-XgdnB1nGU6KU4VgMnZPaZCx7M1hBrLyEiZYau2G2gq9UT0d7d4FUBlNX7vvPlm/B1vk1PjrzJBx9Lbv4fsqS9g==}
 
   tagged-tag@1.0.0:
     resolution: {integrity: sha512-yEFYrVhod+hdNyx7g5Bnkkb0G6si8HJurOoOEgC8B/O0uXLHlaey/65KRv6cuWBNhBgHKAROVpc7QyYqE5gFng==}
     engines: {node: '>=20'}
 
-  tamedevil@0.1.1:
-    resolution: {integrity: sha512-YH5/T/FXUYrsfFSsCdLqJwUGAlbTBrK2V78dftXnOIgnOnM9aYBi3C+uUg9pevezjE2ENPyOxHqnXJrTG9WPFQ==}
+  tamedevil@0.1.2:
+    resolution: {integrity: sha512-joKUBEHa9USsF+L20Mkwsu3r5EHkmEb/pp8FxPhTRKsHgX/9lC8ESo20TkhL6bBmuw8HgQChnMGrQBa8efb/Rw==}
     engines: {node: '>=22'}
 
   temp-dir@3.0.0:
@@ -4254,8 +4261,8 @@ packages:
       jsdom:
         optional: true
 
-  vscode-languageserver-types@3.18.5:
-    resolution: {integrity: sha512-kPd6+JQNz3HMJvjKlqUxERSlZHAntl/aGpsk7ImwIh0ewDKDcjgAEyVSYciPiOJD3ftbK9IrfiqUeTZLSbCizw==}
+  vscode-languageserver-types@3.18.6:
+    resolution: {integrity: sha512-DEDtik4YupS+nOg4JxqJ2H5ec/m4tTD9a5mGcBVGYkQKZQo1AIF3ZToiP8+A0kUzyhyqX5dMnPDEnhtmzts7GA==}
 
   web-worker@1.5.0:
     resolution: {integrity: sha512-RiMReJrTAiA+mBjGONMnjVDP2u3p9R1vkcGz6gDIrOMT3oGuYwX2WRMYI9ipkphSuE5XKEhydbhNEJh4NY9mlw==}
@@ -4284,8 +4291,8 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  ws@8.21.3:
-    resolution: {integrity: sha512-201TZ/kPWxoPr/OKWjquZR1SWKXcvxdH+e1xrx89b3YbmzLMFCLfnaG1HFIgWzJOEWZ7MvpK++odZufgYR50Rw==}
+  ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -4339,8 +4346,8 @@ packages:
   zod@4.6.7:
     resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
-  zustand@5.0.16:
-    resolution: {integrity: sha512-Uv7e327ihlCfayfja3hDc0M64Upev1LWBKpRobdK4NyovDDPeeX4imWXc/wzC1yc6fkYPoAY/ncKVPAs2jrtQw==}
+  zustand@5.1.0:
+    resolution: {integrity: sha512-ciJZlP48M1PTQbVQq81CGVFxHTLpZNrFjKqwjtCU34AWuXTZT/jrF3p9+fI84Cf1eSCMLapxqBy/SNTfwOBuqA==}
     engines: {node: '>=12.20.0'}
     peerDependencies:
       '@types/react': '>=18.0.0'
@@ -4386,24 +4393,24 @@ snapshots:
   '@colors/colors@1.5.0':
     optional: true
 
-  '@dataplan/json@1.0.0(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))':
+  '@dataplan/json@1.0.2(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))':
     dependencies:
       chalk: 4.1.2
-      grafast: 1.0.2(@envelop/core@5.6.0)(graphql@16.14.2)
+      grafast: 1.2.2(@envelop/core@5.6.0)(graphql@16.14.2)
       tslib: 2.8.1
 
-  '@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2)))(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2)(pg-sql2@5.0.1)(pg@8.23.0)':
+  '@dataplan/pg@1.2.2(@dataplan/json@1.0.2(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2)))(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2)(pg-sql2@5.0.2)(pg@8.23.0)':
     dependencies:
-      '@dataplan/json': 1.0.0(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))
-      '@graphile/lru': 5.0.0
-      '@types/node': 22.20.5
+      '@dataplan/json': 1.0.2(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))
+      '@graphile/lru': 5.0.1
+      '@types/node': 22.20.7
       chalk: 4.1.2
       debug: 4.4.3
       eventemitter3: 5.0.4
-      grafast: 1.0.2(@envelop/core@5.6.0)(graphql@16.14.2)
-      graphile-config: 1.0.1
+      grafast: 1.2.2(@envelop/core@5.6.0)(graphql@16.14.2)
+      graphile-config: 1.1.3
       graphql: 16.14.2
-      pg-sql2: 5.0.1
+      pg-sql2: 5.0.2
       postgres-array: 3.0.4
       postgres-range: 1.1.4
       tslib: 2.8.1
@@ -4740,50 +4747,50 @@ snapshots:
       '@floating-ui/core': 1.8.0
       '@floating-ui/utils': 0.2.12
 
-  '@floating-ui/react-dom@2.1.9(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+  '@floating-ui/react-dom@2.1.9(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@floating-ui/dom': 1.8.0
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
-  '@floating-ui/react@0.26.28(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+  '@floating-ui/react@0.26.28(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@floating-ui/react-dom': 2.1.9(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      '@floating-ui/react-dom': 2.1.9(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@floating-ui/utils': 0.2.12
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
-      tabbable: 6.5.1
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      tabbable: 6.5.2
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@graphile/lru@5.0.0':
+  '@graphile/lru@5.0.1':
     dependencies:
       tslib: 2.8.1
 
-  '@graphile/simplify-inflection@8.0.0': {}
+  '@graphile/simplify-inflection@9.0.1': {}
 
-  '@graphiql/plugin-doc-explorer@0.4.4(@graphiql/react@0.39.1(@types/node@26.5.0)(graphql-ws@6.4.1(graphql@16.14.2)(ws@8.21.3))(graphql@16.14.2)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.7.0(react@19.2.6)))(graphql@16.14.2)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.7.0(react@19.2.6))':
+  '@graphiql/plugin-doc-explorer@0.4.4(@graphiql/react@0.39.1(@types/node@26.5.0)(graphql-ws@6.4.3(graphql@16.14.2)(ws@8.23.1))(graphql@16.14.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)))(graphql@16.14.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))':
     dependencies:
-      '@graphiql/react': 0.39.1(@types/node@26.5.0)(graphql-ws@6.4.1(graphql@16.14.2)(ws@8.21.3))(graphql@16.14.2)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.7.0(react@19.2.6))
-      '@headlessui/react': 2.2.10(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      '@graphiql/react': 0.39.1(@types/node@26.5.0)(graphql-ws@6.4.3(graphql@16.14.2)(ws@8.23.1))(graphql@16.14.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+      '@headlessui/react': 2.2.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       graphql: 16.14.2
-      react: 19.2.6
-      react-compiler-runtime: 19.1.0-rc.1(react@19.2.6)
-      react-dom: 19.2.6(react@19.2.6)
-      zustand: 5.0.16(react@19.2.6)(use-sync-external-store@1.7.0(react@19.2.6))
+      react: 19.3.1
+      react-compiler-runtime: 19.1.0-rc.1(react@19.3.1)
+      react-dom: 19.3.1(react@19.3.1)
+      zustand: 5.1.0(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
     transitivePeerDependencies:
       - '@types/react'
       - immer
       - use-sync-external-store
 
-  '@graphiql/plugin-history@0.4.4(@graphiql/react@0.39.1(@types/node@26.5.0)(graphql-ws@6.4.1(graphql@16.14.2)(ws@8.21.3))(graphql@16.14.2)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.7.0(react@19.2.6)))(@types/node@26.5.0)(graphql-ws@6.4.1(graphql@16.14.2)(ws@8.21.3))(graphql@16.14.2)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.7.0(react@19.2.6))':
+  '@graphiql/plugin-history@0.4.4(@graphiql/react@0.39.1(@types/node@26.5.0)(graphql-ws@6.4.3(graphql@16.14.2)(ws@8.23.1))(graphql@16.14.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)))(@types/node@26.5.0)(graphql-ws@6.4.3(graphql@16.14.2)(ws@8.23.1))(graphql@16.14.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))':
     dependencies:
-      '@graphiql/react': 0.39.1(@types/node@26.5.0)(graphql-ws@6.4.1(graphql@16.14.2)(ws@8.21.3))(graphql@16.14.2)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.7.0(react@19.2.6))
-      '@graphiql/toolkit': 0.12.1(@types/node@26.5.0)(graphql-ws@6.4.1(graphql@16.14.2)(ws@8.21.3))(graphql@16.14.2)
-      react: 19.2.6
-      react-compiler-runtime: 19.1.0-rc.1(react@19.2.6)
-      react-dom: 19.2.6(react@19.2.6)
-      zustand: 5.0.16(react@19.2.6)(use-sync-external-store@1.7.0(react@19.2.6))
+      '@graphiql/react': 0.39.1(@types/node@26.5.0)(graphql-ws@6.4.3(graphql@16.14.2)(ws@8.23.1))(graphql@16.14.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+      '@graphiql/toolkit': 0.12.1(@types/node@26.5.0)(graphql-ws@6.4.3(graphql@16.14.2)(ws@8.23.1))(graphql@16.14.2)
+      react: 19.3.1
+      react-compiler-runtime: 19.1.0-rc.1(react@19.3.1)
+      react-dom: 19.3.1(react@19.3.1)
+      zustand: 5.1.0(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
     transitivePeerDependencies:
       - '@types/node'
       - '@types/react'
@@ -4792,28 +4799,28 @@ snapshots:
       - immer
       - use-sync-external-store
 
-  '@graphiql/react@0.39.1(@types/node@26.5.0)(graphql-ws@6.4.1(graphql@16.14.2)(ws@8.21.3))(graphql@16.14.2)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.7.0(react@19.2.6))':
+  '@graphiql/react@0.39.1(@types/node@26.5.0)(graphql-ws@6.4.3(graphql@16.14.2)(ws@8.23.1))(graphql@16.14.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))':
     dependencies:
-      '@graphiql/toolkit': 0.12.1(@types/node@26.5.0)(graphql-ws@6.4.1(graphql@16.14.2)(ws@8.21.3))(graphql@16.14.2)
-      '@radix-ui/react-dialog': 1.3.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-dropdown-menu': 2.2.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-tooltip': 1.4.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-visually-hidden': 1.2.13(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      '@graphiql/toolkit': 0.12.1(@types/node@26.5.0)(graphql-ws@6.4.3(graphql@16.14.2)(ws@8.23.1))(graphql@16.14.2)
+      '@radix-ui/react-dialog': 1.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-dropdown-menu': 2.2.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-tooltip': 1.4.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-visually-hidden': 1.2.14(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       clsx: 1.2.1
-      framer-motion: 13.5.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
+      framer-motion: 13.5.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       get-value: 4.1.0
       graphql: 16.14.2
       graphql-language-service: 5.7.0(graphql@16.14.2)
       jsonc-parser: 3.3.1
       markdown-it: 15.0.3
       monaco-editor: 0.52.2
-      monaco-graphql: 1.9.0(graphql@16.14.2)(monaco-editor@0.52.2)(prettier@3.9.10)
-      prettier: 3.9.10
-      react: 19.2.6
-      react-compiler-runtime: 19.1.0-rc.3(react@19.2.6)
-      react-dom: 19.2.6(react@19.2.6)
+      monaco-graphql: 1.9.0(graphql@16.14.2)(monaco-editor@0.52.2)(prettier@3.9.6)
+      prettier: 3.9.6
+      react: 19.3.1
+      react-compiler-runtime: 19.1.0-rc.3(react@19.3.1)
+      react-dom: 19.3.1(react@19.3.1)
       set-value: 4.1.0
-      zustand: 5.0.16(react@19.2.6)(use-sync-external-store@1.7.0(react@19.2.6))
+      zustand: 5.1.0(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
     transitivePeerDependencies:
       - '@types/node'
       - '@types/react'
@@ -4822,67 +4829,69 @@ snapshots:
       - immer
       - use-sync-external-store
 
-  '@graphiql/toolkit@0.11.3(@types/node@26.5.0)(graphql-ws@6.4.1(graphql@16.14.2)(ws@8.21.3))(graphql@16.14.2)':
+  '@graphiql/toolkit@0.11.3(@types/node@26.5.0)(graphql-ws@6.4.3(graphql@16.14.2)(ws@8.23.1))(graphql@16.14.2)':
     dependencies:
       '@n1ru4l/push-pull-async-iterable-iterator': 3.2.0
       graphql: 16.14.2
       meros: 1.3.2(@types/node@26.5.0)
     optionalDependencies:
-      graphql-ws: 6.4.1(graphql@16.14.2)(ws@8.21.3)
+      graphql-ws: 6.4.3(graphql@16.14.2)(ws@8.23.1)
     transitivePeerDependencies:
       - '@types/node'
 
-  '@graphiql/toolkit@0.12.1(@types/node@26.5.0)(graphql-ws@6.4.1(graphql@16.14.2)(ws@8.21.3))(graphql@16.14.2)':
+  '@graphiql/toolkit@0.12.1(@types/node@26.5.0)(graphql-ws@6.4.3(graphql@16.14.2)(ws@8.23.1))(graphql@16.14.2)':
     dependencies:
       '@n1ru4l/push-pull-async-iterable-iterator': 3.2.0
       graphql: 16.14.2
       meros: 1.3.2(@types/node@26.5.0)
     optionalDependencies:
-      graphql-ws: 6.4.1(graphql@16.14.2)(ws@8.21.3)
+      graphql-ws: 6.4.3(graphql@16.14.2)(ws@8.23.1)
     transitivePeerDependencies:
       - '@types/node'
 
-  '@haathie/postgraphile-common-utils@0.1.2(postgraphile@5.0.3(ibaq6hdjq7fwr66wbulswqblwq))':
+  '@haathie/postgraphile-common-utils@0.1.2(postgraphile@5.2.2(7qje7capksoggdbig7ceujgld4))':
     dependencies:
-      postgraphile: 5.0.3(ibaq6hdjq7fwr66wbulswqblwq)
+      postgraphile: 5.2.2(7qje7capksoggdbig7ceujgld4)
 
-  '@haathie/postgraphile-otel@0.1.0(postgraphile@5.0.3(ibaq6hdjq7fwr66wbulswqblwq))':
+  '@haathie/postgraphile-otel@0.1.0(postgraphile@5.2.2(7qje7capksoggdbig7ceujgld4))':
     dependencies:
       '@opentelemetry/api': 1.9.1
-      postgraphile: 5.0.3(ibaq6hdjq7fwr66wbulswqblwq)
+      postgraphile: 5.2.2(7qje7capksoggdbig7ceujgld4)
 
-  '@haathie/postgraphile-reasonable-limits@0.2.0(postgraphile@5.0.3(ibaq6hdjq7fwr66wbulswqblwq))':
+  '@haathie/postgraphile-reasonable-limits@0.2.0(postgraphile@5.2.2(7qje7capksoggdbig7ceujgld4))':
     dependencies:
-      postgraphile: 5.0.3(ibaq6hdjq7fwr66wbulswqblwq)
+      postgraphile: 5.2.2(7qje7capksoggdbig7ceujgld4)
 
-  '@haathie/postgraphile-targeted-conditions@0.1.1(postgraphile@5.0.3(ibaq6hdjq7fwr66wbulswqblwq))':
+  '@haathie/postgraphile-targeted-conditions@0.1.1(postgraphile@5.2.2(7qje7capksoggdbig7ceujgld4))':
     dependencies:
-      '@haathie/postgraphile-common-utils': 0.1.2(postgraphile@5.0.3(ibaq6hdjq7fwr66wbulswqblwq))
-      postgraphile: 5.0.3(ibaq6hdjq7fwr66wbulswqblwq)
+      '@haathie/postgraphile-common-utils': 0.1.2(postgraphile@5.2.2(7qje7capksoggdbig7ceujgld4))
+      postgraphile: 5.2.2(7qje7capksoggdbig7ceujgld4)
 
   '@hapi/bourne@3.0.0': {}
 
-  '@headlessui/react@2.2.10(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+  '@headlessui/react@2.2.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@floating-ui/react': 0.26.28(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@react-aria/focus': 3.22.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@react-aria/interactions': 3.28.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@tanstack/react-virtual': 3.14.22(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
-      use-sync-external-store: 1.7.0(react@19.2.6)
+      '@floating-ui/react': 0.26.28(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@react-aria/focus': 3.22.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@react-aria/interactions': 3.28.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-virtual': 3.14.32(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      use-sync-external-store: 1.7.0(react@19.3.1)
+    transitivePeerDependencies:
+      - '@types/react'
 
   '@internationalized/date@3.12.4':
     dependencies:
-      '@swc/helpers': 0.5.23
+      '@swc/helpers': 0.5.24
 
-  '@internationalized/number@3.6.9':
+  '@internationalized/number@3.6.10':
     dependencies:
-      '@swc/helpers': 0.5.23
+      '@swc/helpers': 0.5.24
 
   '@internationalized/string@3.2.10':
     dependencies:
-      '@swc/helpers': 0.5.23
+      '@swc/helpers': 0.5.24
 
   '@ioredis/commands@1.5.1': {}
 
@@ -5096,253 +5105,261 @@ snapshots:
       '@pnpm/network.ca-file': 1.0.2
       config-chain: 1.1.13
 
-  '@radix-ui/primitive@1.2.0': {}
+  '@radix-ui/env-check@0.0.2': {}
 
-  '@radix-ui/react-arrow@1.1.17(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+  '@radix-ui/primitive@1.2.1':
     dependencies:
-      '@radix-ui/react-primitive': 2.2.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
+      '@radix-ui/env-check': 0.0.2
 
-  '@radix-ui/react-collection@1.2.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+  '@radix-ui/react-arrow@1.1.18(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@radix-ui/react-compose-refs': 1.1.5(react@19.2.6)
-      '@radix-ui/react-context': 1.3.0(react@19.2.6)
-      '@radix-ui/react-primitive': 2.2.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-slot': 1.5.0(react@19.2.6)
-      '@radix-ui/react-use-layout-effect': 1.1.4(react@19.2.6)
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
+      '@radix-ui/react-primitive': 2.2.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
-  '@radix-ui/react-compose-refs@1.1.5(react@19.2.6)':
+  '@radix-ui/react-collection@1.2.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      react: 19.2.6
+      '@radix-ui/react-compose-refs': 1.1.6(react@19.3.1)
+      '@radix-ui/react-context': 1.3.1(react@19.3.1)
+      '@radix-ui/react-primitive': 2.2.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-slot': 1.5.1(react@19.3.1)
+      '@radix-ui/react-use-layout-effect': 1.1.5(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
-  '@radix-ui/react-context@1.3.0(react@19.2.6)':
+  '@radix-ui/react-compose-refs@1.1.6(react@19.3.1)':
     dependencies:
-      react: 19.2.6
+      react: 19.3.1
 
-  '@radix-ui/react-dialog@1.3.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+  '@radix-ui/react-context@1.3.1(react@19.3.1)':
     dependencies:
-      '@radix-ui/primitive': 1.2.0
-      '@radix-ui/react-compose-refs': 1.1.5(react@19.2.6)
-      '@radix-ui/react-context': 1.3.0(react@19.2.6)
-      '@radix-ui/react-dismissable-layer': 1.2.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-focus-guards': 1.2.0(react@19.2.6)
-      '@radix-ui/react-focus-scope': 1.3.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-id': 1.1.4(react@19.2.6)
-      '@radix-ui/react-portal': 1.2.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-presence': 1.1.11(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-primitive': 2.2.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-slot': 1.5.0(react@19.2.6)
-      '@radix-ui/react-use-controllable-state': 1.3.0(react@19.2.6)
-      '@radix-ui/react-use-layout-effect': 1.1.4(react@19.2.6)
-      aria-hidden: 1.2.6
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
-      react-remove-scroll: 2.7.2(react@19.2.6)
+      react: 19.3.1
 
-  '@radix-ui/react-direction@1.2.0(react@19.2.6)':
+  '@radix-ui/react-dialog@1.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      react: 19.2.6
+      '@radix-ui/env-check': 0.0.2
+      '@radix-ui/primitive': 1.2.1
+      '@radix-ui/react-compose-refs': 1.1.6(react@19.3.1)
+      '@radix-ui/react-context': 1.3.1(react@19.3.1)
+      '@radix-ui/react-dismissable-layer': 1.2.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-focus-guards': 1.2.1(react@19.3.1)
+      '@radix-ui/react-focus-scope': 1.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-id': 1.1.5(react@19.3.1)
+      '@radix-ui/react-portal': 1.2.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-presence': 1.1.12(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-primitive': 2.2.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-slot': 1.5.1(react@19.3.1)
+      '@radix-ui/react-use-controllable-state': 1.3.1(react@19.3.1)
+      '@radix-ui/react-use-layout-effect': 1.1.5(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      react-remove-scroll: 2.7.2(react@19.3.1)
 
-  '@radix-ui/react-dismissable-layer@1.2.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+  '@radix-ui/react-direction@1.2.1(react@19.3.1)':
     dependencies:
-      '@radix-ui/primitive': 1.2.0
-      '@radix-ui/react-compose-refs': 1.1.5(react@19.2.6)
-      '@radix-ui/react-primitive': 2.2.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-use-callback-ref': 1.1.5(react@19.2.6)
-      '@radix-ui/react-use-effect-event': 0.0.5(react@19.2.6)
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
+      react: 19.3.1
 
-  '@radix-ui/react-dropdown-menu@2.2.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+  '@radix-ui/react-dismissable-layer@1.2.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@radix-ui/primitive': 1.2.0
-      '@radix-ui/react-compose-refs': 1.1.5(react@19.2.6)
-      '@radix-ui/react-context': 1.3.0(react@19.2.6)
-      '@radix-ui/react-id': 1.1.4(react@19.2.6)
-      '@radix-ui/react-menu': 2.2.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-primitive': 2.2.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-use-controllable-state': 1.3.0(react@19.2.6)
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
+      '@radix-ui/primitive': 1.2.1
+      '@radix-ui/react-compose-refs': 1.1.6(react@19.3.1)
+      '@radix-ui/react-primitive': 2.2.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-use-callback-ref': 1.1.6(react@19.3.1)
+      '@radix-ui/react-use-effect-event': 0.0.6(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
-  '@radix-ui/react-focus-guards@1.2.0(react@19.2.6)':
+  '@radix-ui/react-dropdown-menu@2.2.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      react: 19.2.6
+      '@radix-ui/primitive': 1.2.1
+      '@radix-ui/react-compose-refs': 1.1.6(react@19.3.1)
+      '@radix-ui/react-context': 1.3.1(react@19.3.1)
+      '@radix-ui/react-id': 1.1.5(react@19.3.1)
+      '@radix-ui/react-menu': 2.2.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-primitive': 2.2.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-use-controllable-state': 1.3.1(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
-  '@radix-ui/react-focus-scope@1.3.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+  '@radix-ui/react-focus-guards@1.2.1(react@19.3.1)':
     dependencies:
-      '@radix-ui/react-compose-refs': 1.1.5(react@19.2.6)
-      '@radix-ui/react-primitive': 2.2.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-use-callback-ref': 1.1.5(react@19.2.6)
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
+      react: 19.3.1
 
-  '@radix-ui/react-id@1.1.4(react@19.2.6)':
+  '@radix-ui/react-focus-scope@1.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@radix-ui/react-use-layout-effect': 1.1.4(react@19.2.6)
-      react: 19.2.6
+      '@radix-ui/react-compose-refs': 1.1.6(react@19.3.1)
+      '@radix-ui/react-primitive': 2.2.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-use-callback-ref': 1.1.6(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
-  '@radix-ui/react-menu@2.2.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+  '@radix-ui/react-id@1.1.5(react@19.3.1)':
     dependencies:
-      '@radix-ui/primitive': 1.2.0
-      '@radix-ui/react-collection': 1.2.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-compose-refs': 1.1.5(react@19.2.6)
-      '@radix-ui/react-context': 1.3.0(react@19.2.6)
-      '@radix-ui/react-direction': 1.2.0(react@19.2.6)
-      '@radix-ui/react-dismissable-layer': 1.2.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-focus-guards': 1.2.0(react@19.2.6)
-      '@radix-ui/react-focus-scope': 1.3.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-id': 1.1.4(react@19.2.6)
-      '@radix-ui/react-popper': 1.4.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-portal': 1.2.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-presence': 1.1.11(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-primitive': 2.2.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-roving-focus': 1.2.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-slot': 1.5.0(react@19.2.6)
-      '@radix-ui/react-use-callback-ref': 1.1.5(react@19.2.6)
-      aria-hidden: 1.2.6
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
-      react-remove-scroll: 2.7.2(react@19.2.6)
+      '@radix-ui/react-use-layout-effect': 1.1.5(react@19.3.1)
+      react: 19.3.1
 
-  '@radix-ui/react-popper@1.4.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+  '@radix-ui/react-menu@2.2.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@floating-ui/react-dom': 2.1.9(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-arrow': 1.1.17(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-compose-refs': 1.1.5(react@19.2.6)
-      '@radix-ui/react-context': 1.3.0(react@19.2.6)
-      '@radix-ui/react-primitive': 2.2.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-use-callback-ref': 1.1.5(react@19.2.6)
-      '@radix-ui/react-use-layout-effect': 1.1.4(react@19.2.6)
-      '@radix-ui/react-use-rect': 1.1.4(react@19.2.6)
-      '@radix-ui/react-use-size': 1.1.5(react@19.2.6)
-      '@radix-ui/rect': 1.1.3
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
+      '@radix-ui/primitive': 1.2.1
+      '@radix-ui/react-collection': 1.2.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-compose-refs': 1.1.6(react@19.3.1)
+      '@radix-ui/react-context': 1.3.1(react@19.3.1)
+      '@radix-ui/react-direction': 1.2.1(react@19.3.1)
+      '@radix-ui/react-dismissable-layer': 1.2.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-focus-guards': 1.2.1(react@19.3.1)
+      '@radix-ui/react-focus-scope': 1.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-id': 1.1.5(react@19.3.1)
+      '@radix-ui/react-popper': 1.4.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-portal': 1.2.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-presence': 1.1.12(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-primitive': 2.2.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-roving-focus': 1.2.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-slot': 1.5.1(react@19.3.1)
+      '@radix-ui/react-use-callback-ref': 1.1.6(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      react-remove-scroll: 2.7.2(react@19.3.1)
 
-  '@radix-ui/react-portal@1.2.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+  '@radix-ui/react-popper@1.4.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@radix-ui/react-primitive': 2.2.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-use-layout-effect': 1.1.4(react@19.2.6)
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
+      '@floating-ui/react-dom': 2.1.9(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-arrow': 1.1.18(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-compose-refs': 1.1.6(react@19.3.1)
+      '@radix-ui/react-context': 1.3.1(react@19.3.1)
+      '@radix-ui/react-primitive': 2.2.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-use-callback-ref': 1.1.6(react@19.3.1)
+      '@radix-ui/react-use-layout-effect': 1.1.5(react@19.3.1)
+      '@radix-ui/react-use-rect': 1.1.5(react@19.3.1)
+      '@radix-ui/react-use-size': 1.1.6(react@19.3.1)
+      '@radix-ui/rect': 1.1.4
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
-  '@radix-ui/react-presence@1.1.11(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+  '@radix-ui/react-portal@1.2.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@radix-ui/react-use-layout-effect': 1.1.4(react@19.2.6)
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
+      '@radix-ui/react-primitive': 2.2.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-use-layout-effect': 1.1.5(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
-  '@radix-ui/react-primitive@2.2.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+  '@radix-ui/react-presence@1.1.12(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@radix-ui/react-slot': 1.5.0(react@19.2.6)
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
+      '@radix-ui/react-use-layout-effect': 1.1.5(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
-  '@radix-ui/react-roving-focus@1.2.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+  '@radix-ui/react-primitive@2.2.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@radix-ui/primitive': 1.2.0
-      '@radix-ui/react-collection': 1.2.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-compose-refs': 1.1.5(react@19.2.6)
-      '@radix-ui/react-context': 1.3.0(react@19.2.6)
-      '@radix-ui/react-direction': 1.2.0(react@19.2.6)
-      '@radix-ui/react-id': 1.1.4(react@19.2.6)
-      '@radix-ui/react-primitive': 2.2.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-use-callback-ref': 1.1.5(react@19.2.6)
-      '@radix-ui/react-use-controllable-state': 1.3.0(react@19.2.6)
-      '@radix-ui/react-use-is-hydrated': 0.1.3(react@19.2.6)
-      '@radix-ui/react-use-layout-effect': 1.1.4(react@19.2.6)
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
+      '@radix-ui/react-slot': 1.5.1(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
-  '@radix-ui/react-slot@1.5.0(react@19.2.6)':
+  '@radix-ui/react-roving-focus@1.2.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@radix-ui/react-compose-refs': 1.1.5(react@19.2.6)
-      react: 19.2.6
+      '@radix-ui/primitive': 1.2.1
+      '@radix-ui/react-collection': 1.2.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-compose-refs': 1.1.6(react@19.3.1)
+      '@radix-ui/react-context': 1.3.1(react@19.3.1)
+      '@radix-ui/react-direction': 1.2.1(react@19.3.1)
+      '@radix-ui/react-id': 1.1.5(react@19.3.1)
+      '@radix-ui/react-primitive': 2.2.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-use-callback-ref': 1.1.6(react@19.3.1)
+      '@radix-ui/react-use-controllable-state': 1.3.1(react@19.3.1)
+      '@radix-ui/react-use-is-hydrated': 0.1.4(react@19.3.1)
+      '@radix-ui/react-use-layout-effect': 1.1.5(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
-  '@radix-ui/react-tooltip@1.4.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+  '@radix-ui/react-slot@1.5.1(react@19.3.1)':
     dependencies:
-      '@radix-ui/primitive': 1.2.0
-      '@radix-ui/react-compose-refs': 1.1.5(react@19.2.6)
-      '@radix-ui/react-context': 1.3.0(react@19.2.6)
-      '@radix-ui/react-dismissable-layer': 1.2.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-focus-scope': 1.3.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-id': 1.1.4(react@19.2.6)
-      '@radix-ui/react-popper': 1.4.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-portal': 1.2.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-presence': 1.1.11(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-primitive': 2.2.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      '@radix-ui/react-slot': 1.5.0(react@19.2.6)
-      '@radix-ui/react-use-controllable-state': 1.3.0(react@19.2.6)
-      '@radix-ui/react-use-layout-effect': 1.1.4(react@19.2.6)
-      '@radix-ui/react-visually-hidden': 1.2.13(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
+      '@radix-ui/react-compose-refs': 1.1.6(react@19.3.1)
+      react: 19.3.1
 
-  '@radix-ui/react-use-callback-ref@1.1.5(react@19.2.6)':
+  '@radix-ui/react-tooltip@1.4.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@radix-ui/react-use-layout-effect': 1.1.4(react@19.2.6)
-      react: 19.2.6
+      '@radix-ui/primitive': 1.2.1
+      '@radix-ui/react-compose-refs': 1.1.6(react@19.3.1)
+      '@radix-ui/react-context': 1.3.1(react@19.3.1)
+      '@radix-ui/react-dismissable-layer': 1.2.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-focus-scope': 1.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-id': 1.1.5(react@19.3.1)
+      '@radix-ui/react-popper': 1.4.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-portal': 1.2.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-presence': 1.1.12(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-primitive': 2.2.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-slot': 1.5.1(react@19.3.1)
+      '@radix-ui/react-use-controllable-state': 1.3.1(react@19.3.1)
+      '@radix-ui/react-use-layout-effect': 1.1.5(react@19.3.1)
+      '@radix-ui/react-visually-hidden': 1.2.14(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
-  '@radix-ui/react-use-controllable-state@1.3.0(react@19.2.6)':
+  '@radix-ui/react-use-callback-ref@1.1.6(react@19.3.1)':
     dependencies:
-      '@radix-ui/primitive': 1.2.0
-      '@radix-ui/react-use-effect-event': 0.0.5(react@19.2.6)
-      '@radix-ui/react-use-layout-effect': 1.1.4(react@19.2.6)
-      react: 19.2.6
+      '@radix-ui/react-use-layout-effect': 1.1.5(react@19.3.1)
+      react: 19.3.1
 
-  '@radix-ui/react-use-effect-event@0.0.5(react@19.2.6)':
+  '@radix-ui/react-use-controllable-state@1.3.1(react@19.3.1)':
     dependencies:
-      '@radix-ui/react-use-layout-effect': 1.1.4(react@19.2.6)
-      react: 19.2.6
+      '@radix-ui/env-check': 0.0.2
+      '@radix-ui/primitive': 1.2.1
+      '@radix-ui/react-use-effect-event': 0.0.6(react@19.3.1)
+      '@radix-ui/react-use-layout-effect': 1.1.5(react@19.3.1)
+      react: 19.3.1
 
-  '@radix-ui/react-use-is-hydrated@0.1.3(react@19.2.6)':
+  '@radix-ui/react-use-effect-event@0.0.6(react@19.3.1)':
     dependencies:
-      react: 19.2.6
+      '@radix-ui/react-use-layout-effect': 1.1.5(react@19.3.1)
+      react: 19.3.1
 
-  '@radix-ui/react-use-layout-effect@1.1.4(react@19.2.6)':
+  '@radix-ui/react-use-is-hydrated@0.1.4(react@19.3.1)':
     dependencies:
-      react: 19.2.6
+      react: 19.3.1
 
-  '@radix-ui/react-use-rect@1.1.4(react@19.2.6)':
+  '@radix-ui/react-use-layout-effect@1.1.5(react@19.3.1)':
     dependencies:
-      '@radix-ui/rect': 1.1.3
-      react: 19.2.6
+      react: 19.3.1
 
-  '@radix-ui/react-use-size@1.1.5(react@19.2.6)':
+  '@radix-ui/react-use-rect@1.1.5(react@19.3.1)':
     dependencies:
-      '@radix-ui/react-use-layout-effect': 1.1.4(react@19.2.6)
-      react: 19.2.6
+      '@radix-ui/rect': 1.1.4
+      react: 19.3.1
 
-  '@radix-ui/react-visually-hidden@1.2.13(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+  '@radix-ui/react-use-size@1.1.6(react@19.3.1)':
     dependencies:
-      '@radix-ui/react-primitive': 2.2.0(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
+      '@radix-ui/react-use-layout-effect': 1.1.5(react@19.3.1)
+      react: 19.3.1
 
-  '@radix-ui/rect@1.1.3': {}
-
-  '@react-aria/focus@3.22.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+  '@radix-ui/react-visually-hidden@1.2.14(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@swc/helpers': 0.5.23
-      react: 19.2.6
-      react-aria: 3.53.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      react-dom: 19.2.6(react@19.2.6)
+      '@radix-ui/react-primitive': 2.2.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
-  '@react-aria/interactions@3.28.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
-    dependencies:
-      '@react-types/shared': 3.37.0(react@19.2.6)
-      '@swc/helpers': 0.5.23
-      react: 19.2.6
-      react-aria: 3.53.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
-      react-dom: 19.2.6(react@19.2.6)
+  '@radix-ui/rect@1.1.4': {}
 
-  '@react-types/shared@3.37.0(react@19.2.6)':
+  '@react-aria/focus@3.22.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      react: 19.2.6
+      '@swc/helpers': 0.5.24
+      react: 19.3.1
+      react-aria: 3.54.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react-dom: 19.3.1(react@19.3.1)
+    transitivePeerDependencies:
+      - '@types/react'
+
+  '@react-aria/interactions@3.28.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@react-types/shared': 3.37.1(react@19.3.1)
+      '@swc/helpers': 0.5.24
+      react: 19.3.1
+      react-aria: 3.54.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react-dom: 19.3.1(react@19.3.1)
+    transitivePeerDependencies:
+      - '@types/react'
+
+  '@react-types/shared@3.37.1(react@19.3.1)':
+    dependencies:
+      react: 19.3.1
 
   '@rolldown/binding-android-arm-eabi@1.2.15':
     optional: true
@@ -5521,22 +5538,20 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@swc/helpers@0.5.23':
-    dependencies:
-      tslib: 2.8.1
+  '@swc/helpers@0.5.24': {}
 
   '@t3-oss/env-core@0.13.11(typescript@6.0.3)(zod@4.6.7)':
     optionalDependencies:
       typescript: 6.0.3
       zod: 4.6.7
 
-  '@tanstack/react-virtual@3.14.22(react-dom@19.2.6(react@19.2.6))(react@19.2.6)':
+  '@tanstack/react-virtual@3.14.32(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@tanstack/virtual-core': 3.19.7
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
+      '@tanstack/virtual-core': 3.19.17
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
-  '@tanstack/virtual-core@3.19.7': {}
+  '@tanstack/virtual-core@3.19.17': {}
 
   '@turbo/darwin-64@2.10.12':
     optional: true
@@ -5625,11 +5640,7 @@ snapshots:
       '@types/koa-compose': 3.2.9
       '@types/node': 24.19.2
 
-  '@types/node@22.20.1':
-    dependencies:
-      undici-types: 6.21.0
-
-  '@types/node@22.20.5':
+  '@types/node@22.20.7':
     dependencies:
       undici-types: 6.21.0
 
@@ -5640,13 +5651,12 @@ snapshots:
   '@types/node@26.5.0':
     dependencies:
       undici-types: 8.9.0
-    optional: true
 
   '@types/normalize-package-data@2.4.4': {}
 
   '@types/pg@8.23.1':
     dependencies:
-      '@types/node': 24.19.2
+      '@types/node': 26.5.0
       pg-protocol: 1.16.0
       pg-types: 2.2.0
 
@@ -6023,7 +6033,7 @@ snapshots:
 
   ecdsa-sig-formatter@1.0.11:
     dependencies:
-      safe-buffer: 5.2.1
+      safe-buffer: 5.1.2
 
   ee-first@1.1.1: {}
 
@@ -6225,18 +6235,18 @@ snapshots:
       semver-regex: 4.0.5
       super-regex: 1.1.0
 
-  follow-redirects@1.16.1(debug@4.4.3):
+  follow-redirects@1.16.3(debug@4.4.3):
     optionalDependencies:
       debug: 4.4.3
 
-  framer-motion@13.5.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6):
+  framer-motion@13.5.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       motion-dom: 13.5.1
       motion-utils: 13.5.0
       tslib: 2.8.1
     optionalDependencies:
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
   fresh@0.5.2: {}
 
@@ -6307,13 +6317,13 @@ snapshots:
 
   graceful-fs@4.2.11: {}
 
-  grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2):
+  grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2):
     dependencies:
-      '@graphile/lru': 5.0.0
+      '@graphile/lru': 5.0.1
       chalk: 4.1.2
       debug: 4.4.3
       eventemitter3: 5.0.4
-      graphile-config: 1.0.1
+      graphile-config: 1.1.3
       graphql: 16.14.2
       iterall: 1.3.0
       tslib: 2.8.1
@@ -6322,20 +6332,20 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  grafserv@1.0.0(@envelop/core@5.6.0)(@types/node@26.5.0)(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.7.0(react@19.2.6))(ws@8.21.3):
+  grafserv@1.0.4(@envelop/core@5.6.0)(@types/node@26.5.0)(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))(ws@8.23.1):
     dependencies:
-      '@graphile/lru': 5.0.0
+      '@graphile/lru': 5.0.1
       debug: 4.4.3
       eventemitter3: 5.0.4
-      grafast: 1.0.2(@envelop/core@5.6.0)(graphql@16.14.2)
-      graphile-config: 1.0.1
+      grafast: 1.2.2(@envelop/core@5.6.0)(graphql@16.14.2)
+      graphile-config: 1.1.3
       graphql: 16.14.2
-      graphql-ws: 6.4.1(graphql@16.14.2)(ws@8.21.3)
-      ruru: 2.0.2(@types/node@26.5.0)(debug@4.4.3)(graphile-config@1.0.1)(graphql-ws@6.4.1(graphql@16.14.2)(ws@8.21.3))(graphql@16.14.2)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.7.0(react@19.2.6))
+      graphql-ws: 6.4.3(graphql@16.14.2)(ws@8.23.1)
+      ruru: 2.0.4(@types/node@26.5.0)(debug@4.4.3)(graphile-config@1.1.3)(graphql-ws@6.4.3(graphql@16.14.2)(ws@8.23.1))(graphql@16.14.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
       tslib: 2.8.1
     optionalDependencies:
       '@envelop/core': 5.6.0
-      ws: 8.21.3
+      ws: 8.23.1
     transitivePeerDependencies:
       - '@fastify/websocket'
       - '@types/node'
@@ -6348,45 +6358,45 @@ snapshots:
       - supports-color
       - use-sync-external-store
 
-  graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2)))(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2)(pg-sql2@5.0.1)(pg@8.23.0))(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-build@5.0.2(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2)(pg-sql2@5.0.1)(pg@8.23.0)(tamedevil@0.1.1):
+  graphile-build-pg@5.2.2(@dataplan/pg@1.2.2(@dataplan/json@1.0.2(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2)))(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2)(pg-sql2@5.0.2)(pg@8.23.0))(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-build@5.2.1(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2)(pg-sql2@5.0.2)(pg@8.23.0)(tamedevil@0.1.2):
     dependencies:
-      '@dataplan/pg': 1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2)))(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2)(pg-sql2@5.0.1)(pg@8.23.0)
-      '@types/node': 22.20.5
+      '@dataplan/pg': 1.2.2(@dataplan/json@1.0.2(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2)))(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2)(pg-sql2@5.0.2)(pg@8.23.0)
+      '@types/node': 22.20.7
       debug: 4.4.3
-      grafast: 1.0.2(@envelop/core@5.6.0)(graphql@16.14.2)
-      graphile-build: 5.0.2(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2)
-      graphile-config: 1.0.1
+      grafast: 1.2.2(@envelop/core@5.6.0)(graphql@16.14.2)
+      graphile-build: 5.2.1(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2)
+      graphile-config: 1.1.3
       graphql: 16.14.2
       jsonwebtoken: 9.0.3
-      pg-introspection: 1.0.1
-      pg-sql2: 5.0.1
-      tamedevil: 0.1.1
+      pg-introspection: 1.0.2
+      pg-sql2: 5.0.2
+      tamedevil: 0.1.2
       tslib: 2.8.1
     optionalDependencies:
       pg: 8.23.0
     transitivePeerDependencies:
       - supports-color
 
-  graphile-build@5.0.2(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2):
+  graphile-build@5.2.1(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2):
     dependencies:
-      '@types/node': 22.20.5
+      '@types/node': 22.20.7
       '@types/pluralize': 0.0.33
       '@types/semver': 7.8.0
       chalk: 4.1.2
       debug: 4.4.3
-      grafast: 1.0.2(@envelop/core@5.6.0)(graphql@16.14.2)
-      graphile-config: 1.0.1
+      grafast: 1.2.2(@envelop/core@5.6.0)(graphql@16.14.2)
+      graphile-config: 1.1.3
       graphql: 16.14.2
       lodash: 4.18.1
       pluralize: 7.0.0
       semver: 7.8.5
-      tamedevil: 0.1.1
+      tamedevil: 0.1.2
       transliteration: 2.7.0
       tslib: 2.8.1
     transitivePeerDependencies:
       - supports-color
 
-  graphile-config@1.0.1:
+  graphile-config@1.1.3:
     dependencies:
       chalk: 4.1.2
       debug: 4.4.3
@@ -6397,31 +6407,31 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  graphile-utils@5.0.3(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2)))(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2)(pg-sql2@5.0.1)(pg@8.23.0))(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2)))(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2)(pg-sql2@5.0.1)(pg@8.23.0))(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-build@5.0.2(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2)(pg-sql2@5.0.1)(pg@8.23.0)(tamedevil@0.1.1))(graphile-build@5.0.2(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2)(tamedevil@0.1.1):
+  graphile-utils@5.1.1(@dataplan/pg@1.2.2(@dataplan/json@1.0.2(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2)))(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2)(pg-sql2@5.0.2)(pg@8.23.0))(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-build-pg@5.2.2(@dataplan/pg@1.2.2(@dataplan/json@1.0.2(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2)))(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2)(pg-sql2@5.0.2)(pg@8.23.0))(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-build@5.2.1(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2)(pg-sql2@5.0.2)(pg@8.23.0)(tamedevil@0.1.2))(graphile-build@5.2.1(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2)(tamedevil@0.1.2):
     dependencies:
-      '@dataplan/pg': 1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2)))(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2)(pg-sql2@5.0.1)(pg@8.23.0)
+      '@dataplan/pg': 1.2.2(@dataplan/json@1.0.2(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2)))(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2)(pg-sql2@5.0.2)(pg@8.23.0)
       debug: 4.4.3
-      grafast: 1.0.2(@envelop/core@5.6.0)(graphql@16.14.2)
-      graphile-build: 5.0.2(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2)
-      graphile-config: 1.0.1
+      grafast: 1.2.2(@envelop/core@5.6.0)(graphql@16.14.2)
+      graphile-build: 5.2.1(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2)
+      graphile-config: 1.1.3
       graphql: 16.14.2
       json5: 2.2.3
-      tamedevil: 0.1.1
+      tamedevil: 0.1.2
       tslib: 2.8.1
     optionalDependencies:
-      graphile-build-pg: 5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2)))(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2)(pg-sql2@5.0.1)(pg@8.23.0))(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-build@5.0.2(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2)(pg-sql2@5.0.1)(pg@8.23.0)(tamedevil@0.1.1)
+      graphile-build-pg: 5.2.2(@dataplan/pg@1.2.2(@dataplan/json@1.0.2(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2)))(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2)(pg-sql2@5.0.2)(pg@8.23.0))(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-build@5.2.1(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2)(pg-sql2@5.0.2)(pg@8.23.0)(tamedevil@0.1.2)
     transitivePeerDependencies:
       - supports-color
 
-  graphiql@5.4.0(@types/node@26.5.0)(graphql-ws@6.4.1(graphql@16.14.2)(ws@8.21.3))(graphql@16.14.2)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.7.0(react@19.2.6)):
+  graphiql@5.4.0(@types/node@26.5.0)(graphql-ws@6.4.3(graphql@16.14.2)(ws@8.23.1))(graphql@16.14.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)):
     dependencies:
-      '@graphiql/plugin-doc-explorer': 0.4.4(@graphiql/react@0.39.1(@types/node@26.5.0)(graphql-ws@6.4.1(graphql@16.14.2)(ws@8.21.3))(graphql@16.14.2)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.7.0(react@19.2.6)))(graphql@16.14.2)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.7.0(react@19.2.6))
-      '@graphiql/plugin-history': 0.4.4(@graphiql/react@0.39.1(@types/node@26.5.0)(graphql-ws@6.4.1(graphql@16.14.2)(ws@8.21.3))(graphql@16.14.2)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.7.0(react@19.2.6)))(@types/node@26.5.0)(graphql-ws@6.4.1(graphql@16.14.2)(ws@8.21.3))(graphql@16.14.2)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.7.0(react@19.2.6))
-      '@graphiql/react': 0.39.1(@types/node@26.5.0)(graphql-ws@6.4.1(graphql@16.14.2)(ws@8.21.3))(graphql@16.14.2)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.7.0(react@19.2.6))
+      '@graphiql/plugin-doc-explorer': 0.4.4(@graphiql/react@0.39.1(@types/node@26.5.0)(graphql-ws@6.4.3(graphql@16.14.2)(ws@8.23.1))(graphql@16.14.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)))(graphql@16.14.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+      '@graphiql/plugin-history': 0.4.4(@graphiql/react@0.39.1(@types/node@26.5.0)(graphql-ws@6.4.3(graphql@16.14.2)(ws@8.23.1))(graphql@16.14.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)))(@types/node@26.5.0)(graphql-ws@6.4.3(graphql@16.14.2)(ws@8.23.1))(graphql@16.14.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+      '@graphiql/react': 0.39.1(@types/node@26.5.0)(graphql-ws@6.4.3(graphql@16.14.2)(ws@8.23.1))(graphql@16.14.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
       graphql: 16.14.2
-      react: 19.2.6
-      react-compiler-runtime: 19.1.0-rc.1(react@19.2.6)
-      react-dom: 19.2.6(react@19.2.6)
+      react: 19.3.1
+      react-compiler-runtime: 19.1.0-rc.1(react@19.3.1)
+      react-dom: 19.3.1(react@19.3.1)
     transitivePeerDependencies:
       - '@types/node'
       - '@types/react'
@@ -6435,13 +6445,13 @@ snapshots:
       debounce-promise: 3.1.2
       graphql: 16.14.2
       nullthrows: 1.1.1
-      vscode-languageserver-types: 3.18.5
+      vscode-languageserver-types: 3.18.6
 
-  graphql-ws@6.4.1(graphql@16.14.2)(ws@8.21.3):
+  graphql-ws@6.4.3(graphql@16.14.2)(ws@8.23.1):
     dependencies:
       graphql: 16.14.2
     optionalDependencies:
-      ws: 8.21.3
+      ws: 8.23.1
 
   graphql@16.14.2: {}
 
@@ -6511,7 +6521,7 @@ snapshots:
   http-proxy@1.18.1(debug@4.4.3):
     dependencies:
       eventemitter3: 4.0.7
-      follow-redirects: 1.16.1(debug@4.4.3)
+      follow-redirects: 1.16.3(debug@4.4.3)
       requires-port: 1.0.0
     transitivePeerDependencies:
       - debug
@@ -6660,12 +6670,12 @@ snapshots:
     dependencies:
       buffer-equal-constant-time: 1.0.1
       ecdsa-sig-formatter: 1.0.11
-      safe-buffer: 5.2.1
+      safe-buffer: 5.1.2
 
   jws@4.0.1:
     dependencies:
       jwa: 2.0.1
-      safe-buffer: 5.2.1
+      safe-buffer: 5.1.2
 
   keygrip@1.1.0:
     dependencies:
@@ -6876,13 +6886,13 @@ snapshots:
 
   monaco-editor@0.52.2: {}
 
-  monaco-graphql@1.9.0(graphql@16.14.2)(monaco-editor@0.52.2)(prettier@3.9.10):
+  monaco-graphql@1.9.0(graphql@16.14.2)(monaco-editor@0.52.2)(prettier@3.9.6):
     dependencies:
       graphql: 16.14.2
       graphql-language-service: 5.7.0(graphql@16.14.2)
       monaco-editor: 0.52.2
       picomatch-browser: 2.2.6
-      prettier: 3.9.10
+      prettier: 3.9.6
 
   motion-dom@13.5.1:
     dependencies:
@@ -7084,7 +7094,7 @@ snapshots:
 
   pg-int8@1.0.1: {}
 
-  pg-introspection@1.0.1:
+  pg-introspection@1.0.2:
     dependencies:
       tslib: 2.8.1
 
@@ -7094,9 +7104,9 @@ snapshots:
 
   pg-protocol@1.16.0: {}
 
-  pg-sql2@5.0.1:
+  pg-sql2@5.0.2:
     dependencies:
-      '@graphile/lru': 5.0.0
+      '@graphile/lru': 5.0.1
       tslib: 2.8.1
 
   pg-types@2.2.0:
@@ -7180,28 +7190,28 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.2.2
 
-  postgraphile@5.0.3(ibaq6hdjq7fwr66wbulswqblwq):
+  postgraphile@5.2.2(7qje7capksoggdbig7ceujgld4):
     dependencies:
-      '@dataplan/json': 1.0.0(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))
-      '@dataplan/pg': 1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2)))(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2)(pg-sql2@5.0.1)(pg@8.23.0)
-      '@graphile/lru': 5.0.0
-      '@types/node': 22.20.1
+      '@dataplan/json': 1.0.2(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))
+      '@dataplan/pg': 1.2.2(@dataplan/json@1.0.2(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2)))(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2)(pg-sql2@5.0.2)(pg@8.23.0)
+      '@graphile/lru': 5.0.1
+      '@types/node': 22.20.7
       '@types/pg': 8.23.1
       debug: 4.4.3
-      grafast: 1.0.2(@envelop/core@5.6.0)(graphql@16.14.2)
-      grafserv: 1.0.0(@envelop/core@5.6.0)(@types/node@26.5.0)(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.7.0(react@19.2.6))(ws@8.21.3)
-      graphile-build: 5.0.2(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2)
-      graphile-build-pg: 5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2)))(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2)(pg-sql2@5.0.1)(pg@8.23.0))(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-build@5.0.2(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2)(pg-sql2@5.0.1)(pg@8.23.0)(tamedevil@0.1.1)
-      graphile-config: 1.0.1
-      graphile-utils: 5.0.3(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2)))(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2)(pg-sql2@5.0.1)(pg@8.23.0))(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-build-pg@5.0.2(@dataplan/pg@1.0.3(@dataplan/json@1.0.0(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2)))(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2)(pg-sql2@5.0.1)(pg@8.23.0))(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-build@5.0.2(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2)(pg-sql2@5.0.1)(pg@8.23.0)(tamedevil@0.1.1))(graphile-build@5.0.2(grafast@1.0.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2))(graphile-config@1.0.1)(graphql@16.14.2)(tamedevil@0.1.1)
+      grafast: 1.2.2(@envelop/core@5.6.0)(graphql@16.14.2)
+      grafserv: 1.0.4(@envelop/core@5.6.0)(@types/node@26.5.0)(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))(ws@8.23.1)
+      graphile-build: 5.2.1(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2)
+      graphile-build-pg: 5.2.2(@dataplan/pg@1.2.2(@dataplan/json@1.0.2(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2)))(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2)(pg-sql2@5.0.2)(pg@8.23.0))(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-build@5.2.1(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2)(pg-sql2@5.0.2)(pg@8.23.0)(tamedevil@0.1.2)
+      graphile-config: 1.1.3
+      graphile-utils: 5.1.1(@dataplan/pg@1.2.2(@dataplan/json@1.0.2(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2)))(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2)(pg-sql2@5.0.2)(pg@8.23.0))(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-build-pg@5.2.2(@dataplan/pg@1.2.2(@dataplan/json@1.0.2(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2)))(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2)(pg-sql2@5.0.2)(pg@8.23.0))(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-build@5.2.1(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2)(pg-sql2@5.0.2)(pg@8.23.0)(tamedevil@0.1.2))(graphile-build@5.2.1(grafast@1.2.2(@envelop/core@5.6.0)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2))(graphile-config@1.1.3)(graphql@16.14.2)(tamedevil@0.1.2)
       graphql: 16.14.2
       iterall: 1.3.0
       jsonwebtoken: 9.0.3
       pg: 8.23.0
-      pg-sql2: 5.0.1
-      tamedevil: 0.1.1
+      pg-sql2: 5.0.2
+      tamedevil: 0.1.2
       tslib: 2.8.1
-      ws: 8.21.3
+      ws: 8.23.1
     optionalDependencies:
       '@envelop/core': 5.6.0
     transitivePeerDependencies:
@@ -7222,8 +7232,6 @@ snapshots:
       xtend: 4.0.2
 
   postgres-range@1.1.4: {}
-
-  prettier@3.9.10: {}
 
   prettier@3.9.6: {}
 
@@ -7269,65 +7277,65 @@ snapshots:
       minimist: 1.2.8
       strip-json-comments: 2.0.1
 
-  react-aria@3.53.1(react-dom@19.2.6(react@19.2.6))(react@19.2.6):
+  react-aria@3.54.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@internationalized/date': 3.12.4
-      '@internationalized/number': 3.6.9
+      '@internationalized/number': 3.6.10
       '@internationalized/string': 3.2.10
-      '@react-types/shared': 3.37.0(react@19.2.6)
-      '@swc/helpers': 0.5.23
+      '@react-types/shared': 3.37.1(react@19.3.1)
+      '@swc/helpers': 0.5.24
       aria-hidden: 1.2.6
       clsx: 2.1.1
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
-      react-stately: 3.51.0(react@19.2.6)
-      use-sync-external-store: 1.7.0(react@19.2.6)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      react-stately: 3.52.0(react@19.3.1)
+      use-sync-external-store: 1.7.0(react@19.3.1)
 
-  react-compiler-runtime@19.1.0-rc.1(react@19.2.6):
+  react-compiler-runtime@19.1.0-rc.1(react@19.3.1):
     dependencies:
-      react: 19.2.6
+      react: 19.3.1
 
-  react-compiler-runtime@19.1.0-rc.3(react@19.2.6):
+  react-compiler-runtime@19.1.0-rc.3(react@19.3.1):
     dependencies:
-      react: 19.2.6
+      react: 19.3.1
 
-  react-dom@19.2.6(react@19.2.6):
+  react-dom@19.3.1(react@19.3.1):
     dependencies:
-      react: 19.2.6
-      scheduler: 0.27.0
+      react: 19.3.1
+      scheduler: 0.28.0
 
-  react-remove-scroll-bar@2.3.8(react@19.2.6):
+  react-remove-scroll-bar@2.3.8(react@19.3.1):
     dependencies:
-      react: 19.2.6
-      react-style-singleton: 2.2.3(react@19.2.6)
+      react: 19.3.1
+      react-style-singleton: 2.2.3(react@19.3.1)
       tslib: 2.8.1
 
-  react-remove-scroll@2.7.2(react@19.2.6):
+  react-remove-scroll@2.7.2(react@19.3.1):
     dependencies:
-      react: 19.2.6
-      react-remove-scroll-bar: 2.3.8(react@19.2.6)
-      react-style-singleton: 2.2.3(react@19.2.6)
+      react: 19.3.1
+      react-remove-scroll-bar: 2.3.8(react@19.3.1)
+      react-style-singleton: 2.2.3(react@19.3.1)
       tslib: 2.8.1
-      use-callback-ref: 1.3.3(react@19.2.6)
-      use-sidecar: 1.1.3(react@19.2.6)
+      use-callback-ref: 1.3.3(react@19.3.1)
+      use-sidecar: 1.1.3(react@19.3.1)
 
-  react-stately@3.51.0(react@19.2.6):
+  react-stately@3.52.0(react@19.3.1):
     dependencies:
       '@internationalized/date': 3.12.4
-      '@internationalized/number': 3.6.9
+      '@internationalized/number': 3.6.10
       '@internationalized/string': 3.2.10
-      '@react-types/shared': 3.37.0(react@19.2.6)
-      '@swc/helpers': 0.5.23
-      react: 19.2.6
-      use-sync-external-store: 1.7.0(react@19.2.6)
+      '@react-types/shared': 3.37.1(react@19.3.1)
+      '@swc/helpers': 0.5.24
+      react: 19.3.1
+      use-sync-external-store: 1.7.0(react@19.3.1)
 
-  react-style-singleton@2.2.3(react@19.2.6):
+  react-style-singleton@2.2.3(react@19.3.1):
     dependencies:
       get-nonce: 1.0.1
-      react: 19.2.6
+      react: 19.3.1
       tslib: 2.8.1
 
-  react@19.2.6: {}
+  react@19.3.1: {}
 
   read-package-up@11.0.0:
     dependencies:
@@ -7419,14 +7427,14 @@ snapshots:
       '@rolldown/binding-win32-arm64-msvc': 1.2.15
       '@rolldown/binding-win32-x64-msvc': 1.2.15
 
-  ruru-types@2.0.0(@types/node@26.5.0)(graphql-ws@6.4.1(graphql@16.14.2)(ws@8.21.3))(graphql@16.14.2)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.7.0(react@19.2.6)):
+  ruru-types@2.0.1(@types/node@26.5.0)(graphql-ws@6.4.3(graphql@16.14.2)(ws@8.23.1))(graphql@16.14.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)):
     dependencies:
-      '@graphiql/toolkit': 0.11.3(@types/node@26.5.0)(graphql-ws@6.4.1(graphql@16.14.2)(ws@8.21.3))(graphql@16.14.2)
-      graphiql: 5.4.0(@types/node@26.5.0)(graphql-ws@6.4.1(graphql@16.14.2)(ws@8.21.3))(graphql@16.14.2)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.7.0(react@19.2.6))
+      '@graphiql/toolkit': 0.11.3(@types/node@26.5.0)(graphql-ws@6.4.3(graphql@16.14.2)(ws@8.23.1))(graphql@16.14.2)
+      graphiql: 5.4.0(@types/node@26.5.0)(graphql-ws@6.4.3(graphql@16.14.2)(ws@8.23.1))(graphql@16.14.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
       graphql: 16.14.2
     optionalDependencies:
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
     transitivePeerDependencies:
       - '@types/node'
       - '@types/react'
@@ -7435,18 +7443,18 @@ snapshots:
       - immer
       - use-sync-external-store
 
-  ruru@2.0.2(@types/node@26.5.0)(debug@4.4.3)(graphile-config@1.0.1)(graphql-ws@6.4.1(graphql@16.14.2)(ws@8.21.3))(graphql@16.14.2)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.7.0(react@19.2.6)):
+  ruru@2.0.4(@types/node@26.5.0)(debug@4.4.3)(graphile-config@1.1.3)(graphql-ws@6.4.3(graphql@16.14.2)(ws@8.23.1))(graphql@16.14.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)):
     dependencies:
       '@emotion/is-prop-valid': 1.4.0
-      graphile-config: 1.0.1
+      graphile-config: 1.1.3
       graphql: 16.14.2
       http-proxy: 1.18.1(debug@4.4.3)
-      ruru-types: 2.0.0(@types/node@26.5.0)(graphql-ws@6.4.1(graphql@16.14.2)(ws@8.21.3))(graphql@16.14.2)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)(use-sync-external-store@1.7.0(react@19.2.6))
+      ruru-types: 2.0.1(@types/node@26.5.0)(graphql-ws@6.4.3(graphql@16.14.2)(ws@8.23.1))(graphql@16.14.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
       tslib: 2.8.1
       yargs: 17.7.3
     optionalDependencies:
-      react: 19.2.6
-      react-dom: 19.2.6(react@19.2.6)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
     transitivePeerDependencies:
       - '@types/node'
       - '@types/react'
@@ -7458,13 +7466,11 @@ snapshots:
 
   safe-buffer@5.1.2: {}
 
-  safe-buffer@5.2.1: {}
-
   safe-stable-stringify@2.5.0: {}
 
   safer-buffer@2.1.2: {}
 
-  scheduler@0.27.0: {}
+  scheduler@0.28.0: {}
 
   secure-json-parse@4.1.0: {}
 
@@ -7672,13 +7678,13 @@ snapshots:
       has-flag: 4.0.0
       supports-color: 7.2.0
 
-  tabbable@6.5.1: {}
+  tabbable@6.5.2: {}
 
   tagged-tag@1.0.0: {}
 
-  tamedevil@0.1.1:
+  tamedevil@0.1.2:
     dependencies:
-      '@graphile/lru': 5.0.0
+      '@graphile/lru': 5.0.1
       tslib: 2.8.1
 
   temp-dir@3.0.0: {}
@@ -7791,8 +7797,7 @@ snapshots:
 
   undici-types@7.24.6: {}
 
-  undici-types@8.9.0:
-    optional: true
+  undici-types@8.9.0: {}
 
   undici@6.29.1: {}
 
@@ -7818,20 +7823,20 @@ snapshots:
 
   url-join@5.0.0: {}
 
-  use-callback-ref@1.3.3(react@19.2.6):
+  use-callback-ref@1.3.3(react@19.3.1):
     dependencies:
-      react: 19.2.6
+      react: 19.3.1
       tslib: 2.8.1
 
-  use-sidecar@1.1.3(react@19.2.6):
+  use-sidecar@1.1.3(react@19.3.1):
     dependencies:
       detect-node-es: 1.1.0
-      react: 19.2.6
+      react: 19.3.1
       tslib: 2.8.1
 
-  use-sync-external-store@1.7.0(react@19.2.6):
+  use-sync-external-store@1.7.0(react@19.3.1):
     dependencies:
-      react: 19.2.6
+      react: 19.3.1
 
   util-deprecate@1.0.2: {}
 
@@ -7883,7 +7888,7 @@ snapshots:
     transitivePeerDependencies:
       - msw
 
-  vscode-languageserver-types@3.18.5: {}
+  vscode-languageserver-types@3.18.6: {}
 
   web-worker@1.5.0: {}
 
@@ -7912,7 +7917,7 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  ws@8.21.3: {}
+  ws@8.23.1: {}
 
   xtend@4.0.2: {}
 
@@ -7962,7 +7967,7 @@ snapshots:
 
   zod@4.6.7: {}
 
-  zustand@5.0.16(react@19.2.6)(use-sync-external-store@1.7.0(react@19.2.6)):
+  zustand@5.1.0(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)):
     optionalDependencies:
-      react: 19.2.6
-      use-sync-external-store: 1.7.0(react@19.2.6)
+      react: 19.3.1
+      use-sync-external-store: 1.7.0(react@19.3.1)
