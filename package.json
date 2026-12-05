@@ -46,8 +46,6 @@
   "packageManager": "pnpm@9.15.9",
   "pnpm": {
     "overrides": {
-      "cross-spawn@>=7.0.0 <7.1.1": "^7.1.1",
-      "qs@>=6.7.0 <6.16.1": "^6.16.1",
       "esbuild@<0.25.0": "^0.25.0"
     }
   }
