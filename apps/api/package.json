@@ -19,7 +19,7 @@
     "@elitehub/queue-contracts": "workspace:*",
     "@elitehub/runtime-config": "workspace:*",
     "@escape.tech/graphql-armor": "3.2.0",
-    "@graphile/simplify-inflection": "8.0.0",
+    "@graphile/simplify-inflection": "9.0.1",
     "@haathie/postgraphile-otel": "0.1.0",
     "@haathie/postgraphile-reasonable-limits": "0.2.0",
     "@haathie/postgraphile-targeted-conditions": "0.1.1",
@@ -31,7 +31,7 @@
     "koa-bodyparser": "4.4.1",
     "lru-cache": "11.5.2",
     "pg": "8.23.0",
-    "postgraphile": "5.0.3",
+    "postgraphile": "5.2.2",
     "rate-limiter-flexible": "11.2.0",
     "zod": "4.6.7"
   },

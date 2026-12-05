@@ -45,7 +45,7 @@ export const SystemPowerplayStateConditionPlugin = addPgTableCondition(
       throw new Error("Missing pg resource 'systems'.")
     }
 
-    const powerplayStateCodec = systemsResource.codec.attributes.powerplayState?.codec
+    const powerplayStateCodec = systemsResource.codec.attributes?.powerplayState?.codec
     const powerplayState = powerplayStateCodec
       ? build.getGraphQLTypeByPgCodec(powerplayStateCodec, 'input')
       : null
