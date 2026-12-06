@@ -263,6 +263,8 @@ export const Systems = pgTable(
     powerplayStateControlProgress: doublePrecision(),
     powerplayStateReinforcement: doublePrecision(),
     powerplayStateUndermining: doublePrecision(),
+    // Timestamp of the last EDDN message applied to this system's faction data
+    factionsObservedAt: timestamp({ withTimezone: true }),
     createdAt: timestamp().notNull().defaultNow(),
     updatedAt: timestamp().notNull().defaultNow(),
   },

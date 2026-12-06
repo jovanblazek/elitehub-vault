@@ -1,0 +1,1 @@
+ALTER TABLE "systems" ADD COLUMN "factionsObservedAt" timestamp with time zone;

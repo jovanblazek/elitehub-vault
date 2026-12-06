@@ -44,6 +44,12 @@ export const smartTagsConfig: Parameters<typeof jsonPgSmartTags>[0] = {
       },
     },
     attribute: {
+      'systems.factionsObservedAt': {
+        tags: {
+          // Internal stale-message guard for the EDDN worker
+          behavior: '-*',
+        },
+      },
       'systems.government': {
         tags: {
           behavior: '+filterBy',

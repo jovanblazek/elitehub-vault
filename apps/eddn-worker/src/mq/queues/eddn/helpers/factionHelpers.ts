@@ -8,7 +8,7 @@ import {
   Stations,
   Systems,
 } from '@elitehub/db/schema'
-import { eq, and, notInArray, sql } from 'drizzle-orm'
+import { eq, and, or, isNull, lte, notInArray, sql } from 'drizzle-orm'
 import {
   FactionsInsertSchema,
   FactionStatesInsertSchema,
@@ -327,6 +327,37 @@ const upsertFactionConflicts = async (
 }
 
 /**
+ * Returns false when the system already has faction data from a newer message.
+ * One message carries the full faction list of a system, so the check is per system:
+ * a per-row timestamp cannot remember deleted rows and could apply part of a message.
+ */
+const advanceFactionsObservedAt = async (tx: Transaction, systemId: string, observedAt: Date) => {
+  const advanced = await tx
+    .update(Systems)
+    .set({ factionsObservedAt: observedAt })
+    .where(
+      and(
+        eq(Systems.id, systemId),
+        or(isNull(Systems.factionsObservedAt), lte(Systems.factionsObservedAt, observedAt))
+      )
+    )
+    .returning({ id: Systems.id })
+
+  if (advanced.length > 0) {
+    return true
+  }
+
+  const [system] = await tx
+    .select({ factionsObservedAt: Systems.factionsObservedAt })
+    .from(Systems)
+    .where(eq(Systems.id, systemId))
+  console.log(
+    `[EDDN Worker] Skipping stale faction data for system ${systemId}: message time ${observedAt.toISOString()}, stored time ${system?.factionsObservedAt?.toISOString()}`
+  )
+  return false
+}
+
+/**
  * Processes all faction-related data for a system
  */
 export const processFactionsData = async (
@@ -335,6 +366,12 @@ export const processFactionsData = async (
   systemId: string
 ) => {
   if (!message.Factions || message.Factions.length === 0) {
+    return
+  }
+
+  // BullMQ delivers the timestamp as a string
+  const observedAt = new Date(message.timestamp)
+  if (!(await advanceFactionsObservedAt(tx, systemId, observedAt))) {
     return
   }
 
@@ -352,8 +389,7 @@ export const processFactionsData = async (
     tx,
     buildFactionStateHistoryRows({
       systemId,
-      // BullMQ delivers the timestamp as a string
-      observedAt: new Date(message.timestamp),
+      observedAt,
       removedFactionIds,
       changedRows,
     })
