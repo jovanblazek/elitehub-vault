@@ -148,8 +148,8 @@ const syncSystemControllingFaction = async (
 const ANTI_REVERT_RECENT_CHANGE_WINDOW = sql.raw(`interval '12 hours'`)
 const ANTI_REVERT_HISTORY_LOOKBACK = sql.raw(`interval '48 hours'`)
 
-// `updatedAt` is a timestamp without time zone that holds UTC.
-// The explicit conversion keeps the comparison with timestamptz correct in any session time zone.
+// `updatedAt` is a timestamp without time zone. Updates write it from a JS Date, which is UTC.
+// First inserts use `defaultNow()`, which is UTC only because the database session runs in UTC.
 const currentStateSetAt = sql`("factionStates"."updatedAt" AT TIME ZONE 'UTC')`
 
 const payloadChanged = sql`(
