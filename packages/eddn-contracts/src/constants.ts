@@ -12,13 +12,13 @@ export const SUPPORTED_EDDN_SOFTWARE_PREFIXES = [
 ] as const
 export const SUPPORTED_EDDN_EVENTS = ['FSDJump', 'Location', 'Docked'] as const
 export const EDDN_IGNORE_OLDER_THAN_MS = 10 * 60 * 1000
+// A message from a client with a wrong clock must not look newer than real data.
+export const EDDN_IGNORE_NEWER_THAN_MS = 5 * 60 * 1000
 
 const supportedEvents = new Set<string>(SUPPORTED_EDDN_EVENTS)
 
-export const isSupportedEddnMessage = (
-  message: EDDNJournalMessage,
-  now = Date.now()
-): boolean => {
+export const isSupportedEddnMessage = (message: EDDNJournalMessage, now = Date.now()): boolean => {
+  const timestamp = new Date(message.message.timestamp).getTime()
   return (
     message.$schemaRef === EDDN_JOURNAL_EVENT_SCHEMA &&
     message.header.gameversion?.startsWith(EDDN_MAJOR_GAME_VERSION) === true &&
@@ -26,6 +26,7 @@ export const isSupportedEddnMessage = (
       message.header.softwareName.startsWith(prefix)
     ) &&
     supportedEvents.has(message.message.event) &&
-    new Date(message.message.timestamp).getTime() >= now - EDDN_IGNORE_OLDER_THAN_MS
+    timestamp >= now - EDDN_IGNORE_OLDER_THAN_MS &&
+    timestamp <= now + EDDN_IGNORE_NEWER_THAN_MS
   )
 }
