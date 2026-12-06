@@ -361,23 +361,10 @@ export const FactionStateHistory = pgTable(
         AND ${table.activeStatesRaw} IS NULL AND ${table.pendingStatesRaw} IS NULL AND ${table.recoveringStatesRaw} IS NULL
       )`
     ),
-    index('factionStateHistory_createdAt_id_index').on(table.createdAt.desc(), table.id.desc()),
-    index('factionStateHistory_factionId_createdAt_id_index').on(
-      table.factionId,
-      table.createdAt.desc(),
-      table.id.desc()
-    ),
-    index('factionStateHistory_systemId_createdAt_id_index').on(
-      table.systemId,
-      table.createdAt.desc(),
-      table.id.desc()
-    ),
-    index('factionStateHistory_factionId_systemId_createdAt_id_index').on(
-      table.factionId,
-      table.systemId,
-      table.createdAt.desc(),
-      table.id.desc()
-    ),
+    index().on(table.createdAt.desc(), table.id.desc()),
+    index().on(table.factionId, table.createdAt.desc(), table.id.desc()),
+    index().on(table.systemId, table.createdAt.desc(), table.id.desc()),
+    index().on(table.factionId, table.systemId, table.createdAt.desc(), table.id.desc()),
   ]
 )
 

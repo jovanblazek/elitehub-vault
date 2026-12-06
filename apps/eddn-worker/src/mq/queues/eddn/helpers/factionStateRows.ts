@@ -13,16 +13,14 @@ type FactionStateRow = typeof FactionStates.$inferSelect
 
 export type FactionStateHistoryInsertRow = typeof FactionStateHistory.$inferInsert
 
-const compareStrings = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)
-
 const mapFactionStates = (states: { State: string }[] | undefined) =>
   (states ?? [])
     .map((state) => mapFactionState(state.State))
     .filter((state): state is FactionState => Boolean(state))
-    .toSorted(compareStrings)
+    .toSorted()
 
 const sortRawStates = <T extends { State: string }>(states: T[] | undefined) =>
-  (states ?? []).toSorted((a, b) => compareStrings(a.State, b.State))
+  (states ?? []).toSorted((a, b) => a.State.localeCompare(b.State, 'en'))
 
 /**
  * States are sorted so that a message that only reorders them does not count as a change.
