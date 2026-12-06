@@ -326,6 +326,19 @@ const upsertFactionConflicts = async (
   )
 }
 
+const getFactionsObservedAt = async (tx: Transaction, systemId: string) => {
+  const [system] = await tx
+    .select({ factionsObservedAt: Systems.factionsObservedAt })
+    .from(Systems)
+    .where(eq(Systems.id, systemId))
+
+  return system?.factionsObservedAt ?? null
+}
+
+const setFactionsObservedAt = async (tx: Transaction, systemId: string, observedAt: Date) => {
+  await tx.update(Systems).set({ factionsObservedAt: observedAt }).where(eq(Systems.id, systemId))
+}
+
 /**
  * Processes all faction-related data for a system
  */
@@ -337,6 +350,17 @@ export const processFactionsData = async (
   if (!message.Factions || message.Factions.length === 0) {
     return
   }
+
+  // BullMQ delivers the timestamp as a string
+  const messageTimestamp = new Date(message.timestamp)
+  const factionsObservedAt = await getFactionsObservedAt(tx, systemId)
+  if (factionsObservedAt && messageTimestamp < factionsObservedAt) {
+    console.log(
+      `[EDDN Worker] Skipping stale faction data for system ${systemId}: message time ${messageTimestamp.toISOString()}, stored time ${factionsObservedAt.toISOString()}`
+    )
+    return
+  }
+  await setFactionsObservedAt(tx, systemId, messageTimestamp)
 
   const factions = await upsertFactions(tx, message.Factions)
   const factionIdMap = createFactionIdMap(factions)
@@ -352,8 +376,7 @@ export const processFactionsData = async (
     tx,
     buildFactionStateHistoryRows({
       systemId,
-      // BullMQ delivers the timestamp as a string
-      observedAt: new Date(message.timestamp),
+      observedAt: messageTimestamp,
       removedFactionIds,
       changedRows,
     })
