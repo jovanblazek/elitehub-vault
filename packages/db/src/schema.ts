@@ -15,6 +15,7 @@ import {
   smallint,
   integer,
   index,
+  check,
 } from 'drizzle-orm/pg-core'
 
 function enumToPgEnum<T extends Record<string, any>>(myEnum: T): [T[keyof T], ...T[keyof T][]] {
@@ -333,21 +334,37 @@ export const FactionStateHistory = pgTable(
     systemId: uuid()
       .notNull()
       .references(() => Systems.id, { onDelete: 'cascade' }),
-    isPresent: boolean().notNull().default(true),
+    isPresent: boolean().notNull(),
+    influence: doublePrecision(),
     happiness: FactionHappinessEnum(),
-    influence: doublePrecision().notNull(),
-    activeStates: FactionStateEnum().array().default([]).notNull(),
-    recoveringStates: FactionStateEnum().array().default([]).notNull(),
-    pendingStates: FactionStateEnum().array().default([]).notNull(),
-    activeStatesRaw: jsonb().default([]).notNull(),
-    recoveringStatesRaw: jsonb().default([]).notNull(),
-    pendingStatesRaw: jsonb().default([]).notNull(),
-    createdAt: timestamp().notNull().defaultNow(),
+    activeStates: FactionStateEnum().array(),
+    pendingStates: FactionStateEnum().array(),
+    recoveringStates: FactionStateEnum().array(),
+    activeStatesRaw: jsonb(),
+    pendingStatesRaw: jsonb(),
+    recoveringStatesRaw: jsonb(),
+    // EDDN message timestamp (game time)
+    observedAt: timestamp({ withTimezone: true }).notNull(),
+    // Ingestion time, used for ordering
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [
-    index().on(table.systemId, table.createdAt),
-    index().on(table.factionId, table.createdAt),
-    index().on(table.isPresent, table.createdAt),
+    check(
+      'factionStateHistory_payload_matches_presence',
+      sql`(
+        ${table.isPresent} AND ${table.influence} IS NOT NULL
+        AND ${table.activeStates} IS NOT NULL AND ${table.pendingStates} IS NOT NULL AND ${table.recoveringStates} IS NOT NULL
+        AND ${table.activeStatesRaw} IS NOT NULL AND ${table.pendingStatesRaw} IS NOT NULL AND ${table.recoveringStatesRaw} IS NOT NULL
+      ) OR (
+        NOT ${table.isPresent} AND ${table.influence} IS NULL AND ${table.happiness} IS NULL
+        AND ${table.activeStates} IS NULL AND ${table.pendingStates} IS NULL AND ${table.recoveringStates} IS NULL
+        AND ${table.activeStatesRaw} IS NULL AND ${table.pendingStatesRaw} IS NULL AND ${table.recoveringStatesRaw} IS NULL
+      )`
+    ),
+    index().on(table.createdAt.desc(), table.id.desc()),
+    index().on(table.factionId, table.createdAt.desc(), table.id.desc()),
+    index().on(table.systemId, table.createdAt.desc(), table.id.desc()),
+    index().on(table.factionId, table.systemId, table.createdAt.desc(), table.id.desc()),
   ]
 )
 

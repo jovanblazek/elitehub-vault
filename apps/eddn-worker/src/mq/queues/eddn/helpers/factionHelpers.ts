@@ -3,6 +3,7 @@ import {
   Factions,
   SystemFactions,
   FactionStates,
+  FactionStateHistory,
   FactionConflicts,
   Stations,
   Systems,
@@ -11,6 +12,7 @@ import { eq, and, notInArray, sql } from 'drizzle-orm'
 import {
   FactionsInsertSchema,
   FactionStatesInsertSchema,
+  FactionStateHistoryInsertSchema,
   FactionConflictsInsertSchema,
 } from '../validationSchemas.js'
 import {
@@ -21,10 +23,11 @@ import {
 } from '../constants.js'
 import type { Transaction } from './systemHelpers.js'
 import {
-  appendFactionStateHistory,
+  buildFactionStateHistoryRows,
   buildFactionStateWriteRows,
   type FactionMessage,
-} from './factionHistory.js'
+  type FactionStateHistoryInsertRow,
+} from './factionStateRows.js'
 
 /**
  * Upserts factions and returns the inserted/updated factions
@@ -98,22 +101,27 @@ const upsertSystemFactions = async (
 }
 
 /**
- * Cleans up faction states for factions no longer in the system
+ * Cleans up faction states for factions no longer in the system and returns their faction IDs
  */
 const cleanupFactionStates = async (
   tx: Transaction,
   systemId: string,
   factions: { id: string }[]
 ) => {
-  await tx.delete(FactionStates).where(
-    and(
-      eq(FactionStates.systemId, systemId),
-      notInArray(
-        FactionStates.factionId,
-        factions.map(({ id }) => id)
+  const removedRows = await tx
+    .delete(FactionStates)
+    .where(
+      and(
+        eq(FactionStates.systemId, systemId),
+        notInArray(
+          FactionStates.factionId,
+          factions.map(({ id }) => id)
+        )
       )
     )
-  )
+    .returning({ factionId: FactionStates.factionId })
+
+  return removedRows.map(({ factionId }) => factionId)
 }
 
 const syncSystemControllingFaction = async (
@@ -135,7 +143,8 @@ const syncSystemControllingFaction = async (
 }
 
 /**
- * Upserts faction states for all factions in the system
+ * Upserts faction states for all factions in the system.
+ * Returns only rows that were inserted or really updated, because `setWhere` skips unchanged rows.
  */
 const upsertFactionStates = async (
   tx: Transaction,
@@ -143,12 +152,10 @@ const upsertFactionStates = async (
   message: FactionMessage,
   factionIdMap: Record<string, string>
 ) => {
-  if (!message.Factions) return
-
   const factionStatesData = buildFactionStateWriteRows(systemId, message, factionIdMap)
   const validatedFactionStatesData = FactionStatesInsertSchema.array().parse(factionStatesData)
 
-  await tx
+  return tx
     .insert(FactionStates)
     .values(validatedFactionStatesData)
     .onConflictDoUpdate({
@@ -175,6 +182,19 @@ const upsertFactionStates = async (
         OR "factionStates"."pendingStatesRaw" IS DISTINCT FROM excluded."pendingStatesRaw"
       `,
     })
+    .returning()
+}
+
+const insertFactionStateHistory = async (
+  tx: Transaction,
+  historyRows: FactionStateHistoryInsertRow[]
+) => {
+  if (historyRows.length === 0) {
+    return
+  }
+
+  const validatedHistoryRows = FactionStateHistoryInsertSchema.array().parse(historyRows)
+  await tx.insert(FactionStateHistory).values(validatedHistoryRows)
 }
 
 /**
@@ -325,9 +345,18 @@ export const processFactionsData = async (
     : null
 
   await upsertSystemFactions(tx, systemId, factions)
+  const removedFactionIds = await cleanupFactionStates(tx, systemId, factions)
   await syncSystemControllingFaction(tx, systemId, controllingFactionId)
-  await appendFactionStateHistory(tx, systemId, message, factionIdMap)
-  await cleanupFactionStates(tx, systemId, factions)
-  await upsertFactionStates(tx, systemId, message, factionIdMap)
+  const changedRows = await upsertFactionStates(tx, systemId, message, factionIdMap)
+  await insertFactionStateHistory(
+    tx,
+    buildFactionStateHistoryRows({
+      systemId,
+      // BullMQ delivers the timestamp as a string
+      observedAt: new Date(message.timestamp),
+      removedFactionIds,
+      changedRows,
+    })
+  )
   await upsertFactionConflicts(tx, systemId, message)
 }
