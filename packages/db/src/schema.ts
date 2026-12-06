@@ -363,10 +363,16 @@ export const FactionStateHistory = pgTable(
         AND ${table.activeStatesRaw} IS NULL AND ${table.pendingStatesRaw} IS NULL AND ${table.recoveringStatesRaw} IS NULL
       )`
     ),
-    index().on(table.createdAt.desc(), table.id.desc()),
-    index().on(table.factionId, table.createdAt.desc(), table.id.desc()),
-    index().on(table.systemId, table.createdAt.desc(), table.id.desc()),
-    index().on(table.factionId, table.systemId, table.createdAt.desc(), table.id.desc()),
+    // NULLS FIRST matches the plain DESC that PostGraphile emits, so the index serves the sort
+    index().on(table.createdAt.desc().nullsFirst(), table.id.desc().nullsFirst()),
+    index().on(table.factionId, table.createdAt.desc().nullsFirst(), table.id.desc().nullsFirst()),
+    index().on(table.systemId, table.createdAt.desc().nullsFirst(), table.id.desc().nullsFirst()),
+    index().on(
+      table.factionId,
+      table.systemId,
+      table.createdAt.desc().nullsFirst(),
+      table.id.desc().nullsFirst()
+    ),
   ]
 )
 
