@@ -1,5 +1,5 @@
 {
-  "id": "7fc5d1f9-d8ce-40dc-87da-63d79f201826",
+  "id": "79a16ee1-3ccb-416f-bb77-aa6a99b518bc",
   "prevId": "9a102062-25fa-46bc-9a78-306366baf98a",
   "version": "7",
   "dialect": "postgresql",
@@ -415,8 +415,13 @@
           "name": "isPresent",
           "type": "boolean",
           "primaryKey": false,
-          "notNull": true,
-          "default": true
+          "notNull": true
+        },
+        "influence": {
+          "name": "influence",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": false
         },
         "happiness": {
           "name": "happiness",
@@ -425,79 +430,73 @@
           "primaryKey": false,
           "notNull": false
         },
-        "influence": {
-          "name": "influence",
-          "type": "double precision",
-          "primaryKey": false,
-          "notNull": true
-        },
         "activeStates": {
           "name": "activeStates",
           "type": "factionStateEnum[]",
           "typeSchema": "public",
           "primaryKey": false,
-          "notNull": true,
-          "default": "'{}'"
-        },
-        "recoveringStates": {
-          "name": "recoveringStates",
-          "type": "factionStateEnum[]",
-          "typeSchema": "public",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'{}'"
+          "notNull": false
         },
         "pendingStates": {
           "name": "pendingStates",
           "type": "factionStateEnum[]",
           "typeSchema": "public",
           "primaryKey": false,
-          "notNull": true,
-          "default": "'{}'"
+          "notNull": false
+        },
+        "recoveringStates": {
+          "name": "recoveringStates",
+          "type": "factionStateEnum[]",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
         },
         "activeStatesRaw": {
           "name": "activeStatesRaw",
           "type": "jsonb",
           "primaryKey": false,
-          "notNull": true,
-          "default": "'[]'::jsonb"
-        },
-        "recoveringStatesRaw": {
-          "name": "recoveringStatesRaw",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'[]'::jsonb"
+          "notNull": false
         },
         "pendingStatesRaw": {
           "name": "pendingStatesRaw",
           "type": "jsonb",
           "primaryKey": false,
-          "notNull": true,
-          "default": "'[]'::jsonb"
+          "notNull": false
+        },
+        "recoveringStatesRaw": {
+          "name": "recoveringStatesRaw",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "observedAt": {
+          "name": "observedAt",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
         },
         "createdAt": {
           "name": "createdAt",
-          "type": "timestamp",
+          "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": true,
           "default": "now()"
         }
       },
       "indexes": {
-        "factionStateHistory_systemId_createdAt_index": {
-          "name": "factionStateHistory_systemId_createdAt_index",
+        "factionStateHistory_createdAt_id_index": {
+          "name": "factionStateHistory_createdAt_id_index",
           "columns": [
-            {
-              "expression": "systemId",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
             {
               "expression": "createdAt",
               "isExpression": false,
-              "asc": true,
+              "asc": false,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": false,
               "nulls": "last"
             }
           ],
@@ -506,8 +505,8 @@
           "method": "btree",
           "with": {}
         },
-        "factionStateHistory_factionId_createdAt_index": {
-          "name": "factionStateHistory_factionId_createdAt_index",
+        "factionStateHistory_factionId_createdAt_id_index": {
+          "name": "factionStateHistory_factionId_createdAt_id_index",
           "columns": [
             {
               "expression": "factionId",
@@ -518,7 +517,13 @@
             {
               "expression": "createdAt",
               "isExpression": false,
-              "asc": true,
+              "asc": false,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": false,
               "nulls": "last"
             }
           ],
@@ -527,11 +532,11 @@
           "method": "btree",
           "with": {}
         },
-        "factionStateHistory_isPresent_createdAt_index": {
-          "name": "factionStateHistory_isPresent_createdAt_index",
+        "factionStateHistory_systemId_createdAt_id_index": {
+          "name": "factionStateHistory_systemId_createdAt_id_index",
           "columns": [
             {
-              "expression": "isPresent",
+              "expression": "systemId",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -539,7 +544,46 @@
             {
               "expression": "createdAt",
               "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "factionStateHistory_factionId_systemId_createdAt_id_index": {
+          "name": "factionStateHistory_factionId_systemId_createdAt_id_index",
+          "columns": [
+            {
+              "expression": "factionId",
+              "isExpression": false,
               "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "systemId",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "createdAt",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": false,
               "nulls": "last"
             }
           ],
@@ -580,7 +624,12 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
-      "checkConstraints": {},
+      "checkConstraints": {
+        "factionStateHistory_payload_matches_presence": {
+          "name": "factionStateHistory_payload_matches_presence",
+          "value": "(\n        \"factionStateHistory\".\"isPresent\" AND \"factionStateHistory\".\"influence\" IS NOT NULL\n        AND \"factionStateHistory\".\"activeStates\" IS NOT NULL AND \"factionStateHistory\".\"pendingStates\" IS NOT NULL AND \"factionStateHistory\".\"recoveringStates\" IS NOT NULL\n        AND \"factionStateHistory\".\"activeStatesRaw\" IS NOT NULL AND \"factionStateHistory\".\"pendingStatesRaw\" IS NOT NULL AND \"factionStateHistory\".\"recoveringStatesRaw\" IS NOT NULL\n      ) OR (\n        NOT \"factionStateHistory\".\"isPresent\" AND \"factionStateHistory\".\"influence\" IS NULL AND \"factionStateHistory\".\"happiness\" IS NULL\n        AND \"factionStateHistory\".\"activeStates\" IS NULL AND \"factionStateHistory\".\"pendingStates\" IS NULL AND \"factionStateHistory\".\"recoveringStates\" IS NULL\n        AND \"factionStateHistory\".\"activeStatesRaw\" IS NULL AND \"factionStateHistory\".\"pendingStatesRaw\" IS NULL AND \"factionStateHistory\".\"recoveringStatesRaw\" IS NULL\n      )"
+        }
+      },
       "isRLSEnabled": false
     },
     "public.factionStates": {
