@@ -142,9 +142,50 @@ const syncSystemControllingFaction = async (
     .where(eq(Systems.id, systemId))
 }
 
+// After the BGS tick, some players send pre-tick data for a few hours.
+// A real return to an earlier state needs at least one more tick, so it is only accepted
+// once the current state is older than the recent-change window.
+const ANTI_REVERT_RECENT_CHANGE_WINDOW = sql.raw(`interval '12 hours'`)
+const ANTI_REVERT_HISTORY_LOOKBACK = sql.raw(`interval '48 hours'`)
+
+// `updatedAt` is a timestamp without time zone that holds UTC.
+// The explicit conversion keeps the comparison with timestamptz correct in any session time zone.
+const currentStateSetAt = sql`("factionStates"."updatedAt" AT TIME ZONE 'UTC')`
+
+const payloadChanged = sql`(
+  "factionStates"."happiness" IS DISTINCT FROM excluded."happiness"
+  OR "factionStates"."influence" IS DISTINCT FROM excluded."influence"
+  OR "factionStates"."activeStates" IS DISTINCT FROM excluded."activeStates"
+  OR "factionStates"."recoveringStates" IS DISTINCT FROM excluded."recoveringStates"
+  OR "factionStates"."pendingStates" IS DISTINCT FROM excluded."pendingStates"
+  OR "factionStates"."activeStatesRaw" IS DISTINCT FROM excluded."activeStatesRaw"
+  OR "factionStates"."recoveringStatesRaw" IS DISTINCT FROM excluded."recoveringStatesRaw"
+  OR "factionStates"."pendingStatesRaw" IS DISTINCT FROM excluded."pendingStatesRaw"
+)`
+
+const revertsRecentChange = sql`(
+  ${currentStateSetAt} > now() - ${ANTI_REVERT_RECENT_CHANGE_WINDOW}
+  AND EXISTS (
+    SELECT 1 FROM "factionStateHistory" h
+    WHERE h."factionId" = "factionStates"."factionId"
+      AND h."systemId" = "factionStates"."systemId"
+      AND h."createdAt" < ${currentStateSetAt}
+      AND h."createdAt" >= ${currentStateSetAt} - ${ANTI_REVERT_HISTORY_LOOKBACK}
+      AND h."influence" = excluded."influence"
+      AND h."happiness" IS NOT DISTINCT FROM excluded."happiness"
+      AND h."activeStates" = excluded."activeStates"
+      AND h."recoveringStates" = excluded."recoveringStates"
+      AND h."pendingStates" = excluded."pendingStates"
+      AND h."activeStatesRaw" = excluded."activeStatesRaw"
+      AND h."recoveringStatesRaw" = excluded."recoveringStatesRaw"
+      AND h."pendingStatesRaw" = excluded."pendingStatesRaw"
+  )
+)`
+
 /**
  * Upserts faction states for all factions in the system.
- * Returns only rows that were inserted or really updated, because `setWhere` skips unchanged rows.
+ * Returns only rows that were inserted or really updated. `setWhere` skips rows with an
+ * unchanged payload and rows that would revert a recent change.
  */
 const upsertFactionStates = async (
   tx: Transaction,
@@ -171,16 +212,7 @@ const upsertFactionStates = async (
         pendingStatesRaw: sql`excluded."pendingStatesRaw"`,
         updatedAt: new Date(),
       },
-      setWhere: sql`
-        "factionStates"."happiness" IS DISTINCT FROM excluded."happiness"
-        OR "factionStates"."influence" IS DISTINCT FROM excluded."influence"
-        OR "factionStates"."activeStates" IS DISTINCT FROM excluded."activeStates"
-        OR "factionStates"."recoveringStates" IS DISTINCT FROM excluded."recoveringStates"
-        OR "factionStates"."pendingStates" IS DISTINCT FROM excluded."pendingStates"
-        OR "factionStates"."activeStatesRaw" IS DISTINCT FROM excluded."activeStatesRaw"
-        OR "factionStates"."recoveringStatesRaw" IS DISTINCT FROM excluded."recoveringStatesRaw"
-        OR "factionStates"."pendingStatesRaw" IS DISTINCT FROM excluded."pendingStatesRaw"
-      `,
+      setWhere: sql`${payloadChanged} AND NOT ${revertsRecentChange}`,
     })
     .returning()
 }
@@ -372,6 +404,12 @@ export const processFactionsData = async (
   const removedFactionIds = await cleanupFactionStates(tx, systemId, factions)
   await syncSystemControllingFaction(tx, systemId, controllingFactionId)
   const changedRows = await upsertFactionStates(tx, systemId, message, factionIdMap)
+  const notWrittenCount = message.Factions.length - changedRows.length
+  if (notWrittenCount > 0) {
+    console.log(
+      `[EDDN Worker] ${notWrittenCount} faction state rows not written for system ${systemId} (unchanged or anti-revert)`
+    )
+  }
   await insertFactionStateHistory(
     tx,
     buildFactionStateHistoryRows({
