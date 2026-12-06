@@ -148,10 +148,6 @@ const syncSystemControllingFaction = async (
 const ANTI_REVERT_RECENT_CHANGE_WINDOW = sql.raw(`interval '12 hours'`)
 const ANTI_REVERT_HISTORY_LOOKBACK = sql.raw(`interval '48 hours'`)
 
-// `updatedAt` is a timestamp without time zone. Updates write it from a JS Date, which is UTC.
-// First inserts use `defaultNow()`, which is UTC only because the database session runs in UTC.
-const currentStateSetAt = sql`("factionStates"."updatedAt" AT TIME ZONE 'UTC')`
-
 const payloadChanged = sql`(
   "factionStates"."happiness" IS DISTINCT FROM excluded."happiness"
   OR "factionStates"."influence" IS DISTINCT FROM excluded."influence"
@@ -164,13 +160,13 @@ const payloadChanged = sql`(
 )`
 
 const revertsRecentChange = sql`(
-  ${currentStateSetAt} > now() - ${ANTI_REVERT_RECENT_CHANGE_WINDOW}
+  "factionStates"."updatedAt" > now() - ${ANTI_REVERT_RECENT_CHANGE_WINDOW}
   AND EXISTS (
     SELECT 1 FROM "factionStateHistory" h
     WHERE h."factionId" = "factionStates"."factionId"
       AND h."systemId" = "factionStates"."systemId"
-      AND h."createdAt" < ${currentStateSetAt}
-      AND h."createdAt" >= ${currentStateSetAt} - ${ANTI_REVERT_HISTORY_LOOKBACK}
+      AND h."createdAt" < "factionStates"."updatedAt"
+      AND h."createdAt" >= "factionStates"."updatedAt" - ${ANTI_REVERT_HISTORY_LOOKBACK}
       AND h."influence" = excluded."influence"
       AND h."happiness" IS NOT DISTINCT FROM excluded."happiness"
       AND h."activeStates" = excluded."activeStates"
