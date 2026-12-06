@@ -349,7 +349,6 @@ export const FactionStateHistory = pgTable(
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [
-    // A present row carries the full state and an absence row carries none
     check(
       'factionStateHistory_payload_matches_presence',
       sql`(

@@ -7,9 +7,9 @@ import { mapHappiness, mapFactionState } from '../constants.js'
 
 export type FactionMessage = EDDNJournalLocationMessage | EDDNJournalFSDJumpMessage
 
-export type FactionStateInsertRow = typeof FactionStates.$inferInsert
+type FactionStateInsertRow = typeof FactionStates.$inferInsert
 
-export type FactionStateRow = typeof FactionStates.$inferSelect
+type FactionStateRow = typeof FactionStates.$inferSelect
 
 export type FactionStateHistoryInsertRow = typeof FactionStateHistory.$inferInsert
 

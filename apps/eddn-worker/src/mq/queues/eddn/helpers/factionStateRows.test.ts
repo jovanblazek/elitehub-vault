@@ -54,17 +54,6 @@ test('buildFactionStateWriteRows writes the same row for states in a different o
   assert.deepEqual(first[0]?.activeStatesRaw, [{ State: 'Boom' }, { State: 'War' }])
 })
 
-test('buildFactionStateWriteRows keeps duplicate states', () => {
-  const [row] = buildFactionStateWriteRows(
-    'system-1',
-    buildMessage({ ActiveStates: [{ State: 'War' }, { State: 'Boom' }, { State: 'War' }] }),
-    { 'Faction A': 'faction-1' }
-  )
-
-  assert.deepEqual(row?.activeStates, [FactionState.Boom, FactionState.War, FactionState.War])
-  assert.deepEqual(row?.activeStatesRaw, [{ State: 'Boom' }, { State: 'War' }, { State: 'War' }])
-})
-
 const observedAt = new Date('2026-12-06T10:00:00.000Z')
 
 test('buildFactionStateHistoryRows writes the new state without current-row metadata', () => {

@@ -26,6 +26,7 @@ import {
   buildFactionStateHistoryRows,
   buildFactionStateWriteRows,
   type FactionMessage,
+  type FactionStateHistoryInsertRow,
 } from './factionStateRows.js'
 
 /**
@@ -186,7 +187,7 @@ const upsertFactionStates = async (
 
 const insertFactionStateHistory = async (
   tx: Transaction,
-  historyRows: ReturnType<typeof buildFactionStateHistoryRows>
+  historyRows: FactionStateHistoryInsertRow[]
 ) => {
   if (historyRows.length === 0) {
     return
@@ -344,8 +345,8 @@ export const processFactionsData = async (
     : null
 
   await upsertSystemFactions(tx, systemId, factions)
-  await syncSystemControllingFaction(tx, systemId, controllingFactionId)
   const removedFactionIds = await cleanupFactionStates(tx, systemId, factions)
+  await syncSystemControllingFaction(tx, systemId, controllingFactionId)
   const changedRows = await upsertFactionStates(tx, systemId, message, factionIdMap)
   await insertFactionStateHistory(
     tx,
