@@ -8,7 +8,7 @@ import {
   Stations,
   Systems,
 } from '@elitehub/db/schema'
-import { eq, and, or, isNull, lte, notInArray, sql } from 'drizzle-orm'
+import { eq, and, notInArray, sql } from 'drizzle-orm'
 import {
   FactionsInsertSchema,
   FactionStatesInsertSchema,
@@ -326,35 +326,17 @@ const upsertFactionConflicts = async (
   )
 }
 
-/**
- * Returns false when the system already has faction data from a newer message.
- * One message carries the full faction list of a system, so the check is per system:
- * a per-row timestamp cannot remember deleted rows and could apply part of a message.
- */
-const advanceFactionsObservedAt = async (tx: Transaction, systemId: string, observedAt: Date) => {
-  const advanced = await tx
-    .update(Systems)
-    .set({ factionsObservedAt: observedAt })
-    .where(
-      and(
-        eq(Systems.id, systemId),
-        or(isNull(Systems.factionsObservedAt), lte(Systems.factionsObservedAt, observedAt))
-      )
-    )
-    .returning({ id: Systems.id })
-
-  if (advanced.length > 0) {
-    return true
-  }
-
+const getFactionsObservedAt = async (tx: Transaction, systemId: string) => {
   const [system] = await tx
     .select({ factionsObservedAt: Systems.factionsObservedAt })
     .from(Systems)
     .where(eq(Systems.id, systemId))
-  console.log(
-    `[EDDN Worker] Skipping stale faction data for system ${systemId}: message time ${observedAt.toISOString()}, stored time ${system?.factionsObservedAt?.toISOString()}`
-  )
-  return false
+
+  return system?.factionsObservedAt ?? null
+}
+
+const setFactionsObservedAt = async (tx: Transaction, systemId: string, observedAt: Date) => {
+  await tx.update(Systems).set({ factionsObservedAt: observedAt }).where(eq(Systems.id, systemId))
 }
 
 /**
@@ -370,10 +352,15 @@ export const processFactionsData = async (
   }
 
   // BullMQ delivers the timestamp as a string
-  const observedAt = new Date(message.timestamp)
-  if (!(await advanceFactionsObservedAt(tx, systemId, observedAt))) {
+  const messageTimestamp = new Date(message.timestamp)
+  const factionsObservedAt = await getFactionsObservedAt(tx, systemId)
+  if (factionsObservedAt && messageTimestamp < factionsObservedAt) {
+    console.log(
+      `[EDDN Worker] Skipping stale faction data for system ${systemId}: message time ${messageTimestamp.toISOString()}, stored time ${factionsObservedAt.toISOString()}`
+    )
     return
   }
+  await setFactionsObservedAt(tx, systemId, messageTimestamp)
 
   const factions = await upsertFactions(tx, message.Factions)
   const factionIdMap = createFactionIdMap(factions)
@@ -389,7 +376,7 @@ export const processFactionsData = async (
     tx,
     buildFactionStateHistoryRows({
       systemId,
-      observedAt,
+      observedAt: messageTimestamp,
       removedFactionIds,
       changedRows,
     })
