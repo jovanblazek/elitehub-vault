@@ -19,8 +19,6 @@ export const createMaintenanceQueue = () =>
     createMaintenanceQueueOptions(Redis)
   )
 
-// A fixed scheduler ID makes every worker replica upsert the same scheduler,
-// so the job runs once per interval across all replicas.
 export const scheduleHistoryRetention = async (queue: Queue<HistoryRetentionJobPayload>) => {
   await queue.upsertJobScheduler(
     HISTORY_RETENTION_SCHEDULER_ID,
