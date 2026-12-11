@@ -28,7 +28,7 @@ export const applyMinLandingPadSizeCondition = (condition: ConditionLike, size: 
   condition.where(sql`(${sql.join(checks, ' or ')})`)
 }
 
-export const applyMinLandingPadSizeInput = (
+const applyMinLandingPadSizeInput = (
   condition: ConditionLike,
   size: LandingPadSize | null | undefined
 ) => {

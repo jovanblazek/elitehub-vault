@@ -10,7 +10,7 @@ type ConditionLike = {
   where: (fragment: SqlFragment) => void
 }
 
-export const applyStationTypeCondition = (
+const applyStationTypeCondition = (
   condition: ConditionLike,
   stationTypes: readonly StationType[],
   sqlType: SqlFragment
@@ -20,7 +20,7 @@ export const applyStationTypeCondition = (
   )
 }
 
-export const applyStationTypeInput = (
+const applyStationTypeInput = (
   condition: ConditionLike,
   stationTypes: readonly StationType[] | null | undefined,
   sqlType: SqlFragment

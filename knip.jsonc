@@ -1,0 +1,16 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
+  "workspaces": {
+    // No package is published, so an export that no workspace imports is dead code.
+    "packages/*": { "includeEntryExports": true },
+    "packages/db": {
+      "includeEntryExports": true,
+      // Loading the config throws without POSTGRES_CONNECTION_STRING, which CI does not set.
+      "drizzle": { "config": [], "entry": ["drizzle.config.ts"] },
+    },
+  },
+  "ignoreIssues": {
+    // drizzle-kit only generates migrations for exported tables and enums.
+    "packages/db/src/schema.ts": ["exports"],
+  },
+}

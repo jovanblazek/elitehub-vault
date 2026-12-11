@@ -10,7 +10,7 @@ type ConditionLike = {
   where: (fragment: SqlFragment) => void
 }
 
-export const applyStationServicesCondition = (
+const applyStationServicesCondition = (
   condition: ConditionLike,
   services: readonly string[],
   codec?: unknown
@@ -21,7 +21,7 @@ export const applyStationServicesCondition = (
   condition.where(sql`${condition.alias}.${sql.identifier('servicesV2')} @> ${placeholder}`)
 }
 
-export const applyStationServicesInput = (
+const applyStationServicesInput = (
   condition: ConditionLike,
   services: readonly string[] | null | undefined,
   codec?: unknown

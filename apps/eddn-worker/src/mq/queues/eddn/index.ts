@@ -1,9 +1,5 @@
-import { Queue, Worker } from 'bullmq'
-import {
-  createEddnQueueOptions,
-  createEddnWorkerOptions,
-  QueueNames,
-} from '@elitehub/queue-contracts'
+import { Worker } from 'bullmq'
+import { createEddnWorkerOptions, QueueNames } from '@elitehub/queue-contracts'
 import type { EDDNJournalMessage } from '@elitehub/eddn-contracts'
 import logger from '../../../utils/logger.js'
 import { Redis } from '../../../utils/redis.js'
@@ -11,9 +7,6 @@ import { processFSDJumpEvent } from './events/fsdJump.js'
 import { processLocationEvent } from './events/location.js'
 import { processDockedEvent } from './events/docked.js'
 import * as Sentry from '@sentry/node'
-
-export const createEddnQueue = () =>
-  new Queue<EDDNJournalMessage>(QueueNames.eddn, createEddnQueueOptions(Redis))
 
 export const createEddnWorker = () =>
   new Worker<EDDNJournalMessage>(

@@ -15,7 +15,7 @@ export const FactionsInsertSchema = createInsertSchema(Factions)
 export const FactionStatesInsertSchema = createInsertSchema(FactionStates)
 export const FactionConflictsInsertSchema = createInsertSchema(FactionConflicts)
 export const StationServiceSchema = z.enum(stationServiceValues)
-export const StationServicesV2Schema = z.array(StationServiceSchema)
+const StationServicesV2Schema = z.array(StationServiceSchema)
 export const StationsInsertSchema = createInsertSchema(Stations).extend({
   servicesV2: StationServicesV2Schema.optional(),
 })
