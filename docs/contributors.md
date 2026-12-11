@@ -70,6 +70,7 @@ pnpm typecheck           # Type check the code
 pnpm build               # Build all apps and packages
 pnpm format              # Format all code with Prettier
 pnpm lint                # Lint code with Oxlint
+pnpm lint:deps           # Check module boundaries and import cycles
 pnpm drizzle:generate    # Delegate to packages/db and generate migrations
 pnpm drizzle:migrate     # Delegate to packages/db and run migrations
 pnpm drizzle:studio      # Delegate to packages/db and open Drizzle Studio
@@ -103,6 +104,7 @@ Use targeted runs when possible:
 4. **Run verification** before submitting:
    - `pnpm typecheck`
    - `pnpm lint`
+   - `pnpm lint:deps`
    - `pnpm format`
    - relevant tests from the testing section
 5. **Submit a pull request** with a clear description of changes, or cause of a bug.
