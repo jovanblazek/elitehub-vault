@@ -70,6 +70,7 @@ pnpm typecheck           # Type check the code
 pnpm build               # Build all apps and packages
 pnpm format              # Format all code with Prettier
 pnpm lint                # Lint code with Oxlint
+pnpm depcruise           # Check module boundaries and import cycles
 pnpm knip                # Report unused files, exports and dependencies
 pnpm drizzle:generate    # Delegate to packages/db and generate migrations
 pnpm drizzle:migrate     # Delegate to packages/db and run migrations
@@ -104,6 +105,7 @@ Use targeted runs when possible:
 4. **Run verification** before submitting:
    - `pnpm typecheck`
    - `pnpm lint`
+   - `pnpm depcruise`
    - `pnpm knip`
    - `pnpm format`
    - relevant tests from the testing section

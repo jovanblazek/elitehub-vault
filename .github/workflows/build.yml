@@ -47,6 +47,9 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      - name: Check module boundaries
+        run: pnpm depcruise
+
       - name: Knip
         run: pnpm knip
 
