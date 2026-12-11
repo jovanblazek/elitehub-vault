@@ -9,7 +9,7 @@ export type RedisConfig = {
   maxRetriesPerRequest: null
 }
 
-export const getRedisConfig = (): RedisConfig => ({
+const getRedisConfig = (): RedisConfig => ({
   port: env.REDIS_PORT,
   password: env.REDIS_PASSWORD,
   host: env.REDIS_HOST,

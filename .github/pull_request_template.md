@@ -10,6 +10,7 @@ Describe what changed and why. If you were solving a bug, explain the cause and 
 
 - [ ] `pnpm typecheck`
 - [ ] `pnpm lint`
+- [ ] `pnpm knip`
 - [ ] Relevant tests passed
 
 ## Database / Migrations
