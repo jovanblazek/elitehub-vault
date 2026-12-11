@@ -8,6 +8,7 @@
 - `pnpm typecheck` type checks the full workspace
 - `pnpm lint` runs Oxlint across the workspace
 - `pnpm depcruise` runs dependency-cruiser to reject import cycles, app-to-app imports, and package-to-app imports
+- `pnpm knip` reports unused files, exports and dependencies across the workspace
 - `pnpm test` runs workspace tests
 - `pnpm format` formats code and Markdown with Prettier
 - `pnpm drizzle:generate` delegates to `packages/db` and generates migrations

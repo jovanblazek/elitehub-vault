@@ -1,16 +1,13 @@
 import type { QueueOptions, WorkerOptions } from 'bullmq'
-import type { EDDNJournalMessage } from '@elitehub/eddn-contracts'
 
 export const QueueNames = {
   eddn: 'eddn',
 } as const
 
 export const EDDN_JOURNAL_PROCESS_JOB_NAME = 'journal-processing'
-export const EDDN_WORKER_CONCURRENCY = 4
+const EDDN_WORKER_CONCURRENCY = 4
 
-export type EddnJobPayload = EDDNJournalMessage
-
-export const createEddnDefaultJobOptions = () => ({
+const createEddnDefaultJobOptions = () => ({
   attempts: 3,
   backoff: {
     type: 'exponential' as const,

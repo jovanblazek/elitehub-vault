@@ -9,7 +9,7 @@ type ConditionLike = {
   where: (fragment: SqlFragment) => void
 }
 
-export const applyMaxDistanceFromStarCondition = (
+const applyMaxDistanceFromStarCondition = (
   condition: ConditionLike,
   maxDistanceFromStar: number
 ) => {
@@ -18,7 +18,7 @@ export const applyMaxDistanceFromStarCondition = (
   )
 }
 
-export const applyMaxDistanceFromStarInput = (
+const applyMaxDistanceFromStarInput = (
   condition: ConditionLike,
   maxDistanceFromStar: number | null | undefined
 ) => {

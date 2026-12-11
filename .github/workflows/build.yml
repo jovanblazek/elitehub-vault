@@ -50,6 +50,9 @@ jobs:
       - name: Check module boundaries
         run: pnpm depcruise
 
+      - name: Knip
+        run: pnpm knip
+
       - name: Build
         run: pnpm build
 
