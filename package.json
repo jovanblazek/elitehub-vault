@@ -12,7 +12,7 @@
     "dev:eddn-worker": "turbo run dev --filter=@elitehub/eddn-worker...",
     "typecheck": "turbo typecheck",
     "lint": "turbo lint",
-    "lint:deps": "depcruise apps packages",
+    "depcruise": "depcruise apps packages",
     "test": "turbo test",
     "release": "semantic-release",
     "format": "prettier --write \"**/*.{js,ts,tsx,json,css,md,yml,yaml}\"",

@@ -48,7 +48,7 @@ jobs:
         run: pnpm lint
 
       - name: Check module boundaries
-        run: pnpm lint:deps
+        run: pnpm depcruise
 
       - name: Build
         run: pnpm build
