@@ -25,9 +25,12 @@ import type { Transaction } from './systemHelpers.js'
 import {
   buildFactionStateHistoryRows,
   buildFactionStateWriteRows,
+  findRevertBlockedFactionIds,
   type FactionMessage,
   type FactionStateHistoryInsertRow,
+  type FactionStateInsertRow,
 } from './factionStateRows.js'
+import logger from '../../../../utils/logger.js'
 
 /**
  * Upserts factions and returns the inserted/updated factions
@@ -183,13 +186,7 @@ const revertsRecentChange = sql`(
  * Returns only rows that were inserted or really updated. `setWhere` skips rows with an
  * unchanged payload and rows that would revert a recent change.
  */
-const upsertFactionStates = async (
-  tx: Transaction,
-  systemId: string,
-  message: FactionMessage,
-  factionIdMap: Record<string, string>
-) => {
-  const factionStatesData = buildFactionStateWriteRows(systemId, message, factionIdMap)
+const upsertFactionStates = async (tx: Transaction, factionStatesData: FactionStateInsertRow[]) => {
   const validatedFactionStatesData = FactionStatesInsertSchema.array().parse(factionStatesData)
 
   return tx
@@ -283,8 +280,9 @@ const upsertFactionConflicts = async (
     const faction2Id = await findFactionId(tx, conflict.Faction2.Name)
 
     if (!faction1Id || !faction2Id) {
-      console.warn(
-        `Could not find factions for conflict: ${conflict.Faction1.Name} vs ${conflict.Faction2.Name}`
+      logger.warn(
+        { faction1: conflict.Faction1.Name, faction2: conflict.Faction2.Name },
+        '[EDDN Worker] Could not find factions for conflict'
       )
       continue
     }
@@ -383,8 +381,9 @@ export const processFactionsData = async (
   const messageTimestamp = new Date(message.timestamp)
   const factionsObservedAt = await getFactionsObservedAt(tx, systemId)
   if (factionsObservedAt && messageTimestamp < factionsObservedAt) {
-    console.log(
-      `[EDDN Worker] Skipping stale faction data for system ${systemId}: message time ${messageTimestamp.toISOString()}, stored time ${factionsObservedAt.toISOString()}`
+    logger.info(
+      { systemId, messageTimestamp, factionsObservedAt },
+      '[EDDN Worker] Skipped stale faction data'
     )
     return
   }
@@ -399,11 +398,21 @@ export const processFactionsData = async (
   await upsertSystemFactions(tx, systemId, factions)
   const removedFactionIds = await cleanupFactionStates(tx, systemId, factions)
   await syncSystemControllingFaction(tx, systemId, controllingFactionId)
-  const changedRows = await upsertFactionStates(tx, systemId, message, factionIdMap)
-  const notWrittenCount = message.Factions.length - changedRows.length
-  if (notWrittenCount > 0) {
-    console.log(
-      `[EDDN Worker] ${notWrittenCount} faction state rows not written for system ${systemId} (unchanged or anti-revert)`
+  const currentRows = await tx
+    .select()
+    .from(FactionStates)
+    .where(eq(FactionStates.systemId, systemId))
+  const incomingRows = buildFactionStateWriteRows(systemId, message, factionIdMap)
+  const changedRows = await upsertFactionStates(tx, incomingRows)
+  const revertBlockedFactionIds = findRevertBlockedFactionIds({
+    currentRows,
+    incomingRows,
+    writtenRows: changedRows,
+  })
+  if (revertBlockedFactionIds.length > 0) {
+    logger.info(
+      { systemId, factionIds: revertBlockedFactionIds },
+      '[EDDN Worker] Blocked faction state reverts'
     )
   }
   await insertFactionStateHistory(

@@ -3,7 +3,6 @@ import type { EDDNJournalMessage } from '@elitehub/eddn-contracts'
 
 export const QueueNames = {
   eddn: 'eddn',
-  maintenance: 'maintenance',
 } as const
 
 export const EDDN_JOURNAL_PROCESS_JOB_NAME = 'journal-processing'
