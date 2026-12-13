@@ -22,7 +22,7 @@
     "drizzle:studio": "pnpm --dir packages/db drizzle:studio",
     "docker:up": "docker compose up -d",
     "docker:down": "docker compose down",
-    "prepare": "husky"
+    "prepare": "husky || true"
   },
   "keywords": [],
   "author": "jovanblazek",
