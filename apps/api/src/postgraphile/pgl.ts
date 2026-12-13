@@ -6,6 +6,7 @@ import { ReasonableLimitsPlugin } from '@haathie/postgraphile-reasonable-limits'
 import { TargetedConditionsPlugin } from '@haathie/postgraphile-targeted-conditions'
 import { ArmorPlugin } from './plugins/ArmorPlugin.js'
 import { TokenLimitPlugin } from './plugins/TokenLimitPlugin.js'
+import { SentryOperationPlugin } from './plugins/SentryOperationPlugin.js'
 import { SmartTagsPlugin } from './plugins/SmartTagsPlugin.js'
 import { DeprecatedEnumValuesPlugin } from './plugins/DeprecatedEnumValuesPlugin.js'
 import { PgCubePlugin } from './plugins/PgCubePlugin.js'
@@ -39,6 +40,7 @@ const PGL_Preset: GraphileConfig.Preset = {
   extends: [PostGraphileAmberPreset, PgSimplifyInflectionPreset],
   plugins: [
     OTELPlugin,
+    SentryOperationPlugin,
     TokenLimitPlugin,
     ArmorPlugin,
     PgCubePlugin,
