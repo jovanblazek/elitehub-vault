@@ -4,7 +4,6 @@ import { FactionHappiness, FactionState } from '@elitehub/db/schema'
 import {
   buildFactionStateHistoryRows,
   buildFactionStateWriteRows,
-  findRevertBlockedFactionIds,
   type FactionMessage,
 } from './factionStateRows.js'
 
@@ -123,38 +122,4 @@ test('buildFactionStateHistoryRows writes absence rows with an explicit NULL pay
       observedAt,
     },
   ])
-})
-
-test('findRevertBlockedFactionIds ignores jsonb key order in raw states', () => {
-  const [incoming] = buildFactionStateWriteRows(
-    'system-1',
-    buildMessage({ PendingStates: [{ State: 'Expansion', Trend: 0 }] }),
-    { 'Faction A': 'faction-1' }
-  )
-  assert.ok(incoming)
-  // Postgres returns jsonb keys in its own order, not in the order they were written
-  const current = {
-    id: 'state-1',
-    factionId: 'faction-1',
-    systemId: 'system-1',
-    happiness: FactionHappiness.Happy,
-    influence: 0.4,
-    activeStates: [],
-    pendingStates: [FactionState.Expansion],
-    recoveringStates: [],
-    activeStatesRaw: [],
-    pendingStatesRaw: [{ Trend: 0, State: 'Expansion' }],
-    recoveringStatesRaw: [],
-    createdAt: observedAt,
-    updatedAt: observedAt,
-  }
-
-  assert.deepEqual(
-    findRevertBlockedFactionIds({
-      currentRows: [current],
-      incomingRows: [incoming],
-      writtenRows: [],
-    }),
-    []
-  )
 })

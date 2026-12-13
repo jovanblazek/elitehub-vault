@@ -3,7 +3,6 @@ import logger from '../../../utils/logger.js'
 import { Redis } from '../../../utils/redis.js'
 import { runHistoryRetention } from './historyRetention.js'
 
-// Only this worker uses the maintenance queue, so its config stays here and not in queue-contracts
 const MAINTENANCE_QUEUE_NAME = 'maintenance'
 const HISTORY_RETENTION_JOB_NAME = 'history-retention'
 const HISTORY_RETENTION_SCHEDULER_ID = 'history-retention-hourly'

@@ -1,4 +1,3 @@
-import { isDeepStrictEqual } from 'node:util'
 import type { FactionState, FactionStateHistory, FactionStates } from '@elitehub/db/schema'
 import type {
   EDDNJournalFSDJumpMessage,
@@ -8,7 +7,7 @@ import { mapHappiness, mapFactionState } from '../constants.js'
 
 export type FactionMessage = EDDNJournalLocationMessage | EDDNJournalFSDJumpMessage
 
-export type FactionStateInsertRow = typeof FactionStates.$inferInsert
+type FactionStateInsertRow = typeof FactionStates.$inferInsert
 
 type FactionStateRow = typeof FactionStates.$inferSelect
 
@@ -88,47 +87,3 @@ export const buildFactionStateHistoryRows = ({
     observedAt,
   })),
 ]
-
-const PAYLOAD_KEYS = [
-  'happiness',
-  'influence',
-  'activeStates',
-  'recoveringStates',
-  'pendingStates',
-  'activeStatesRaw',
-  'recoveringStatesRaw',
-  'pendingStatesRaw',
-] as const
-
-// Must agree with the SQL payload check in the upsert. jsonb does not keep object key order,
-// and isDeepStrictEqual ignores it too.
-const hasSamePayload = (a: FactionStateInsertRow, b: FactionStateInsertRow) =>
-  PAYLOAD_KEYS.every((key) => isDeepStrictEqual(a[key] ?? null, b[key] ?? null))
-
-/**
- * The upsert returns only written rows, so a changed row that is missing from the result
- * was blocked by the anti-revert check.
- */
-export const findRevertBlockedFactionIds = ({
-  currentRows,
-  incomingRows,
-  writtenRows,
-}: {
-  currentRows: FactionStateRow[]
-  incomingRows: FactionStateInsertRow[]
-  writtenRows: FactionStateRow[]
-}) => {
-  const writtenFactionIds = new Set(writtenRows.map(({ factionId }) => factionId))
-  const currentByFactionId = new Map(currentRows.map((row) => [row.factionId, row]))
-
-  return incomingRows
-    .filter((row) => {
-      const current = currentByFactionId.get(row.factionId)
-      return (
-        current !== undefined &&
-        !writtenFactionIds.has(row.factionId) &&
-        !hasSamePayload(current, row)
-      )
-    })
-    .map(({ factionId }) => factionId)
-}
