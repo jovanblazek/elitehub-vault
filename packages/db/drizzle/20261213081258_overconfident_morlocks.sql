@@ -1,0 +1,1 @@
+ALTER TYPE "public"."stationServiceEnum" ADD VALUE 'underworldcontact' BEFORE 'vistagenomics';

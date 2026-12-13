@@ -1,6 +1,6 @@
 {
-  "id": "ef7bd5a0-f154-4432-b261-0de0b271811b",
-  "prevId": "79a16ee1-3ccb-416f-bb77-aa6a99b518bc",
+  "id": "d9132b24-bbc9-4a94-a11f-359a1b4845b0",
+  "prevId": "9ea1efe9-34c0-460a-92d3-b478b5515709",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -1894,6 +1894,7 @@
         "stationoperations",
         "techbroker",
         "tuning",
+        "underworldcontact",
         "vistagenomics"
       ]
     },
@@ -1920,7 +1921,10 @@
         "Anarchy",
         "Low",
         "Medium",
-        "High"
+        "High",
+        "LowCriminal",
+        "MediumCriminal",
+        "HighCriminal"
       ]
     }
   },

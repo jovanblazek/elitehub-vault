@@ -39,6 +39,9 @@ export enum SystemSecurity {
   Low = 'Low',
   Medium = 'Medium',
   High = 'High',
+  LowCriminal = 'LowCriminal',
+  MediumCriminal = 'MediumCriminal',
+  HighCriminal = 'HighCriminal',
 }
 
 export const SystemSecurityEnum = pgEnum('systemSecurityEnum', enumToPgEnum(SystemSecurity))
@@ -100,6 +103,7 @@ export const stationServiceValues = [
   'stationoperations',
   'techbroker',
   'tuning',
+  'underworldcontact',
   'vistagenomics',
 ] as const
 

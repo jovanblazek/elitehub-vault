@@ -110,7 +110,7 @@ export interface EDDNJournalFSDJumpMessage {
   PowerplayStateUndermining?: number
 }
 
-export interface EDDNJournalCarrierJumpMessage {
+interface EDDNJournalCarrierJumpMessage {
   Body: string
   BodyID: number
   BodyType: string
@@ -219,13 +219,13 @@ type FactionInConflict = {
 
 type PowerplayState = 'Unoccupied' | 'Stronghold' | 'Exploited' | 'Fortified'
 
-export type LandingPads = {
+type LandingPads = {
   Large: number
   Medium: number
   Small: number
 }
 
-export type StationFaction = {
+type StationFaction = {
   Name: string
   FactionState?: string
 }

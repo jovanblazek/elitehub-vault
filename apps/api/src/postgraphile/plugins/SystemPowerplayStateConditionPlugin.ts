@@ -10,7 +10,7 @@ type ConditionLike = {
   where: (fragment: SqlFragment) => void
 }
 
-export const applySystemPowerplayStateCondition = (
+const applySystemPowerplayStateCondition = (
   condition: ConditionLike,
   powerplayStates: readonly PowerplayState[],
   sqlType: SqlFragment
@@ -20,7 +20,7 @@ export const applySystemPowerplayStateCondition = (
   )
 }
 
-export const applySystemPowerplayStateInput = (
+const applySystemPowerplayStateInput = (
   condition: ConditionLike,
   powerplayStates: readonly PowerplayState[] | null | undefined,
   sqlType: SqlFragment

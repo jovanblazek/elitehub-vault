@@ -1,6 +1,6 @@
 import { jsonPgSmartTags } from 'postgraphile/utils'
 
-export const smartTagsConfig: Parameters<typeof jsonPgSmartTags>[0] = {
+const smartTagsConfig: Parameters<typeof jsonPgSmartTags>[0] = {
   version: 1,
   config: {
     class: {

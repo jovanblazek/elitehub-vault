@@ -24,6 +24,7 @@ CREATE TABLE "factionStateHistory" (
       ))
 );
 --> statement-breakpoint
+ALTER TABLE "systems" ADD COLUMN "factionsObservedAt" timestamp with time zone;--> statement-breakpoint
 ALTER TABLE "factionStateHistory" ADD CONSTRAINT "factionStateHistory_factionId_factions_id_fk" FOREIGN KEY ("factionId") REFERENCES "public"."factions"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "factionStateHistory" ADD CONSTRAINT "factionStateHistory_systemId_systems_id_fk" FOREIGN KEY ("systemId") REFERENCES "public"."systems"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 CREATE INDEX "factionStateHistory_createdAt_id_index" ON "factionStateHistory" USING btree ("createdAt" DESC NULLS FIRST,"id" DESC NULLS FIRST);--> statement-breakpoint

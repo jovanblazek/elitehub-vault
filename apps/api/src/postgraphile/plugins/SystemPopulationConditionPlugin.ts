@@ -9,10 +9,7 @@ type ConditionLike = {
   where: (fragment: SqlFragment) => void
 }
 
-export const applyMinPopulationCondition = (
-  condition: ConditionLike,
-  minPopulation: number | string
-) => {
+const applyMinPopulationCondition = (condition: ConditionLike, minPopulation: number | string) => {
   condition.where(
     sql`${condition.alias}.${sql.identifier('population')} >= ${sql.value(minPopulation)}`
   )
@@ -29,10 +26,7 @@ export const applyMinPopulationInput = (
   applyMinPopulationCondition(condition, minPopulation)
 }
 
-export const applyMaxPopulationCondition = (
-  condition: ConditionLike,
-  maxPopulation: number | string
-) => {
+const applyMaxPopulationCondition = (condition: ConditionLike, maxPopulation: number | string) => {
   condition.where(
     sql`${condition.alias}.${sql.identifier('population')} <= ${sql.value(maxPopulation)}`
   )
