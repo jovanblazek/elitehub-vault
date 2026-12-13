@@ -35,7 +35,7 @@ After EliteBGS started to have frequent availability issues with their API, I de
 
 EliteHub Vault provides:
 
-- a **read-only GraphQL API** with Elite Dangerous galaxy data (systems, factions, stations, powerplay, conflicts)
+- a **read-only GraphQL API** with Elite Dangerous galaxy data (systems, factions, stations, powerplay, conflicts) and 30 days of faction state history
 - a **real-time SSE stream** for selected powerplay and faction updates
 
 > **Stability notice:** EliteHub Vault is currently in the `0.x` release line. API structure, schema, and realtime payloads may change at any time between releases. If you want to be notified in advance, join the [support server on Discord](https://discord.gg/QR6Vg3J7zf).
@@ -257,7 +257,7 @@ Contributor setup, workflow, architecture notes, and coding guidelines are docum
 
 ## Roadmap
 
-- [ ] Track historical data for faction states (Influence, Happiness, Active States, Recovering States, Pending States) and faction presence in systems.
+- [ ] MCP server
 
 ## License
 

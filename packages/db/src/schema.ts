@@ -15,6 +15,7 @@ import {
   smallint,
   integer,
   index,
+  check,
 } from 'drizzle-orm/pg-core'
 
 function enumToPgEnum<T extends Record<string, any>>(myEnum: T): [T[keyof T], ...T[keyof T][]] {
@@ -266,6 +267,8 @@ export const Systems = pgTable(
     powerplayStateControlProgress: doublePrecision(),
     powerplayStateReinforcement: doublePrecision(),
     powerplayStateUndermining: doublePrecision(),
+    // Timestamp of the last EDDN message applied to this system's faction data
+    factionsObservedAt: timestamp({ withTimezone: true }),
     createdAt: timestamp().notNull().defaultNow(),
     updatedAt: timestamp().notNull().defaultNow(),
   },
@@ -325,6 +328,56 @@ export const FactionStates = pgTable(
     updatedAt: timestamp().notNull().defaultNow(),
   },
   (table) => [index().on(table.systemId), unique().on(table.factionId, table.systemId)]
+)
+
+export const FactionStateHistory = pgTable(
+  'factionStateHistory',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    factionId: uuid()
+      .notNull()
+      .references(() => Factions.id, { onDelete: 'cascade' }),
+    systemId: uuid()
+      .notNull()
+      .references(() => Systems.id, { onDelete: 'cascade' }),
+    isPresent: boolean().notNull(),
+    influence: doublePrecision(),
+    happiness: FactionHappinessEnum(),
+    activeStates: FactionStateEnum().array(),
+    pendingStates: FactionStateEnum().array(),
+    recoveringStates: FactionStateEnum().array(),
+    activeStatesRaw: jsonb(),
+    pendingStatesRaw: jsonb(),
+    recoveringStatesRaw: jsonb(),
+    // EDDN message timestamp (game time)
+    observedAt: timestamp({ withTimezone: true }).notNull(),
+    // Ingestion time, used for ordering
+    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    check(
+      'factionStateHistory_payload_matches_presence',
+      sql`(
+        ${table.isPresent} AND ${table.influence} IS NOT NULL
+        AND ${table.activeStates} IS NOT NULL AND ${table.pendingStates} IS NOT NULL AND ${table.recoveringStates} IS NOT NULL
+        AND ${table.activeStatesRaw} IS NOT NULL AND ${table.pendingStatesRaw} IS NOT NULL AND ${table.recoveringStatesRaw} IS NOT NULL
+      ) OR (
+        NOT ${table.isPresent} AND ${table.influence} IS NULL AND ${table.happiness} IS NULL
+        AND ${table.activeStates} IS NULL AND ${table.pendingStates} IS NULL AND ${table.recoveringStates} IS NULL
+        AND ${table.activeStatesRaw} IS NULL AND ${table.pendingStatesRaw} IS NULL AND ${table.recoveringStatesRaw} IS NULL
+      )`
+    ),
+    // NULLS FIRST matches the plain DESC that PostGraphile emits, so the index serves the sort
+    index().on(table.createdAt.desc().nullsFirst(), table.id.desc().nullsFirst()),
+    index().on(table.factionId, table.createdAt.desc().nullsFirst(), table.id.desc().nullsFirst()),
+    index().on(table.systemId, table.createdAt.desc().nullsFirst(), table.id.desc().nullsFirst()),
+    index().on(
+      table.factionId,
+      table.systemId,
+      table.createdAt.desc().nullsFirst(),
+      table.id.desc().nullsFirst()
+    ),
+  ]
 )
 
 export const FactionConflicts = pgTable(

@@ -5,7 +5,7 @@ import { initMQ } from './mq/index.js'
 import logger from './utils/logger.js'
 import { Redis } from './utils/redis.js'
 
-let bullMQWorkers = initMQ()
+const { bullMQWorkers, bullMQQueues } = initMQ()
 let isShuttingDown = false
 
 Redis.on('ready', () => {
@@ -23,6 +23,8 @@ const shutdown = async () => {
   logger.info('[BullMQ] Closing workers...')
   await Promise.all(bullMQWorkers.map((worker) => worker.close()))
   logger.info('[BullMQ] All workers closed')
+  await Promise.all(bullMQQueues.map((queue) => queue.close()))
+  logger.info('[BullMQ] All queues closed')
 
   logger.info('[Redis] Closing connection...')
   await Redis.quit()

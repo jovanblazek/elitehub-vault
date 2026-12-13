@@ -28,6 +28,12 @@ flowchart TD
     E --> G
 ```
 
+## Faction State History
+
+- When the worker changes a row in `factionStates`, it also writes a row in `factionStateHistory`. Both writes occur in one transaction.
+- The worker ignores stale messages and old data sent after the tick.
+- Each hour, a job on the `maintenance` queue deletes history rows that are older than 30 days. For each faction and system, the job keeps the newest old row.
+
 ## Realtime SSE Pipeline
 
 1. Worker processors write realtime candidates into `eventOutbox`.

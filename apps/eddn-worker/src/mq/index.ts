@@ -1,9 +1,24 @@
+import type { Worker } from 'bullmq'
 import logger from '../utils/logger.js'
 import { createEddnWorker } from './queues/eddn/index.js'
+import {
+  createMaintenanceQueue,
+  createMaintenanceWorker,
+  scheduleHistoryRetention,
+} from './queues/maintenance/index.js'
 import * as Sentry from '@sentry/node'
 
 export const initMQ = () => {
-  const bullMQWorkers = [createEddnWorker()]
+  const maintenanceQueue = createMaintenanceQueue()
+  scheduleHistoryRetention(maintenanceQueue).catch((error: unknown) => {
+    logger.error(error, '[EDDN Worker] Failed to register history retention scheduler')
+    Sentry.captureException(error, {
+      tags: { component: 'bullmq-scheduler', scheduler: 'history-retention' },
+      level: 'error',
+    })
+  })
+
+  const bullMQWorkers: Worker[] = [createEddnWorker(), createMaintenanceWorker()]
   bullMQWorkers.forEach((worker) => {
     worker.on('failed', (job, error) => {
       if (job) {
@@ -61,7 +76,8 @@ export const initMQ = () => {
       Sentry.getCurrentScope().setContext('active_job', {
         id: job.id,
         name: job.name,
-        event: job.data.message.event,
+        // Maintenance jobs have no EDDN message
+        event: job.data?.message?.event,
       })
     })
     worker.on('completed', (job) => {
@@ -78,5 +94,5 @@ export const initMQ = () => {
     })
   })
 
-  return bullMQWorkers
+  return { bullMQWorkers, bullMQQueues: [maintenanceQueue] }
 }
