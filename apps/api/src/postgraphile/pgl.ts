@@ -7,6 +7,7 @@ import { TargetedConditionsPlugin } from '@haathie/postgraphile-targeted-conditi
 import { ArmorPlugin } from './plugins/ArmorPlugin.js'
 import { TokenLimitPlugin } from './plugins/TokenLimitPlugin.js'
 import { SmartTagsPlugin } from './plugins/SmartTagsPlugin.js'
+import { DeprecatedEnumValuesPlugin } from './plugins/DeprecatedEnumValuesPlugin.js'
 import { PgCubePlugin } from './plugins/PgCubePlugin.js'
 import { IdToNodeIdPlugin } from './plugins/IdToNodeIdPlugin.js'
 import { FactionsByDistancePlugin } from './plugins/FactionsByDistancePlugin.js'
@@ -43,6 +44,7 @@ const PGL_Preset: GraphileConfig.Preset = {
     PgCubePlugin,
     IdToNodeIdPlugin,
     SmartTagsPlugin,
+    DeprecatedEnumValuesPlugin,
     SystemsFactionStatesFilterRefPlugin,
     TargetedConditionsPlugin,
     FactionsByDistancePlugin,
