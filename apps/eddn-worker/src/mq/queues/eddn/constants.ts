@@ -22,6 +22,12 @@ const SystemSecurityMap = {
   medium: SystemSecurity.Medium,
   '$system_security_low;': SystemSecurity.Low,
   low: SystemSecurity.Low,
+  '$galaxy_map_security_low_criminal;': SystemSecurity.LowCriminal,
+  'low criminal': SystemSecurity.LowCriminal,
+  '$galaxy_map_security_medium_criminal;': SystemSecurity.MediumCriminal,
+  'medium criminal': SystemSecurity.MediumCriminal,
+  '$galaxy_map_security_high_criminal;': SystemSecurity.HighCriminal,
+  'high criminal': SystemSecurity.HighCriminal,
 }
 
 const FactionStateMap = {
