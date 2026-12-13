@@ -1,6 +1,8 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
   "workspaces": {
+    // Run by the agent Stop hooks in .claude/settings.json and .codex/hooks.json.
+    ".": { "entry": ["scripts/agent-stop-check.mjs"] },
     // No package is published, so an export that no workspace imports is dead code.
     "packages/*": { "includeEntryExports": true },
     "packages/db": {

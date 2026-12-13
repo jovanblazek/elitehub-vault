@@ -21,7 +21,8 @@
     "drizzle:migrate": "pnpm --dir packages/db drizzle:migrate",
     "drizzle:studio": "pnpm --dir packages/db drizzle:studio",
     "docker:up": "docker compose up -d",
-    "docker:down": "docker compose down"
+    "docker:down": "docker compose down",
+    "prepare": "husky"
   },
   "keywords": [],
   "author": "jovanblazek",
@@ -31,7 +32,9 @@
     "@types/koa-bodyparser": "4.3.13",
     "@types/node": "24.19.2",
     "dependency-cruiser": "18.9.1",
+    "husky": "9.1.7",
     "knip": "6.55.0",
+    "lint-staged": "17.7.0",
     "oxlint": "1.97.0",
     "prettier": "3.10.2",
     "semantic-release": "25.0.9",
