@@ -3,32 +3,32 @@ import {
   Factions,
   SystemFactions,
   FactionStates,
+  FactionStateHistory,
   FactionConflicts,
   Stations,
-  FactionState,
   Systems,
 } from '@elitehub/db/schema'
 import { eq, and, notInArray, sql } from 'drizzle-orm'
-import type {
-  EDDNJournalLocationMessage,
-  EDDNJournalFSDJumpMessage,
-} from '@elitehub/eddn-contracts'
 import {
   FactionsInsertSchema,
   FactionStatesInsertSchema,
+  FactionStateHistoryInsertSchema,
   FactionConflictsInsertSchema,
 } from '../validationSchemas.js'
 import {
   mapGovernment,
   mapAllegiance,
-  mapHappiness,
-  mapFactionState,
   mapFactionConflictType,
   mapFactionConflictStatus,
 } from '../constants.js'
 import type { Transaction } from './systemHelpers.js'
-
-type FactionMessage = EDDNJournalLocationMessage | EDDNJournalFSDJumpMessage
+import {
+  buildFactionStateHistoryRows,
+  buildFactionStateWriteRows,
+  type FactionMessage,
+  type FactionStateHistoryInsertRow,
+} from './factionStateRows.js'
+import logger from '../../../../utils/logger.js'
 
 /**
  * Upserts factions and returns the inserted/updated factions
@@ -102,22 +102,27 @@ const upsertSystemFactions = async (
 }
 
 /**
- * Cleans up faction states for factions no longer in the system
+ * Cleans up faction states for factions no longer in the system and returns their faction IDs
  */
 const cleanupFactionStates = async (
   tx: Transaction,
   systemId: string,
   factions: { id: string }[]
 ) => {
-  await tx.delete(FactionStates).where(
-    and(
-      eq(FactionStates.systemId, systemId),
-      notInArray(
-        FactionStates.factionId,
-        factions.map(({ id }) => id)
+  const removedRows = await tx
+    .delete(FactionStates)
+    .where(
+      and(
+        eq(FactionStates.systemId, systemId),
+        notInArray(
+          FactionStates.factionId,
+          factions.map(({ id }) => id)
+        )
       )
     )
-  )
+    .returning({ factionId: FactionStates.factionId })
+
+  return removedRows.map(({ factionId }) => factionId)
 }
 
 const syncSystemControllingFaction = async (
@@ -138,14 +143,46 @@ const syncSystemControllingFaction = async (
     .where(eq(Systems.id, systemId))
 }
 
-/**
- * Maps faction states from message format to database format
- */
-const mapFactionStates = (states: { State: string }[] | undefined) =>
-  (states ?? []).map((state) => mapFactionState(state.State)).filter(Boolean) as FactionState[]
+// After the BGS tick, some players send pre-tick data for a few hours.
+// A real return to an earlier state needs at least one more tick, so it is only accepted
+// once the current state is older than the recent-change window.
+const ANTI_REVERT_RECENT_CHANGE_WINDOW = sql.raw(`interval '12 hours'`)
+const ANTI_REVERT_HISTORY_LOOKBACK = sql.raw(`interval '48 hours'`)
+
+const payloadChanged = sql`(
+  "factionStates"."happiness" IS DISTINCT FROM excluded."happiness"
+  OR "factionStates"."influence" IS DISTINCT FROM excluded."influence"
+  OR "factionStates"."activeStates" IS DISTINCT FROM excluded."activeStates"
+  OR "factionStates"."recoveringStates" IS DISTINCT FROM excluded."recoveringStates"
+  OR "factionStates"."pendingStates" IS DISTINCT FROM excluded."pendingStates"
+  OR "factionStates"."activeStatesRaw" IS DISTINCT FROM excluded."activeStatesRaw"
+  OR "factionStates"."recoveringStatesRaw" IS DISTINCT FROM excluded."recoveringStatesRaw"
+  OR "factionStates"."pendingStatesRaw" IS DISTINCT FROM excluded."pendingStatesRaw"
+)`
+
+const revertsRecentChange = sql`(
+  "factionStates"."updatedAt" > now() - ${ANTI_REVERT_RECENT_CHANGE_WINDOW}
+  AND EXISTS (
+    SELECT 1 FROM "factionStateHistory" h
+    WHERE h."factionId" = "factionStates"."factionId"
+      AND h."systemId" = "factionStates"."systemId"
+      AND h."createdAt" < "factionStates"."updatedAt"
+      AND h."createdAt" >= "factionStates"."updatedAt" - ${ANTI_REVERT_HISTORY_LOOKBACK}
+      AND h."influence" = excluded."influence"
+      AND h."happiness" IS NOT DISTINCT FROM excluded."happiness"
+      AND h."activeStates" = excluded."activeStates"
+      AND h."recoveringStates" = excluded."recoveringStates"
+      AND h."pendingStates" = excluded."pendingStates"
+      AND h."activeStatesRaw" = excluded."activeStatesRaw"
+      AND h."recoveringStatesRaw" = excluded."recoveringStatesRaw"
+      AND h."pendingStatesRaw" = excluded."pendingStatesRaw"
+  )
+)`
 
 /**
- * Upserts faction states for all factions in the system
+ * Upserts faction states for all factions in the system.
+ * Returns only rows that were inserted or really updated. `setWhere` skips rows with an
+ * unchanged payload and rows that would revert a recent change.
  */
 const upsertFactionStates = async (
   tx: Transaction,
@@ -153,24 +190,10 @@ const upsertFactionStates = async (
   message: FactionMessage,
   factionIdMap: Record<string, string>
 ) => {
-  if (!message.Factions) return
-
-  const factionStatesData = message.Factions.map((faction) => ({
-    factionId: factionIdMap[faction.Name],
-    systemId,
-    happiness: mapHappiness(faction.Happiness),
-    influence: faction.Influence,
-    activeStates: mapFactionStates(faction.ActiveStates),
-    recoveringStates: mapFactionStates(faction.RecoveringStates),
-    pendingStates: mapFactionStates(faction.PendingStates),
-    activeStatesRaw: faction.ActiveStates ?? [],
-    recoveringStatesRaw: faction.RecoveringStates ?? [],
-    pendingStatesRaw: faction.PendingStates ?? [],
-  }))
-
+  const factionStatesData = buildFactionStateWriteRows(systemId, message, factionIdMap)
   const validatedFactionStatesData = FactionStatesInsertSchema.array().parse(factionStatesData)
 
-  await tx
+  return tx
     .insert(FactionStates)
     .values(validatedFactionStatesData)
     .onConflictDoUpdate({
@@ -186,17 +209,21 @@ const upsertFactionStates = async (
         pendingStatesRaw: sql`excluded."pendingStatesRaw"`,
         updatedAt: new Date(),
       },
-      setWhere: sql`
-        "factionStates"."happiness" IS DISTINCT FROM excluded."happiness"
-        OR "factionStates"."influence" IS DISTINCT FROM excluded."influence"
-        OR "factionStates"."activeStates" IS DISTINCT FROM excluded."activeStates"
-        OR "factionStates"."recoveringStates" IS DISTINCT FROM excluded."recoveringStates"
-        OR "factionStates"."pendingStates" IS DISTINCT FROM excluded."pendingStates"
-        OR "factionStates"."activeStatesRaw" IS DISTINCT FROM excluded."activeStatesRaw"
-        OR "factionStates"."recoveringStatesRaw" IS DISTINCT FROM excluded."recoveringStatesRaw"
-        OR "factionStates"."pendingStatesRaw" IS DISTINCT FROM excluded."pendingStatesRaw"
-      `,
+      setWhere: sql`${payloadChanged} AND NOT ${revertsRecentChange}`,
     })
+    .returning()
+}
+
+const insertFactionStateHistory = async (
+  tx: Transaction,
+  historyRows: FactionStateHistoryInsertRow[]
+) => {
+  if (historyRows.length === 0) {
+    return
+  }
+
+  const validatedHistoryRows = FactionStateHistoryInsertSchema.array().parse(historyRows)
+  await tx.insert(FactionStateHistory).values(validatedHistoryRows)
 }
 
 /**
@@ -257,8 +284,9 @@ const upsertFactionConflicts = async (
     const faction2Id = await findFactionId(tx, conflict.Faction2.Name)
 
     if (!faction1Id || !faction2Id) {
-      console.warn(
-        `Could not find factions for conflict: ${conflict.Faction1.Name} vs ${conflict.Faction2.Name}`
+      logger.warn(
+        { faction1: conflict.Faction1.Name, faction2: conflict.Faction2.Name },
+        '[EDDN Worker] Could not find factions for conflict'
       )
       continue
     }
@@ -328,6 +356,19 @@ const upsertFactionConflicts = async (
   )
 }
 
+const getFactionsObservedAt = async (tx: Transaction, systemId: string) => {
+  const [system] = await tx
+    .select({ factionsObservedAt: Systems.factionsObservedAt })
+    .from(Systems)
+    .where(eq(Systems.id, systemId))
+
+  return system?.factionsObservedAt ?? null
+}
+
+const setFactionsObservedAt = async (tx: Transaction, systemId: string, observedAt: Date) => {
+  await tx.update(Systems).set({ factionsObservedAt: observedAt }).where(eq(Systems.id, systemId))
+}
+
 /**
  * Processes all faction-related data for a system
  */
@@ -340,6 +381,18 @@ export const processFactionsData = async (
     return
   }
 
+  // BullMQ delivers the timestamp as a string
+  const messageTimestamp = new Date(message.timestamp)
+  const factionsObservedAt = await getFactionsObservedAt(tx, systemId)
+  if (factionsObservedAt && messageTimestamp < factionsObservedAt) {
+    logger.info(
+      { systemId, messageTimestamp, factionsObservedAt },
+      '[EDDN Worker] Skipped stale faction data'
+    )
+    return
+  }
+  await setFactionsObservedAt(tx, systemId, messageTimestamp)
+
   const factions = await upsertFactions(tx, message.Factions)
   const factionIdMap = createFactionIdMap(factions)
   const controllingFactionId = message.SystemFaction?.Name
@@ -347,8 +400,22 @@ export const processFactionsData = async (
     : null
 
   await upsertSystemFactions(tx, systemId, factions)
-  await cleanupFactionStates(tx, systemId, factions)
+  const removedFactionIds = await cleanupFactionStates(tx, systemId, factions)
   await syncSystemControllingFaction(tx, systemId, controllingFactionId)
-  await upsertFactionStates(tx, systemId, message, factionIdMap)
+  const changedRows = await upsertFactionStates(tx, systemId, message, factionIdMap)
+  // Counts unchanged rows and blocked reverts together. Debug, because most messages change nothing.
+  logger.debug(
+    { systemId, notWrittenCount: message.Factions.length - changedRows.length },
+    '[EDDN Worker] Faction state rows not written'
+  )
+  await insertFactionStateHistory(
+    tx,
+    buildFactionStateHistoryRows({
+      systemId,
+      observedAt: messageTimestamp,
+      removedFactionIds,
+      changedRows,
+    })
+  )
   await upsertFactionConflicts(tx, systemId, message)
 }

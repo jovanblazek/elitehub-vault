@@ -42,8 +42,24 @@ const smartTagsConfig: Parameters<typeof jsonPgSmartTags>[0] = {
           ],
         },
       },
+      factionStateHistory: {
+        tags: {
+          // Virtual, because history rows must outlive the factionStates row they describe
+          foreignKey: [
+            '("factionId", "systemId") references "factionStates" ("factionId", "systemId")',
+            '@foreignFieldName factionStateHistories',
+            '@behavior -singularRelation:resource:single',
+          ].join('|'),
+        },
+      },
     },
     attribute: {
+      'systems.factionsObservedAt': {
+        tags: {
+          // Internal stale-message guard for the EDDN worker
+          behavior: '-*',
+        },
+      },
       'systems.government': {
         tags: {
           behavior: '+filterBy',
@@ -102,6 +118,11 @@ const smartTagsConfig: Parameters<typeof jsonPgSmartTags>[0] = {
       'factionStates.updatedAt': {
         tags: {
           behavior: '+orderBy',
+        },
+      },
+      'factionStateHistory.createdAt': {
+        tags: {
+          behavior: 'filterType:range',
         },
       },
       'factionConflicts.updatedAt': {
