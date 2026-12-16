@@ -10,6 +10,17 @@ services:
       POSTGRES_DB: '${POSTGRES_DB_NAME}'
     volumes:
       - elitehub-vault-db-volume:/var/lib/postgresql/data
+  # Throwaway database for tests. It lives in memory.
+  db-test:
+    image: postgres:17-alpine
+    ports:
+      - '${POSTGRES_TEST_PORT:-5433}:5432'
+    environment:
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+      POSTGRES_DB: vault_test
+    tmpfs:
+      - /var/lib/postgresql/data
   redis:
     image: 'redis:8'
     restart: unless-stopped

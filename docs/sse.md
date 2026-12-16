@@ -189,7 +189,7 @@ Fields:
 
 ### `factionStateChanged`
 
-Emitted when a subscribed faction's local state or conflict lifecycle changes in a system. Use it to detect new, active, or ended BGS state transitions and conflict updates.
+Emitted when a subscribed faction's local state or conflict lifecycle changes in a system. Use it to detect new, active, or ended BGS state transitions and conflict updates. Both factions of a conflict get the event, each with the other as `opponentFactionId`. A state or conflict that goes from `pending` to `active` sends only `active`; `ended` means that it is over.
 
 Subscription params:
 
@@ -220,7 +220,7 @@ Fields:
 - `stateKind`: `state` or `conflict`
 - `state`: state name
 - `lifecycle`: `pending`, `active`, or `ended`
-- `opponentFactionId`: optional opposing faction ID, present for some conflict-related events
+- `opponentFactionId`: opposing faction ID, present when `stateKind` is `conflict`
 - `timestamp`: ISO-8601 timestamp string
 
 ### `factionControlThreatChanged`

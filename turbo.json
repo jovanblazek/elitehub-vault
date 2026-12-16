@@ -20,6 +20,11 @@
     "test": {
       "dependsOn": ["^build"],
       "outputs": []
+    },
+    "test:db": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "passThroughEnv": ["POSTGRES_TEST_PORT"]
     }
   }
 }
