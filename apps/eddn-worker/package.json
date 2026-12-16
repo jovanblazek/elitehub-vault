@@ -9,7 +9,8 @@
     "start": "node --import ./dist/utils/sentry.js dist/index.js",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "lint": "oxlint src",
-    "test": "NODE_ENV=test vitest run"
+    "test": "NODE_ENV=test vitest run --project unit",
+    "test:db": "NODE_ENV=test vitest run --project db"
   },
   "dependencies": {
     "@elitehub/db": "workspace:*",

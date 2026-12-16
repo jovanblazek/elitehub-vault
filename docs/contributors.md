@@ -67,6 +67,8 @@ pnpm dev:api             # Run apps/api and its local dependencies
 pnpm dev:eddn-listener   # Run apps/eddn-listener and its local dependencies
 pnpm dev:eddn-worker     # Run apps/eddn-worker and its local dependencies
 pnpm typecheck           # Type check the code
+pnpm test                # Run unit tests
+pnpm test:db             # Run database tests (needs the db-test container)
 pnpm build               # Build all apps and packages
 pnpm format              # Format all code with Prettier
 pnpm lint                # Lint code with Oxlint
@@ -77,7 +79,7 @@ pnpm drizzle:migrate     # Delegate to packages/db and run migrations
 pnpm drizzle:studio      # Delegate to packages/db and open Drizzle Studio
 
 # Docker
-pnpm docker:up           # Start PostgreSQL + Redis
+pnpm docker:up           # Start PostgreSQL, the test database and Redis
 pnpm docker:down         # Stop services
 ```
 
@@ -94,8 +96,12 @@ Use targeted runs when possible:
   `pnpm --filter @elitehub/api test`
 - Realtime contracts, event payloads, or queue schemas changed:
   `pnpm --filter @elitehub/queue-contracts test`
+- Worker processing or PostgreSQL triggers behind realtime events changed:
+  `docker compose up -d db-test`, then `pnpm test:db`
 - Cross-workspace or risky changes:
   `pnpm test`
+
+Database tests (`*.db.test.ts`) run the worker code against a real PostgreSQL, because much of the realtime event logic is in triggers. Each run drops and migrates the throwaway `db-test` database. It never touches the one from `.env`.
 
 ## Contributing Guidelines
 

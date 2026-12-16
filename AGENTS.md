@@ -10,6 +10,7 @@
 - `pnpm depcruise` runs dependency-cruiser to reject import cycles, app-to-app imports, and package-to-app imports
 - `pnpm knip` reports unused files, exports and dependencies across the workspace
 - `pnpm test` runs workspace tests
+- `pnpm test:db` runs tests that need PostgreSQL against the `db-test` container (`docker compose up -d db-test`)
 - `pnpm format` formats code and Markdown with Prettier
 - `pnpm drizzle:generate` delegates to `packages/db` and generates migrations
 - `pnpm drizzle:migrate` delegates to `packages/db` and runs pending migrations
