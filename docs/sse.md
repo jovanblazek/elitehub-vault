@@ -225,7 +225,7 @@ Fields:
 
 ### `factionControlThreatChanged`
 
-Emitted only for the faction currently controlling the system. The event compares that controlling faction against the highest-influence non-controlling faction in the same system. A control threat is active when the influence gap between them is `0.10` or less. `entered` is emitted when the top challenger moves to within `0.10` influence points of the controller, and `cleared` is emitted when the gap rises back above `0.10`.
+Emitted only for the faction currently controlling the system. The event compares that controlling faction against the highest-influence non-controlling faction in the same system. A control threat is active when the influence gap between them is `0.10` or less. `entered` is emitted when the top challenger moves to within `0.10` influence points of the controller, and `cleared` is emitted when the gap rises back above `0.10`. When a system under threat changes hands and the race is still close, the new controlling faction gets `entered` as well.
 
 Subscription params:
 

@@ -381,6 +381,13 @@ const setFactionsObservedAt = async (tx: Transaction, systemId: string, observed
 }
 
 /**
+ * Compares the controlling faction with its strongest rival, and announces a threat that starts or ends
+ */
+const refreshControlThreat = async (tx: Transaction, systemId: string) => {
+  await tx.execute(sql`select public.refresh_system_faction_control_threat(${systemId})`)
+}
+
+/**
  * Processes all faction-related data for a system
  */
 export const processFactionsData = async (
@@ -429,4 +436,6 @@ export const processFactionsData = async (
     })
   )
   await upsertFactionConflicts(tx, systemId, message)
+  // Last, because any earlier it would judge a mix of this message and the one before it.
+  await refreshControlThreat(tx, systemId)
 }
