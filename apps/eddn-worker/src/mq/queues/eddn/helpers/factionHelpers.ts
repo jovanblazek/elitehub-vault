@@ -8,7 +8,7 @@ import {
   Stations,
   Systems,
 } from '@elitehub/db/schema'
-import { eq, and, notInArray, sql } from 'drizzle-orm'
+import { eq, and, inArray, notInArray, sql } from 'drizzle-orm'
 import {
   FactionsInsertSchema,
   FactionStatesInsertSchema,
@@ -264,8 +264,20 @@ const findStationId = async (
   return result[0]?.id ?? null
 }
 
+const conflictChanged = sql`(
+  "factionConflicts"."type" IS DISTINCT FROM excluded."type"
+  OR "factionConflicts"."status" IS DISTINCT FROM excluded."status"
+  OR "factionConflicts"."factionWonDays" IS DISTINCT FROM excluded."factionWonDays"
+  OR "factionConflicts"."opponentWonDays" IS DISTINCT FROM excluded."opponentWonDays"
+  OR "factionConflicts"."factionStake" IS DISTINCT FROM excluded."factionStake"
+  OR "factionConflicts"."factionStakeStationId" IS DISTINCT FROM excluded."factionStakeStationId"
+  OR "factionConflicts"."opponentStake" IS DISTINCT FROM excluded."opponentStake"
+  OR "factionConflicts"."opponentStakeStationId" IS DISTINCT FROM excluded."opponentStakeStationId"
+)`
+
 /**
- * Upserts faction conflicts and cleans up stale ones
+ * Upserts faction conflicts and cleans up stale ones.
+ * `setWhere` skips unchanged conflicts, so `updatedAt` tells when a conflict last changed.
  */
 const upsertFactionConflicts = async (
   tx: Transaction,
@@ -321,8 +333,9 @@ const upsertFactionConflicts = async (
     return
   }
 
-  const storedPairs = await tx
+  const storedConflicts = await tx
     .select({
+      id: FactionConflicts.id,
       factionId: FactionConflicts.factionId,
       opponentFactionId: FactionConflicts.opponentFactionId,
     })
@@ -330,10 +343,10 @@ const upsertFactionConflicts = async (
     .where(eq(FactionConflicts.systemId, systemId))
 
   const validatedConflictsData = FactionConflictsInsertSchema.array().parse(
-    alignWithStoredConflicts(conflictsData, storedPairs)
+    alignWithStoredConflicts(conflictsData, storedConflicts)
   )
 
-  const insertedConflicts = await tx
+  await tx
     .insert(FactionConflicts)
     .values(validatedConflictsData)
     .onConflictDoUpdate({
@@ -353,18 +366,21 @@ const upsertFactionConflicts = async (
         opponentStakeStationId: sql`excluded."opponentStakeStationId"`,
         updatedAt: new Date(),
       },
+      setWhere: conflictChanged,
     })
-    .returning() // No setWhere possible because we need returning()
 
-  await tx.delete(FactionConflicts).where(
-    and(
-      eq(FactionConflicts.systemId, systemId),
-      notInArray(
-        FactionConflicts.id,
-        insertedConflicts.map((conflict) => conflict.id)
-      )
+  const staleIds = storedConflicts
+    .filter(
+      (stored) =>
+        !validatedConflictsData.some(
+          (row) =>
+            row.factionId === stored.factionId && row.opponentFactionId === stored.opponentFactionId
+        )
     )
-  )
+    .map(({ id }) => id)
+  if (staleIds.length > 0) {
+    await tx.delete(FactionConflicts).where(inArray(FactionConflicts.id, staleIds))
+  }
 }
 
 const getFactionsObservedAt = async (tx: Transaction, systemId: string) => {
