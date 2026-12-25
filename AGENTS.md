@@ -5,7 +5,11 @@ EDDN → `apps/eddn-listener` → BullMQ → `apps/eddn-worker` → PostgreSQL �
 # Checks
 
 - Test one workspace with `pnpm turbo test --filter=@elitehub/api`, and add `-- sseBroker` to run only matching files. `pnpm --filter <name> test` skips the build that tests need.
-- A stop hook runs typecheck and lint. Run `pnpm depcruise` when imports between modules change, and `pnpm knip` when you add or remove files, exports or dependencies.
+- A stop hook runs typecheck, lint, `pnpm depcruise` and `pnpm knip`.
+- When a check fails, fix the code. Do not turn off or loosen a rule to pass.
+- `pnpm lint` rejects every lint disable comment. If no fix is possible, ask the user to approve an exception for that file and rule in the `overrides` of `.oxlintrc.json`, with a comment that gives the reason.
+- `pnpm drizzle:check` fails if `schema.ts` has changes without a migration, and needs no database.
+- Custom lint rules live in `packages/lint-rules`, each with a test. Oxlint loads them without a build, so imports there end in `.ts`, not `.js`.
 
 # Verifying against the running app
 

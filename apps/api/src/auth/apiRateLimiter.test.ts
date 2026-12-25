@@ -80,7 +80,6 @@ test('ApiRateLimiter blocks the first request beyond the rolling window limit', 
   })
 
   for (let index = 0; index < 30; index += 1) {
-    // oxlint-disable-next-line no-await-in-loop
     const decision = await limiter.consumeAnonymousGraphql('198.51.100.1')
     assert.equal(decision.ok, true)
     now += 1
@@ -112,7 +111,6 @@ test('ApiRateLimiter allows a request after the oldest entry ages out of the sli
   })
 
   for (let index = 0; index < 30; index += 1) {
-    // oxlint-disable-next-line no-await-in-loop
     const decision = await limiter.consumeAnonymousGraphql('192.0.2.25')
     assert.equal(decision.ok, true)
     now += 1
@@ -138,7 +136,6 @@ test('ApiRateLimiter does not allow fixed-window bursts across a minute boundary
   })
 
   for (let index = 0; index < 30; index += 1) {
-    // oxlint-disable-next-line no-await-in-loop
     const decision = await limiter.consumeAnonymousGraphql('203.0.113.50')
     assert.equal(decision.ok, true)
   }
@@ -153,7 +150,7 @@ test('ApiRateLimiter does not allow fixed-window bursts across a minute boundary
 
 test('ApiRateLimiter isolates counters by API key for authenticated GraphQL', async () => {
   const redis = new InMemorySlidingWindowRedis()
-  let now = 10_000
+  const now = 10_000
   let memberId = 0
   const limiter = new ApiRateLimiter({
     redisClient: redis,
@@ -176,7 +173,7 @@ test('ApiRateLimiter isolates counters by API key for authenticated GraphQL', as
 
 test('ApiRateLimiter applies sliding-window limits to invalid API key attempts', async () => {
   const redis = new InMemorySlidingWindowRedis()
-  let now = 100
+  const now = 100
   let memberId = 0
   const limiter = new ApiRateLimiter({
     redisClient: redis,
@@ -185,7 +182,6 @@ test('ApiRateLimiter applies sliding-window limits to invalid API key attempts',
   })
 
   for (let index = 0; index < 20; index += 1) {
-    // oxlint-disable-next-line no-await-in-loop
     const decision = await limiter.consumeInvalidApiKeyAttempt('198.51.100.20')
     assert.equal(decision.ok, true)
   }
@@ -199,7 +195,7 @@ test('ApiRateLimiter applies sliding-window limits to invalid API key attempts',
 
 test('ApiRateLimiter applies sliding-window limits to SSE connect attempts', async () => {
   const redis = new InMemorySlidingWindowRedis()
-  let now = 5_000
+  const now = 5_000
   let memberId = 0
   const limiter = new ApiRateLimiter({
     redisClient: redis,
@@ -208,7 +204,6 @@ test('ApiRateLimiter applies sliding-window limits to SSE connect attempts', asy
   })
 
   for (let index = 0; index < 20; index += 1) {
-    // oxlint-disable-next-line no-await-in-loop
     const decision = await limiter.consumeSseConnect('key-sse')
     assert.equal(decision.ok, true)
   }

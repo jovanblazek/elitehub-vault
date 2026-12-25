@@ -3,7 +3,7 @@ import './environment.js'
 import * as Sentry from '@sentry/node'
 import { Queue } from 'bullmq'
 import { Subscriber } from 'zeromq'
-import zlib from 'zlib'
+import zlib from 'node:zlib'
 import { EDDN_URL, isSupportedEddnMessage, type EDDNJournalMessage } from '@elitehub/eddn-contracts'
 import { createEddnQueueOptions, QueueNames } from '@elitehub/queue-contracts'
 import { createEnqueueHeartbeatMonitor } from './enqueueHeartbeatMonitor.js'
@@ -61,6 +61,9 @@ const run = async () => {
     if (isShuttingDown) {
       break
     }
+    if (!src) {
+      continue
+    }
 
     try {
       const message: EDDNJournalMessage = JSON.parse(zlib.inflateSync(src).toString())
@@ -86,7 +89,7 @@ const run = async () => {
   }
 }
 
-void run().catch(async (error) => {
+void run().catch(async (error: unknown) => {
   logger.error(error, '[EDDN Listener] Fatal error')
   Sentry.captureException(error, {
     tags: {

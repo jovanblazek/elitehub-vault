@@ -16,5 +16,6 @@ export default defineConfig({
   test: {
     dir: 'src',
     environment: 'node',
+    env: { API_KEY_SECRET_PEPPER: 'test-api-key-secret-pepper-000000000000' },
   },
 })

@@ -12,7 +12,7 @@ export const IdToNodeIdPlugin: GraphileConfig.Plugin = {
       _attributeName(_, __, details) {
         const { codec, attributeName } = details
         const attribute = codec.attributes[attributeName]
-        const name = attribute.extensions?.tags?.name || attributeName
+        const name = attribute?.extensions?.tags?.name || attributeName
         return this.coerceToGraphQLName(name)
       },
     },

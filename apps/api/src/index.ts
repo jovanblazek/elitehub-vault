@@ -20,13 +20,13 @@ const bodyLimit = `${MAX_REQUEST_LENGTH}b`
 koaApp.use(bodyParser({ jsonLimit: bodyLimit, formLimit: bodyLimit }))
 koaApp.use(routeAccessMiddleware)
 
-const serv = pgl.createServ(grafserv)
-serv.addTo(koaApp, null)
-
 Redis.on('ready', () => {
   logger.info('[Redis] Connection established')
   eventOutboxRelay.start()
 })
+
+const serv = pgl.createServ(grafserv)
+await serv.addTo(koaApp, null)
 
 let isShuttingDown = false
 
@@ -43,7 +43,7 @@ const shutdown = async () => {
   }
 
   isShuttingDown = true
-  logger.info('Shutting down...')
+  logger.info('[API] Shutting down...')
 
   logger.info('[EventOutboxRelay] Closing relay...')
   await eventOutboxRelay.stop()

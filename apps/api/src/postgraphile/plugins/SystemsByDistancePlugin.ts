@@ -59,7 +59,7 @@ export const SystemsByDistancePlugin = extendSchema((build) => {
                 direction: 'ASC',
               })
 
-              return connection($systems as never)
+              return connection($systems)
             },
           },
         },

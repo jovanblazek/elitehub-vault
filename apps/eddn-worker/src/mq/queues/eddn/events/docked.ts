@@ -1,8 +1,11 @@
 import type { EDDNJournalDockedMessage } from '@elitehub/eddn-contracts'
 import { db } from '../../../../db/db.js'
-import { buildPartialSystemData, shouldUpsertSystemFromDocked } from '../helpers/systemHelpers.js'
+import {
+  buildPartialSystemData,
+  shouldUpsertSystemFromDocked,
+  upsertSystem,
+} from '../helpers/systemHelpers.js'
 import { upsertStationFromDocked } from '../helpers/stationHelpers.js'
-import { upsertSystem } from '../helpers/systemHelpers.js'
 import { applyEddnTransactionTimeouts } from '../helpers/transactionTimeouts.js'
 
 export const processDockedEvent = async (message: EDDNJournalDockedMessage) => {
