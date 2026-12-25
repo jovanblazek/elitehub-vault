@@ -27,6 +27,7 @@ import {
   type FactionMessage,
   type FactionStateHistoryInsertRow,
 } from './factionStateRows.js'
+import { alignWithStoredConflicts } from './factionConflictRows.js'
 import logger from '../../../../utils/logger.js'
 
 export const upsertFactions = async (
@@ -307,7 +308,17 @@ const upsertFactionConflicts = async (
     return
   }
 
-  const validatedConflictsData = FactionConflictsInsertSchema.array().parse(conflictsData)
+  const storedPairs = await tx
+    .select({
+      factionId: FactionConflicts.factionId,
+      opponentFactionId: FactionConflicts.opponentFactionId,
+    })
+    .from(FactionConflicts)
+    .where(eq(FactionConflicts.systemId, systemId))
+
+  const validatedConflictsData = FactionConflictsInsertSchema.array().parse(
+    alignWithStoredConflicts(conflictsData, storedPairs)
+  )
 
   const insertedConflicts = await tx
     .insert(FactionConflicts)
