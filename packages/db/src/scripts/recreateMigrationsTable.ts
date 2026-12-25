@@ -20,7 +20,6 @@ const connection = createDb({ connectionString: dbEnv.POSTGRES_CONNECTION_STRING
 const table_name = `${config.migrationsSchema}.${config.migrationsTable}`
 
 async function main() {
-  // oxlint-disable-next-line elitehub/no-unsafe-cast -- Drizzle hides these fields from its public types.
   const db = connection as unknown as {
     dialect: PgDialect
     session: PgSession

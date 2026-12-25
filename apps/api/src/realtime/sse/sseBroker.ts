@@ -315,8 +315,8 @@ export class SseBroker {
         connection.queuedBytes -= Buffer.byteLength(frame, 'utf8')
 
         await this.writeFrame(connection, frame)
-        // oxlint-disable-next-line typescript/no-unnecessary-condition -- The connection can close during the await.
-        if (connection.isClosed) {
+        const closedDuringWrite = !this.connectionsById.has(connectionId)
+        if (closedDuringWrite) {
           return
         }
       }

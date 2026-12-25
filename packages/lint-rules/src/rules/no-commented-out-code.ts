@@ -19,12 +19,7 @@ const CODE_PATTERNS = [
   /^await\s+[\w$.]+\(/,
 ]
 
-const EXCLUDED_PATTERNS = [
-  /^(?:eslint|oxlint)-/,
-  /^@[\w-]+/,
-  /https?:\/\//,
-  /^(?:TODO|FIXME|HACK|NOTE|XXX)\b/i,
-]
+const EXCLUDED_PATTERNS = [/^@[\w-]+/, /https?:\/\//, /^(?:TODO|FIXME|HACK|NOTE|XXX)\b/i]
 
 /** Too few words, such as `Old version:`, name the code but give no reason to keep it. */
 const MIN_REASON_WORDS = 4

@@ -1,5 +1,4 @@
 import { noUnsafeCast } from '../rules/no-unsafe-cast.ts'
-import { requireDisableReason } from '../rules/require-disable-reason.ts'
 import { requireLogLabel } from '../rules/require-log-label.ts'
 import { reports, testRule } from './testRule.ts'
 
@@ -11,24 +10,6 @@ testRule('no-unsafe-cast', noUnsafeCast, {
     'const a = value as never',
     'const a = <string>(<unknown>value)',
   ]),
-})
-
-testRule('require-disable-reason', requireDisableReason, {
-  valid: [
-    '// oxlint-disable-next-line no-console -- The CLI prints its result.\nrun()',
-    '// oxlint-enable no-console\nrun()',
-  ],
-  invalid: [
-    ...reports('noReason', [
-      '// oxlint-disable-next-line no-console\nrun()',
-      '/* eslint-disable no-console, no-empty */\nrun()',
-      '// oxlint-disable-next-line no-console --\nrun()',
-    ]),
-    ...reports('noRule', [
-      '// oxlint-disable-next-line\nrun()',
-      '// oxlint-disable-next-line -- because\nrun()',
-    ]),
-  ],
 })
 
 testRule('require-log-label', requireLogLabel, {

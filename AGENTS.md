@@ -50,7 +50,7 @@ The checks exist to stop low-quality generated code. When one fails, fix the cod
 
 - `.oxlintrc.json` holds all lint rules. Rules that Oxlint lacks live in `packages/lint-rules`, each with a test
 - Do not write comments that repeat the code, number the steps, split a file into sections, or keep old code
-- If a rule is wrong for one line, disable it there with a reason: `// oxlint-disable-next-line <rule> -- <reason>`
+- Do not write lint disable comments, `pnpm lint` rejects all of them. If no fix is possible, ask the user to approve an exception for that file and rule in the `overrides` of `.oxlintrc.json`, with a comment that gives the reason
 - Do not cast with `as unknown as` or `as never` outside tests. If data comes from outside, make its type optional or parse it instead of removing a guard
 - Runtime code must not import `devDependencies` or test files, and sibling folders must not import each other in a cycle
 - `packages/lint-rules` runs without a build, so its imports end in `.ts`

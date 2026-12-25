@@ -56,7 +56,6 @@ export const initializeSentry = ({
       return inheritOrSampleWith(0.2)
     },
     integrations,
-    // oxlint-disable-next-line typescript/no-deprecated -- Its replacement changes which data Sentry collects, so the move needs its own review.
     sendDefaultPii: true,
     beforeSend(event) {
       if (event.breadcrumbs) {

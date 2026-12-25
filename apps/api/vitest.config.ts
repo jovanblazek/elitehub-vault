@@ -7,11 +7,15 @@ const currentDir = path.dirname(fileURLToPath(import.meta.url))
 export default defineConfig({
   resolve: {
     alias: {
-      '@elitehub/queue-contracts': path.resolve(currentDir, '../../packages/queue-contracts/src/index.ts'),
+      '@elitehub/queue-contracts': path.resolve(
+        currentDir,
+        '../../packages/queue-contracts/src/index.ts'
+      ),
     },
   },
   test: {
     dir: 'src',
     environment: 'node',
+    env: { API_KEY_SECRET_PEPPER: 'test-api-key-secret-pepper-000000000000' },
   },
 })

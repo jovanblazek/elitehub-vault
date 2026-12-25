@@ -128,7 +128,7 @@ See `.env.example` for all available configuration options. Key variables:
 
 ## Code Style
 
-Oxlint enforces most of this, including rules against comments that repeat the code. The custom rules live in `packages/lint-rules`. To disable a rule for one line, give a reason: `// oxlint-disable-next-line <rule> -- <reason>`.
+Oxlint enforces most of this, including rules against comments that repeat the code. The custom rules live in `packages/lint-rules`. Lint disable comments are not allowed. If no fix is possible, propose an exception for that file and rule in the `overrides` of `.oxlintrc.json`, with a comment that gives the reason.
 
 - Use ES modules and keep `.js` extensions in imports, even in `.ts` files. Only `packages/lint-rules` uses `.ts`, because it runs without a build.
 - Prefer named imports when practical.

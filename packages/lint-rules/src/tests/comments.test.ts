@@ -17,7 +17,6 @@ testRule('no-commented-out-code', noCommentedOutCode, {
     '// retries: three,\nconst a = 1',
     '// Example:\n// load(a)\nconst a = 1',
     'const a = 1 // load(a)',
-    '// oxlint-disable-next-line no-console -- why\nconst a = 1',
   ],
   invalid: reports('noCode', [
     '// const old = load()\nconst a = 1',
