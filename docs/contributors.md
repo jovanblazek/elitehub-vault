@@ -70,7 +70,6 @@ pnpm typecheck           # Type check the code
 pnpm build               # Build all apps and packages
 pnpm format              # Format all code with Prettier
 pnpm test                # Run all tests
-pnpm test:api            # Run the tests of one workspace, also :eddn-listener, :eddn-worker, :queue-contracts
 pnpm lint                # Lint code with Oxlint
 pnpm depcruise           # Check module boundaries and import cycles
 pnpm knip                # Report unused files, exports and dependencies
@@ -85,16 +84,16 @@ pnpm docker:down         # Stop services
 
 ## Testing
 
-Automated tests run through `pnpm test` (Turbo) and live next to the code they cover, in `src/**/*.test.ts`. Turbo builds the workspace packages they depend on first, so use the root scripts below instead of `pnpm --filter <name> test`, which skips that build.
+Automated tests run through `pnpm test` (Turbo) and live next to the code they cover, in `src/**/*.test.ts`. Turbo builds the workspace packages they depend on first, so use the `pnpm turbo` commands below. `pnpm --filter <name> test` skips that build.
 
 Use targeted runs when possible:
 
 - API route, auth, SSE, or GraphQL behavior changed:
-  `pnpm test:api`
+  `pnpm turbo test --filter=@elitehub/api`
 - EDDN ingestion changed:
-  `pnpm test:eddn-listener` or `pnpm test:eddn-worker`
+  `pnpm turbo test --filter=@elitehub/eddn-listener` or `pnpm turbo test --filter=@elitehub/eddn-worker`
 - Realtime contracts, event payloads, or queue schemas changed:
-  `pnpm test:queue-contracts`
+  `pnpm turbo test --filter=@elitehub/queue-contracts`
 - Cross-workspace or risky changes:
   `pnpm test`
 
