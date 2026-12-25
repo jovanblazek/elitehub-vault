@@ -17,12 +17,8 @@
     "lint": {
       "dependsOn": ["^lint"]
     },
-    // Runs nothing. It makes a change in a package invalidate cached test results in its dependents.
-    "transit": {
-      "dependsOn": ["^transit"]
-    },
     "test": {
-      "dependsOn": ["transit"],
+      "dependsOn": ["^build"],
       "outputs": []
     }
   }
