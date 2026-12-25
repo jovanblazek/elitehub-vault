@@ -7,7 +7,7 @@ import {
   Stations,
   Systems,
 } from '@elitehub/db/schema'
-import { eq, and, inArray, notInArray, sql } from 'drizzle-orm'
+import { eq, and, notInArray, sql } from 'drizzle-orm'
 import {
   FactionsInsertSchema,
   FactionStatesInsertSchema,
@@ -263,8 +263,7 @@ const conflictChanged = sql`(
 )`
 
 /**
- * Upserts faction conflicts and cleans up stale ones.
- * `setWhere` skips unchanged conflicts, so `updatedAt` tells when a conflict last changed.
+ * Upserts faction conflicts and cleans up stale ones
  */
 const upsertFactionConflicts = async (
   tx: Transaction,
@@ -320,9 +319,8 @@ const upsertFactionConflicts = async (
     return
   }
 
-  const storedConflicts = await tx
+  const storedPairs = await tx
     .select({
-      id: FactionConflicts.id,
       factionId: FactionConflicts.factionId,
       opponentFactionId: FactionConflicts.opponentFactionId,
     })
@@ -330,10 +328,10 @@ const upsertFactionConflicts = async (
     .where(eq(FactionConflicts.systemId, systemId))
 
   const validatedConflictsData = FactionConflictsInsertSchema.array().parse(
-    alignWithStoredConflicts(conflictsData, storedConflicts)
+    alignWithStoredConflicts(conflictsData, storedPairs)
   )
 
-  await tx
+  const insertedConflicts = await tx
     .insert(FactionConflicts)
     .values(validatedConflictsData)
     .onConflictDoUpdate({
@@ -351,23 +349,20 @@ const upsertFactionConflicts = async (
         factionStakeStationId: sql`excluded."factionStakeStationId"`,
         opponentStake: sql`excluded."opponentStake"`,
         opponentStakeStationId: sql`excluded."opponentStakeStationId"`,
-        updatedAt: new Date(),
+        updatedAt: sql`CASE WHEN ${conflictChanged} THEN excluded."updatedAt" ELSE "factionConflicts"."updatedAt" END`,
       },
-      setWhere: conflictChanged,
     })
+    .returning() // No setWhere possible because we need returning()
 
-  const staleIds = storedConflicts
-    .filter(
-      (stored) =>
-        !validatedConflictsData.some(
-          (row) =>
-            row.factionId === stored.factionId && row.opponentFactionId === stored.opponentFactionId
-        )
+  await tx.delete(FactionConflicts).where(
+    and(
+      eq(FactionConflicts.systemId, systemId),
+      notInArray(
+        FactionConflicts.id,
+        insertedConflicts.map((conflict) => conflict.id)
+      )
     )
-    .map(({ id }) => id)
-  if (staleIds.length > 0) {
-    await tx.delete(FactionConflicts).where(inArray(FactionConflicts.id, staleIds))
-  }
+  )
 }
 
 const getFactionsObservedAt = async (tx: Transaction, systemId: string) => {
