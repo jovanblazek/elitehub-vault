@@ -7,7 +7,7 @@ import { RedisSseConnectionLimiter } from './connectionLimiter.js'
 import { RedisSubscriptionManager } from './redisSubscriptionManager.js'
 import { SseBroker, type SseCloseReason } from './sseBroker.js'
 import { parseSseSubscriptionQuery } from './subscriptionParams.js'
-import { getRealtimeEventSpec, type RealtimeEventType } from './eventRegistry.js'
+import { getRealtimeEventSpec } from './eventRegistry.js'
 import { SseMetrics } from './sseMetrics.js'
 import { captureSseException } from './sseTelemetry.js'
 import { refreshSseLeaseOrClose } from './sseLeaseHeartbeat.js'
@@ -205,9 +205,11 @@ export const openRealtimeSseConnection = async (ctx: Context, apiKey: Authorized
     }
     connectionLimiter.onClose(apiKey.apiKeyId)
     sseMetrics.setActiveConnections(connectionLimiter.getActiveConnectionsTotal())
-    void connectionLimiter.releaseLease(apiKey.apiKeyId, connectionLeaseId).catch((error) => {
-      logger.error(error, '[SSE] Failed releasing SSE quota lease')
-    })
+    void connectionLimiter
+      .releaseLease(apiKey.apiKeyId, connectionLeaseId)
+      .catch((error: unknown) => {
+        logger.error(error, '[SSE] Failed releasing SSE quota lease')
+      })
   }
 
   heartbeat = setInterval(() => {
@@ -225,7 +227,7 @@ export const openRealtimeSseConnection = async (ctx: Context, apiKey: Authorized
   try {
     connectionId = await sseBroker.registerConnection({
       response,
-      eventType: eventSpec.eventType as RealtimeEventType,
+      eventType: eventSpec.eventType,
       apiKeyId: apiKey.apiKeyId,
       keyName: apiKey.keyName,
       routingKeys: query.data.routingKeys,

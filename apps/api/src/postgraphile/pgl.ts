@@ -102,12 +102,12 @@ const PGL_Preset: GraphileConfig.Preset = {
         })
 
         scope.setTag('component', 'graphql')
-        scope.setTag('error_type', (error.extensions?.code as string) || 'UNKNOWN')
+        scope.setTag('error_type', (error.extensions.code as string) || 'UNKNOWN')
 
         const originalError = error.originalError || error
 
         // Only capture server errors (5xx), not client errors (4xx)
-        const errorCode = error.extensions?.code as string | undefined
+        const errorCode = error.extensions.code as string | undefined
         const isServerError = !errorCode || !errorCode.startsWith('4')
 
         if (isServerError) {

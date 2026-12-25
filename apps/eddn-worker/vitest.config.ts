@@ -1,7 +1,9 @@
 import { defineConfig } from 'vitest/config'
-import { TEST_DATABASE_URL } from './src/testing/testDatabase.js'
 
 const DB_TESTS = 'src/**/*.db.test.ts'
+
+// Fixed on purpose: these tests empty their database, so they must never use the one from .env.
+const TEST_DATABASE_URL = `postgresql://test:test@127.0.0.1:${process.env.POSTGRES_TEST_PORT ?? 5433}/vault_test`
 
 export default defineConfig({
   test: {
@@ -17,7 +19,7 @@ export default defineConfig({
         test: {
           name: 'db',
           include: [DB_TESTS],
-          globalSetup: './src/testing/testDatabase.ts',
+          globalSetup: './src/tests/testDatabase.ts',
           // All files share one database.
           fileParallelism: false,
           env: {

@@ -23,6 +23,36 @@ export default {
       to: { path: '^apps/' },
     },
     {
+      name: 'no-folder-cycles',
+      comment:
+        'Sibling folders that import each other are one module. Merge them or extract the shared part.',
+      severity: 'error',
+      scope: 'folder',
+      from: {},
+      to: { circular: true },
+    },
+    {
+      name: 'no-dev-dependency-at-runtime',
+      comment:
+        'Production installs skip devDependencies, and root packages are not declared by the workspace.',
+      severity: 'error',
+      from: {
+        path: '^(apps|packages)/[^/]+/src/',
+        pathNot: ['[.]test[.]ts$', '/src/(scripts|tests)/', '^packages/lint-rules/'],
+      },
+      to: {
+        dependencyTypes: ['npm-dev', 'npm-no-pkg', 'npm-unknown'],
+        dependencyTypesNot: ['type-only'],
+      },
+    },
+    {
+      name: 'no-test-code-at-runtime',
+      comment: 'Move code that both need out of the test file.',
+      severity: 'error',
+      from: { pathNot: ['[.]test[.]ts$', '/src/tests/'] },
+      to: { path: ['[.]test[.]ts$', '/src/tests/'] },
+    },
+    {
       name: 'no-unresolvable',
       comment: 'The path-based rules above cannot see an import that fails to resolve.',
       severity: 'error',

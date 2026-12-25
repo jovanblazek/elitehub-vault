@@ -73,7 +73,7 @@ type RealtimeEventSpec = {
 
 const parsePayload = <TPayload extends RealtimePayload>(
   message: string,
-  schema: z.ZodSchema<TPayload>
+  schema: z.ZodType<TPayload>
 ): TPayload | null => {
   let parsed: unknown
   try {
@@ -152,8 +152,11 @@ const RealtimeEventSpecs: Record<RealtimeEventType, RealtimeEventSpec> = {
   },
 }
 
+const isRealtimeEventType = (eventType: string): eventType is RealtimeEventType =>
+  Object.hasOwn(RealtimeEventSpecs, eventType)
+
 export const getRealtimeEventSpec = (eventType: string): RealtimeEventSpec | null =>
-  RealtimeEventSpecs[eventType as RealtimeEventType] ?? null
+  isRealtimeEventType(eventType) ? RealtimeEventSpecs[eventType] : null
 
 export const findRealtimeEventByChannel = (
   channel: string

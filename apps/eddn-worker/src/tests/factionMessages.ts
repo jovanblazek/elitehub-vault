@@ -48,7 +48,8 @@ export const receive = async ({ controller, influences, conflicts = [] }: TestMe
   } satisfies EDDNJournalFSDJumpMessage)
 }
 
-const sortKey = (event: Record<string, unknown>) => `${event.factionId} ${JSON.stringify(event)}`
+const sortKey = (event: Record<string, unknown>) =>
+  `${String(event.factionId)} ${JSON.stringify(event)}`
 
 /** Returns and removes the waiting events of one type, with faction names in place of ids. */
 export const takeEvents = async (eventType: string) => {

@@ -7,9 +7,18 @@ const currentDir = path.dirname(fileURLToPath(import.meta.url))
 export default defineConfig({
   resolve: {
     alias: {
-      '@elitehub/eddn-contracts': path.resolve(currentDir, '../../packages/eddn-contracts/src/index.ts'),
-      '@elitehub/queue-contracts': path.resolve(currentDir, '../../packages/queue-contracts/src/index.ts'),
-      '@elitehub/runtime-config': path.resolve(currentDir, '../../packages/runtime-config/src/index.ts'),
+      '@elitehub/eddn-contracts': path.resolve(
+        currentDir,
+        '../../packages/eddn-contracts/src/index.ts'
+      ),
+      '@elitehub/queue-contracts': path.resolve(
+        currentDir,
+        '../../packages/queue-contracts/src/index.ts'
+      ),
+      '@elitehub/runtime-config': path.resolve(
+        currentDir,
+        '../../packages/runtime-config/src/index.ts'
+      ),
     },
   },
   test: {

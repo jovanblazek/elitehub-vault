@@ -16,9 +16,10 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "dev": "tsc -p tsconfig.json --watch --preserveWatchOutput",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
-    "lint": "oxlint src",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.scripts.json",
+    "lint": "oxlint",
     "drizzle:generate": "drizzle-kit generate",
+    "drizzle:check": "tsx src/scripts/checkMigrations.ts",
     "drizzle:migrate": "drizzle-kit migrate",
     "drizzle:studio": "drizzle-kit studio",
     "db:recreate-migrations-table": "tsx src/scripts/recreateMigrationsTable.ts"
