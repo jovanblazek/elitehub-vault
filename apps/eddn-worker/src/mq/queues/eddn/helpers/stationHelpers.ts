@@ -29,17 +29,18 @@ import logger from '../../../../utils/logger.js'
 // Unpopulated systems send an empty SystemAllegiance instead, so this default is station-only.
 const DEFAULT_STATION_ALLEGIANCE = 'Independent'
 
-/**
- * Checks if a station should be excluded based on its government type
- */
+type DockedLocationMessage = EDDNJournalLocationMessage & {
+  StationName: string
+  MarketID: number
+  StationFaction: ShortFactionInfo
+  DistFromStarLS: number
+}
+
 const isExcludedStation = (stationGovernment?: string) =>
   EXCLUDED_STATION_GOVERNMENTS.has(stationGovernment?.toLowerCase() ?? '')
 
-/**
- * Builds station data from a Location message (when docked)
- */
 const buildStationDataFromLocation = (
-  message: EDDNJournalLocationMessage & { StationName: string; MarketID: number },
+  message: DockedLocationMessage,
   systemId: string,
   controllingFactionId: string
 ): typeof Stations.$inferInsert => ({
@@ -48,7 +49,7 @@ const buildStationDataFromLocation = (
   stationType: mapStationType(message.StationType),
   systemId,
   controllingFactionId,
-  distanceFromStar: message.DistFromStarLS!, // Validated in hasRequiredStationData and later using zod
+  distanceFromStar: message.DistFromStarLS,
   allegiance: mapAllegiance(message.StationAllegiance ?? DEFAULT_STATION_ALLEGIANCE),
   government: mapGovernment(message.StationGovernment),
   economy: mapEconomy(message.StationEconomy),
@@ -59,9 +60,6 @@ const buildStationDataFromLocation = (
   services: message.StationServices?.map((service) => service.toLowerCase()),
 })
 
-/**
- * Builds station data from a Docked message
- */
 const buildStationDataFromDocked = (
   message: EDDNJournalDockedMessage,
   systemId: string,
@@ -86,16 +84,9 @@ const buildStationDataFromDocked = (
   landingPadsLarge: message.LandingPads.Large,
 })
 
-/**
- * Checks if a Location message has all required station data
- */
 const hasRequiredStationData = (
   message: EDDNJournalLocationMessage
-): message is EDDNJournalLocationMessage & {
-  StationName: string
-  MarketID: number
-  StationFaction: ShortFactionInfo
-} =>
+): message is DockedLocationMessage =>
   message.Docked &&
   !!message.StationName &&
   !!message.StationGovernment &&
@@ -103,9 +94,6 @@ const hasRequiredStationData = (
   !!message.StationFaction &&
   message.DistFromStarLS !== undefined
 
-/**
- * Upserts a station from a Location event (when docked)
- */
 export const upsertStationFromLocation = async (
   tx: Transaction,
   message: EDDNJournalLocationMessage,
@@ -127,13 +115,14 @@ export const upsertStationFromLocation = async (
     },
   ])
 
+  if (!controllingFaction) {
+    throw new Error(`Failed to upsert faction: ${message.StationFaction.Name}`)
+  }
+
   const stationData = buildStationDataFromLocation(message, systemId, controllingFaction.id)
   await upsertStation(tx, stationData)
 }
 
-/**
- * Upserts a station from a Docked event
- */
 export const upsertStationFromDocked = async (
   tx: Transaction,
   message: EDDNJournalDockedMessage,
@@ -150,6 +139,10 @@ export const upsertStationFromDocked = async (
       Allegiance: message.StationAllegiance ?? DEFAULT_STATION_ALLEGIANCE,
     },
   ])
+
+  if (!controllingFaction) {
+    throw new Error(`Failed to upsert faction: ${message.StationFaction.Name}`)
+  }
 
   const stationData = buildStationDataFromDocked(message, systemId, controllingFaction.id)
   await upsertStation(tx, stationData)

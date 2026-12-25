@@ -28,7 +28,7 @@ const compileCondition = (
 
   assert.equal(fragments.length, 1)
 
-  return sql.compile(fragments[0])
+  return sql.compile(fragments[0]!)
 }
 
 test('applyFactionStateArrayCondition uses overlap semantics for any filters', () => {

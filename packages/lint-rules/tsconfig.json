@@ -1,0 +1,10 @@
+{
+  "extends": "@elitehub/typescript-config/node.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true
+  },
+  "include": ["src"]
+}

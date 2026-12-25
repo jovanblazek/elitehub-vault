@@ -15,7 +15,16 @@
       "dependsOn": ["^typecheck"]
     },
     "lint": {
-      "dependsOn": ["^lint"]
+      "dependsOn": ["^lint"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/.oxlintrc.json",
+        "$TURBO_ROOT$/packages/lint-rules/src/**",
+        "$TURBO_ROOT$/packages/typescript-config/*.json"
+      ]
+    },
+    "//#lint:root": {
+      "cache": false
     },
     "test": {
       "dependsOn": ["^build"],

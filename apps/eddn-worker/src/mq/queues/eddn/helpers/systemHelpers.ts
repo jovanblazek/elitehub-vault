@@ -4,7 +4,7 @@ import type {
   EDDNJournalFSDJumpMessage,
   EDDNJournalDockedMessage,
 } from '@elitehub/eddn-contracts'
-import { db } from '../../../../db/db.js'
+import type { db } from '../../../../db/db.js'
 import { SystemsInsertSchema } from '../validationSchemas.js'
 import {
   EXCLUDED_STATION_GOVERNMENTS,
@@ -51,9 +51,6 @@ export const buildPartialSystemData = (message: EDDNJournalDockedMessage) => ({
   z: message.StarPos[2],
 })
 
-/**
- * Upserts a system and returns the inserted/updated system
- */
 export const upsertSystem = async (
   tx: Transaction,
   data: ReturnType<typeof buildFullSystemData> | ReturnType<typeof buildPartialSystemData>
@@ -86,15 +83,12 @@ export const shouldUpsertSystem = (
   data: ReturnType<typeof buildFullSystemData>
 ): boolean => {
   const hasPopulation = data.population > 0
-  const hasGovernment = data.government !== null && data.government !== undefined
+  const hasGovernment = data.government != null
   const hasFactions = (message.Factions?.length ?? 0) > 0
   const hasStation =
     message.event === 'Location' &&
     !hasExcludedStationGovernment(message.StationGovernment) &&
-    (message.Docked === true ||
-      !!message.StationName ||
-      !!message.MarketID ||
-      !!message.StationType)
+    (message.Docked || !!message.StationName || !!message.MarketID || !!message.StationType)
 
   return hasPopulation || hasGovernment || hasFactions || hasStation
 }

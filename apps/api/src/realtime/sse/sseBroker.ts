@@ -16,11 +16,7 @@ const MAX_QUEUE_BYTES = 1_048_576
 type ConnectionId = string
 
 export type SseCloseReason =
-  | 'client_disconnect'
-  | 'backpressure'
-  | 'write_error'
-  | 'server_shutdown'
-  | 'quota_exceeded'
+  'client_disconnect' | 'backpressure' | 'write_error' | 'server_shutdown' | 'quota_exceeded'
 
 type SseConnection = {
   id: ConnectionId
@@ -318,8 +314,8 @@ export class SseBroker {
 
         connection.queuedBytes -= Buffer.byteLength(frame, 'utf8')
 
-        // oxlint-disable-next-line no-await-in-loop
         await this.writeFrame(connection, frame)
+        // oxlint-disable-next-line typescript/no-unnecessary-condition -- The connection can close during the await.
         if (connection.isClosed) {
           return
         }

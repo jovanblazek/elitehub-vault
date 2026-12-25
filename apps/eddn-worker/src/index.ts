@@ -18,7 +18,7 @@ const shutdown = async () => {
   }
 
   isShuttingDown = true
-  logger.info('Shutting down...')
+  logger.info('[EDDN Worker] Shutting down...')
 
   logger.info('[BullMQ] Closing workers...')
   await Promise.all(bullMQWorkers.map((worker) => worker.close()))

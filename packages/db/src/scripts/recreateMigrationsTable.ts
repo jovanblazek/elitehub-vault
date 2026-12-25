@@ -1,11 +1,9 @@
 // https://github.com/drizzle-team/drizzle-orm/discussions/1604#discussioncomment-12194312
 
 import { type MigrationConfig, readMigrationFiles } from 'drizzle-orm/migrator'
-import { PostgresJsDatabase } from 'drizzle-orm/postgres-js/driver'
-import { PgDialect, PgSession } from 'drizzle-orm/pg-core'
+import type { PgDialect, PgSession } from 'drizzle-orm/pg-core'
 import { createDb } from '../db.js'
 import path from 'node:path'
-// @ts-ignore - drizzle.config.ts is not in root directory
 import drizzleConfig, { dbEnv, packageRoot } from '../../drizzle.config.js'
 
 const config = {
@@ -21,10 +19,9 @@ const connection = createDb({ connectionString: dbEnv.POSTGRES_CONNECTION_STRING
 
 const table_name = `${config.migrationsSchema}.${config.migrationsTable}`
 
-type Schema = typeof connection._.fullSchema
-
 async function main() {
-  const db = connection as PostgresJsDatabase<Schema> as unknown as PostgresJsDatabase<Schema> & {
+  // oxlint-disable-next-line elitehub/no-unsafe-cast -- Drizzle hides these fields from its public types.
+  const db = connection as unknown as {
     dialect: PgDialect
     session: PgSession
   }
@@ -57,7 +54,6 @@ async function main() {
     console.log(`... Applying migration ${migration.hash}`)
 
     // Add migration hashes to migration table
-    // oxlint-disable-next-line no-await-in-loop
     await connection.execute(
       `INSERT INTO ${table_name} (hash, created_at) VALUES ('${migration.hash}', ${migration.folderMillis})`
     )

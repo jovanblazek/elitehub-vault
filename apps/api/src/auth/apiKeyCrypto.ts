@@ -32,6 +32,7 @@ export const parseOpaqueApiKey = (value: string): ParsedOpaqueApiKey | null => {
   }
 }
 
+// oxlint-disable-next-line typescript/no-unnecessary-condition -- Tests skip env validation, so the value can be missing.
 const getApiKeySecretPepper = () => env.API_KEY_SECRET_PEPPER ?? TEST_API_KEY_SECRET_PEPPER
 
 export const hashApiKeySecret = (secret: string) =>

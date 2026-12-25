@@ -1,23 +1,100 @@
 {
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
   "env": {
     "node": true,
     "es2022": true
   },
+  "options": {
+    "typeAware": true,
+    "reportUnusedDisableDirectives": "error"
+  },
   "categories": {
     "correctness": "error",
-    "suspicious": "warn",
-    "perf": "warn"
+    "suspicious": "error",
+    "perf": "error"
   },
-  "plugins": [
-    "eslint",
-    "typescript",
-    "unicorn",
-    "oxc",
-    "import",
-    "node",
-    "promise"
-  ],
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "import", "node", "promise"],
+  "jsPlugins": ["./packages/lint-rules/src/plugin.ts", "eslint-plugin-no-comment-slop"],
   "rules": {
-    "import/no-unassigned-import": "off"
-  }
+    "import/no-unassigned-import": "off",
+    // `noImplicitReturns` in tsconfig checks the same, and it understands exhaustive switches.
+    "typescript/consistent-return": "off",
+    // Batched writes and stream reads are sequential on purpose, so almost every hit was disabled.
+    "eslint/no-await-in-loop": "off",
+    // Every hit is a boundary where the type is only known at runtime. `elitehub/no-unsafe-cast` bans the worst form.
+    "typescript/no-unsafe-type-assertion": "off",
+
+    "elitehub/no-commented-out-code": "error",
+    "elitehub/no-placeholder-comments": "error",
+    "elitehub/no-restating-comments": "error",
+    "elitehub/no-section-separators": "error",
+    "elitehub/no-step-comments": "error",
+    "no-comment-slop/multiline-jsdoc-format": "error",
+    "no-comment-slop/no-em-dash": "error",
+    "no-comment-slop/no-foreign-syntax": "error",
+    "no-comment-slop/no-jargon": "error",
+    "no-comment-slop/no-prose-semicolon": "error",
+
+    "elitehub/no-unsafe-cast": "error",
+    "elitehub/require-disable-reason": "error",
+    "typescript/ban-ts-comment": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/no-unnecessary-condition": [
+      "error",
+      { "allowConstantLoopConditions": "only-allowed-literals" }
+    ],
+    "typescript/switch-exhaustiveness-check": [
+      "error",
+      { "considerDefaultExhaustiveForUnions": false }
+    ],
+
+    "eslint/no-empty": "error",
+    "eslint/preserve-caught-error": "error",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/require-await": "error",
+    "typescript/return-await": ["error", "error-handling-correctness-only"],
+
+    "elitehub/require-log-label": "error",
+    "eslint/eqeqeq": ["error", "always", { "null": "ignore" }],
+    "eslint/max-lines": ["error", { "max": 500, "skipBlankLines": true, "skipComments": true }],
+    "eslint/no-console": "error",
+    "eslint/no-nested-ternary": "error",
+    "eslint/prefer-const": "error",
+    "import/no-duplicates": "error",
+    "typescript/consistent-type-imports": "error",
+    "typescript/only-throw-error": "error",
+    "typescript/use-unknown-in-catch-callback-variable": "error",
+    "node/no-process-env": "error",
+    "typescript/no-deprecated": "error",
+    "unicorn/prefer-node-protocol": "error"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.test.ts"],
+      "rules": {
+        "elitehub/no-unsafe-cast": "off",
+        "eslint/max-lines": "off",
+        "typescript/no-non-null-assertion": "off",
+        "typescript/no-unnecessary-condition": "off",
+        "typescript/require-await": "off"
+      }
+    },
+    {
+      "files": ["**/src/scripts/**", "scripts/**", "*.mjs"],
+      "rules": {
+        "eslint/no-console": "off",
+        "node/no-process-env": "off",
+        "typescript/switch-exhaustiveness-check": "off"
+      }
+    },
+    {
+      // One place per workspace reads the environment and validates it.
+      "files": ["**/env.ts", "**/environment.ts", "**/*.config.ts"],
+      "rules": {
+        "node/no-process-env": "off"
+      }
+    }
+  ]
 }

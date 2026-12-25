@@ -73,6 +73,7 @@ pnpm lint                # Lint code with Oxlint
 pnpm depcruise           # Check module boundaries and import cycles
 pnpm knip                # Report unused files, exports and dependencies
 pnpm drizzle:generate    # Delegate to packages/db and generate migrations
+pnpm drizzle:check       # Fail if the schema changed without a committed migration
 pnpm drizzle:migrate     # Delegate to packages/db and run migrations
 pnpm drizzle:studio      # Delegate to packages/db and open Drizzle Studio
 
@@ -86,6 +87,7 @@ pnpm docker:down         # Stop services
 Automated tests run through `pnpm test` (Turbo) and currently live in multiple workspaces, including:
 
 - `apps/api/src/**/*.test.ts`
+- `packages/lint-rules/src/**/*.test.ts`
 - `packages/queue-contracts/src/**/*.test.ts`
 
 Use targeted runs when possible:
@@ -94,6 +96,8 @@ Use targeted runs when possible:
   `pnpm --filter @elitehub/api test`
 - Realtime contracts, event payloads, or queue schemas changed:
   `pnpm --filter @elitehub/queue-contracts test`
+- Custom lint rules changed:
+  `pnpm --filter @elitehub/lint-rules test`
 - Cross-workspace or risky changes:
   `pnpm test`
 
@@ -122,6 +126,8 @@ See `.env.example` for all available configuration options. Key variables:
 - `SENTRY_DSN_EDDN_LISTENER` - EDDN listener Sentry DSN (optional)
 
 ## Code Style
+
+Oxlint enforces most of this, including rules against comments that repeat the code. The custom rules live in `packages/lint-rules`. To disable a rule for one line, give a reason: `// oxlint-disable-next-line <rule> -- <reason>`.
 
 - Use ES modules and keep `.js` extensions in imports, even in `.ts` files.
 - Prefer named imports when practical.

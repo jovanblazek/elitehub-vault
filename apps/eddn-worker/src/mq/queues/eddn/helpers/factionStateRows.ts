@@ -22,6 +22,14 @@ const mapFactionStates = (states: { State: string }[] | undefined) =>
 const sortRawStates = <T extends { State: string }>(states: T[] | undefined) =>
   (states ?? []).toSorted((a, b) => a.State.localeCompare(b.State, 'en'))
 
+const getFactionId = (factionIdMap: Record<string, string>, name: string) => {
+  const factionId = factionIdMap[name]
+  if (!factionId) {
+    throw new Error(`No faction ID found for ${name}`)
+  }
+  return factionId
+}
+
 /**
  * States are sorted so that a message that only reorders them does not count as a change.
  */
@@ -31,7 +39,7 @@ export const buildFactionStateWriteRows = (
   factionIdMap: Record<string, string>
 ): FactionStateInsertRow[] =>
   (message.Factions ?? []).map((faction) => ({
-    factionId: factionIdMap[faction.Name],
+    factionId: getFactionId(factionIdMap, faction.Name),
     systemId,
     happiness: mapHappiness(faction.Happiness),
     influence: faction.Influence,

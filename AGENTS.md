@@ -6,12 +6,13 @@
 - `pnpm dev:eddn-worker` runs `apps/eddn-worker` and its local workspace dependencies
 - `pnpm build` builds the full workspace
 - `pnpm typecheck` type checks the full workspace
-- `pnpm lint` runs Oxlint across the workspace
-- `pnpm depcruise` runs dependency-cruiser to reject import cycles, app-to-app imports, and package-to-app imports
+- `pnpm lint` runs type-aware Oxlint across the workspace, root scripts and config files
+- `pnpm depcruise` runs dependency-cruiser to reject import cycles between files or folders, app-to-app and package-to-app imports, and runtime imports of dev or test code
 - `pnpm knip` reports unused files, exports and dependencies across the workspace
 - `pnpm test` runs workspace tests
 - `pnpm format` formats code and Markdown with Prettier
 - `pnpm drizzle:generate` delegates to `packages/db` and generates migrations
+- `pnpm drizzle:check` fails if `schema.ts` has changes without a committed migration, and needs no database
 - `pnpm drizzle:migrate` delegates to `packages/db` and runs pending migrations
 - `pnpm drizzle:studio` delegates to `packages/db` and opens Drizzle Studio
 
@@ -22,6 +23,7 @@
 - `apps/eddn-worker` consumes BullMQ jobs and writes state into PostgreSQL
 - `packages/db` owns schema, DB utilities, migrations, and DB maintenance scripts
 - `packages/eddn-contracts` holds shared EDDN message types and filters
+- `packages/lint-rules` holds the custom Oxlint rules
 - `packages/queue-contracts` holds queue names, job payloads, and realtime payload contracts
 - `packages/runtime-config` holds shared env loading, logging, Redis, and Sentry helpers
 - `packages/typescript-config` holds shared TS config presets
@@ -41,6 +43,17 @@
 - Use `db.transaction()` for multi-step database writes
 - Keep app runtime instances process-local; do not share live Redis, BullMQ, or DB clients across apps
 - Comments explain why, never what. Do not restate what the code already says. "What" comments are allowed only on code that is very hard to read, or code that is not important to understand, such as dev tools and one-time scripts
+
+# Code Checks
+
+The checks exist to stop low-quality generated code. When one fails, fix the code. Do not turn off or loosen a rule to pass.
+
+- `.oxlintrc.json` holds all lint rules. Rules that Oxlint lacks live in `packages/lint-rules`, each with a test
+- Do not write comments that repeat the code, number the steps, split a file into sections, or keep old code
+- If a rule is wrong for one line, disable it there with a reason: `// oxlint-disable-next-line <rule> -- <reason>`
+- Do not cast with `as unknown as` or `as never` outside tests. If data comes from outside, make its type optional or parse it instead of removing a guard
+- Runtime code must not import `devDependencies` or test files, and sibling folders must not import each other in a cycle
+- `packages/lint-rules` runs without a build, so its imports end in `.ts`
 
 # Workflow
 
