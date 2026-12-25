@@ -1,4 +1,3 @@
-// oxlint-disable no-await-in-loop
 import {
   Factions,
   SystemFactions,
@@ -31,14 +30,11 @@ import {
 import { alignWithStoredConflicts } from './factionConflictRows.js'
 import logger from '../../../../utils/logger.js'
 
-/**
- * Upserts factions and returns the inserted/updated factions
- */
 export const upsertFactions = async (
   tx: Transaction,
   messageFactions: { Name: string; Government: string; Allegiance: string }[]
 ) => {
-  if (!messageFactions || messageFactions.length === 0) {
+  if (messageFactions.length === 0) {
     return []
   }
 
@@ -66,9 +62,6 @@ export const upsertFactions = async (
   return factions
 }
 
-/**
- * Creates a map of faction names to their IDs
- */
 const createFactionIdMap = (factions: { id: string; name: string }[]) =>
   factions.reduce(
     (acc, faction) => {
@@ -227,9 +220,6 @@ const insertFactionStateHistory = async (
   await tx.insert(FactionStateHistory).values(validatedHistoryRows)
 }
 
-/**
- * Finds a faction ID by name
- */
 const findFactionId = async (tx: Transaction, name: string) => {
   const result = await tx
     .select({ id: Factions.id })
@@ -240,9 +230,6 @@ const findFactionId = async (tx: Transaction, name: string) => {
   return result[0]?.id ?? null
 }
 
-/**
- * Finds a station ID by name
- */
 const findStationId = async (
   tx: Transaction,
   {
@@ -387,9 +374,6 @@ const refreshControlThreat = async (tx: Transaction, systemId: string) => {
   await tx.execute(sql`select public.refresh_system_faction_control_threat(${systemId})`)
 }
 
-/**
- * Processes all faction-related data for a system
- */
 export const processFactionsData = async (
   tx: Transaction,
   message: FactionMessage,

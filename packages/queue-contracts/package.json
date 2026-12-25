@@ -14,7 +14,7 @@
     "dev": "tsc -p tsconfig.json --watch --preserveWatchOutput",
     "test": "NODE_ENV=test vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "lint": "oxlint src"
+    "lint": "oxlint"
   },
   "dependencies": {
     "bullmq": "5.76.4",

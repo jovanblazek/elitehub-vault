@@ -8,7 +8,7 @@ export const PgCubePlugin: GraphileConfig.Plugin = {
   version: '1.0.0',
   gather: {
     hooks: {
-      async pgCodecs_findPgCodec(_, event) {
+      pgCodecs_findPgCodec(_, event) {
         if (event.pgCodec) return
         const { pgType } = event
         if (pgType.typname === 'cube') {
@@ -16,7 +16,6 @@ export const PgCubePlugin: GraphileConfig.Plugin = {
           event.pgCodec = {
             ...list,
             name: 'cube',
-            // identifier: pgType.oid,
             fromPg: (value) => {
               if (typeof value === 'string') {
                 return value

@@ -136,6 +136,10 @@ const main = async () => {
       createdAt: ApiKeys.createdAt,
     })
 
+  if (!insertedApiKey) {
+    throw new Error('The database did not return the new API key')
+  }
+
   console.log('API key created successfully.\n')
   console.log(`apiKey: ${rawApiKey}`)
   console.log(`id: ${insertedApiKey.id}`)

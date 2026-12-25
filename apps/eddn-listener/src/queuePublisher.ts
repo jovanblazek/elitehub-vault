@@ -9,14 +9,13 @@ export const addToQueueOrThrow = async (
   message: EDDNJournalMessage
 ) => {
   const jobName = `${EDDN_JOURNAL_PROCESS_JOB_NAME}:${message.message.event}:${message.message.StarSystem}`
-  let timeout: NodeJS.Timeout | null = null
+  let timeout: NodeJS.Timeout | undefined
 
   try {
     await Promise.race([
       queue.add(jobName, message),
       new Promise<never>((_, reject) => {
         timeout = setTimeout(() => {
-          timeout = null
           reject(
             new Error(
               `[EDDN Listener] Timed out adding ${message.message.event} event for ${message.message.StarSystem} to queue after ${QUEUE_ADD_TIMEOUT_MS}ms`
@@ -28,8 +27,6 @@ export const addToQueueOrThrow = async (
       }),
     ])
   } finally {
-    if (timeout) {
-      clearTimeout(timeout)
-    }
+    clearTimeout(timeout)
   }
 }

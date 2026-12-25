@@ -34,8 +34,7 @@ function typecheckAffectedWorkspaces(files) {
 }
 
 export default {
-  '*.{js,ts,tsx,json,css,md,yml,yaml}': onExistingFiles('prettier --write'),
-  // Match the `oxlint src` scope of the workspace lint scripts.
-  '{apps,packages}/*/src/**/*.{js,ts,tsx}': onExistingFiles('oxlint'),
+  '*.{js,mjs,cjs,ts,tsx,json,css,md,yml,yaml}': onExistingFiles('prettier --write'),
+  '{apps,packages}/**/*.{js,mjs,cjs,ts,tsx}': onExistingFiles('oxlint'),
   '{apps,packages}/*/**/*.{ts,tsx,json}': typecheckAffectedWorkspaces,
 }

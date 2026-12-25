@@ -1,5 +1,5 @@
 import { addPgTableCondition } from 'postgraphile/utils'
-import { sql, sqlValueWithCodec } from 'postgraphile/@dataplan/pg'
+import { type PgCodec, sql, sqlValueWithCodec } from 'postgraphile/@dataplan/pg'
 import { isEnumType } from 'postgraphile/graphql'
 
 type SqlFragment = ReturnType<typeof sql>
@@ -13,10 +13,10 @@ type ConditionLike = {
 const applyStationServicesCondition = (
   condition: ConditionLike,
   services: readonly string[],
-  codec?: unknown
+  codec?: PgCodec
 ) => {
   const placeholder =
-    codec === undefined ? sql.value([...services]) : sqlValueWithCodec(services, codec as never)
+    codec === undefined ? sql.value([...services]) : sqlValueWithCodec(services, codec)
 
   condition.where(sql`${condition.alias}.${sql.identifier('servicesV2')} @> ${placeholder}`)
 }
@@ -24,7 +24,7 @@ const applyStationServicesCondition = (
 const applyStationServicesInput = (
   condition: ConditionLike,
   services: readonly string[] | null | undefined,
-  codec?: unknown
+  codec?: PgCodec
 ) => {
   if (services == null) {
     return

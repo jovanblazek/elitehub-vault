@@ -29,7 +29,7 @@ const compileCondition = (size: LandingPadSize) => {
 
   assert.equal(fragments.length, 1)
 
-  return sql.compile(fragments[0])
+  return sql.compile(fragments[0]!)
 }
 
 test('small min landing pad size matches all station pad columns', () => {
