@@ -19,7 +19,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.scripts.json",
     "lint": "oxlint src",
     "drizzle:generate": "drizzle-kit generate",
-    "drizzle:check": "POSTGRES_CONNECTION_STRING=postgres://unused drizzle-kit generate && test -z \"$(git status --porcelain drizzle)\" || (echo 'schema.ts has changes without a committed migration' && exit 1)",
+    "drizzle:check": "tsx src/scripts/checkMigrations.ts",
     "drizzle:migrate": "drizzle-kit migrate",
     "drizzle:studio": "drizzle-kit studio",
     "db:recreate-migrations-table": "tsx src/scripts/recreateMigrationsTable.ts"

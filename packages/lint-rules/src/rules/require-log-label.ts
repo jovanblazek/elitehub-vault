@@ -9,6 +9,15 @@ function literalStart(node: ESTree.Argument | undefined) {
   return node?.type === 'TemplateLiteral' ? node.quasis[0]?.value.raw : undefined
 }
 
+function lastName(node: ESTree.Expression) {
+  if (node.type === 'Identifier') {
+    return node.name
+  }
+  return node.type === 'MemberExpression' && node.property.type === 'Identifier'
+    ? node.property.name
+    : ''
+}
+
 export const requireLogLabel: Rule = {
   meta: {
     type: 'problem',
@@ -24,8 +33,7 @@ export const requireLogLabel: Rule = {
         const { callee } = node
         const isLogCall =
           callee.type === 'MemberExpression' &&
-          callee.object.type === 'Identifier' &&
-          /logger$/i.test(callee.object.name) &&
+          /logger$/i.test(lastName(callee.object)) &&
           callee.property.type === 'Identifier' &&
           LOG_METHODS.has(callee.property.name)
         if (!isLogCall) {

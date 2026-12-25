@@ -8,11 +8,12 @@ const CODE_PATTERNS = [
   /^import\s+(?:type\s+)?(?:[\w${},*\s]+\s+from\s+)?["']/,
   /^export\s+(?:default\s+|type\s+)?(?:const|let|function|class|interface|\{|\*)/,
   /^(?:if|for|while|switch)\s*\(.*\)\s*(?:\{|return\b|$)/,
-  /^(?:return|throw)(?:\s+(?:new\s+)?[\w$.]+(?:\(.*\))?|\s+[{[("'`<].*)?;?$/,
+  /^(?:return|throw)\s+(?:null|undefined|true|false|-?\d+|[\w$]+(?:\??\.[\w$]+)+|(?:await\s+|new\s+)?[\w$]+(?:\??\.[\w$]+)*\(.*\)|[{[].*|(["'`]).*\1|\()\s*;?$/,
+  /^return\s+[\w$]+;$/,
   /^(?:await\s+)?[\w$]+(?:\??\.[\w$]+)*\(.*\)\s*;?$/,
   /^(?:this\.)?[\w$]+(?:\.[\w$]+)+\s*=[^=>].*$/,
   // An object property or enum member, such as `identifier: pgType.oid,`
-  /^[\w$]+\s*[:=]\s*[^\s,]+,$/,
+  /^[\w$]+\s*[:=]\s*(?:true|false|null|[^\s,]*[.'"`()[\]{}\d][^\s,]*),$/,
   /^try\s*\{/,
   /^\}\s*(?:catch|else|finally)\b/,
   /^await\s+[\w$.]+\(/,
@@ -25,8 +26,10 @@ const EXCLUDED_PATTERNS = [
   /^(?:TODO|FIXME|HACK|NOTE|XXX)\b/i,
 ]
 
-/** Matches a prose line that explains the code below it, such as `Kept for the v1 fallback:`. */
-const REASON_PATTERN = /^[A-Za-z][^(){}[\];=<>]*$/
+/** Too few words, such as `Old version:`, name the code but give no reason to keep it. */
+const MIN_REASON_WORDS = 4
+const EXAMPLE_PATTERN = /^(?:example|usage|e\.g\.)/i
+const PROSE_PATTERN = /^[A-Za-z][^(){}[\];=<>]*$/
 
 function isCodeLine(line: string) {
   return (
@@ -36,7 +39,11 @@ function isCodeLine(line: string) {
 }
 
 function isReasonLine(line: string) {
-  return !isCodeLine(line) && REASON_PATTERN.test(line) && /\s|:$/.test(line)
+  return (
+    !isCodeLine(line) &&
+    PROSE_PATTERN.test(line) &&
+    (EXAMPLE_PATTERN.test(line) || line.split(/\s+/).length >= MIN_REASON_WORDS)
+  )
 }
 
 function groupAdjacentLineComments(context: Context) {

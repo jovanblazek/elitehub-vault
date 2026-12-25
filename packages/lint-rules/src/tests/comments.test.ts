@@ -13,6 +13,9 @@ testRule('no-commented-out-code', noCommentedOutCode, {
     '// Kept for the v1 fallback:\n// const old = load()\nconst a = 1',
     '/**\n * const system = await load()\n */\nconst a = 1',
     "const type = {\n  // FleetCarrier = 'FleetCarrier', // We do not store carriers\n  a: 1,\n}",
+    '// return early\nconst a = 1',
+    '// retries: three,\nconst a = 1',
+    '// Example:\n// load(a)\nconst a = 1',
     'const a = 1 // load(a)',
     '// oxlint-disable-next-line no-console -- why\nconst a = 1',
   ],
@@ -21,16 +24,24 @@ testRule('no-commented-out-code', noCommentedOutCode, {
     'const codec = {\n  // identifier: pgType.oid,\n  a: 1,\n}',
     '// logger.info(message)\nconst a = 1',
     '// if (ready) {\n//   start()\n// }\nconst a = 1',
-    '/* return total */\nconst a = 1',
+    '/* return total; */\nconst a = 1',
+    '// return load(a)\nconst a = 1',
+    '// Old version:\n// load(a)\nconst a = 1',
   ]),
 })
 
 testRule('no-placeholder-comments', noPlaceholderComments, {
-  valid: ['// Loads the rest of the page\nconst a = 1', "const text = '// ... existing code ...'"],
+  valid: [
+    '// Loads the rest of the page\nconst a = 1',
+    '// Same as before the migration, since rows keep IDs\nconst a = 1',
+    '// Truncated for readability in logs\nconst a = 1',
+    "const text = '// ... existing code ...'",
+  ],
   invalid: reports('noPlaceholder', [
     '// ... existing code ...\nconst a = 1',
     '// TODO: implement\nconst a = 1',
     '// Same as above\nconst a = 1',
+    '// Omitted for brevity\nconst a = 1',
     '// In a real application this reads the database\nconst a = 1',
   ]),
 })
@@ -40,6 +51,7 @@ testRule('no-section-separators', noSectionSeparators, {
   invalid: reports('noSeparator', [
     '// ----------\nconst a = 1',
     '// --- Helpers\nconst a = 1',
+    '// Helpers ------\nconst a = 1',
     '// ── Helpers ──\nconst a = 1',
   ]),
 })
@@ -68,6 +80,7 @@ testRule('no-restating-comments', noRestatingComments, {
   ],
   invalid: reports('restatesCode', [
     '// Get the user\nconst user = getUser()',
+    '// This function gets the user\nfunction getUser() {}',
     '// Create a new client\nconst client = new Client()',
     'foo() // note\n// Return the result\nconst result = returnResult()',
     '/** Finds a faction ID by name */\nconst findFactionId = async (tx: Tx, name: string) => name',

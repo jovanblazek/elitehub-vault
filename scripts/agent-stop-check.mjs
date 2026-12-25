@@ -47,14 +47,14 @@ function formatUncommittedFiles(repoRoot) {
     .flatMap((output) => output?.split('\0') ?? [])
     .filter((file) => FORMATTED_FILE.test(file))
   return files.length > 0
-    ? failureReport(repoRoot, {
+    ? runCheck(repoRoot, {
         script: 'prettier',
         flags: ['--write', '--log-level=warn', ...files],
       })
     : null
 }
 
-function failureReport(repoRoot, { script, flags }) {
+function runCheck(repoRoot, { script, flags }) {
   const result = spawnSync('pnpm', [script, ...flags], {
     cwd: repoRoot,
     encoding: 'utf8',
@@ -102,7 +102,7 @@ const failures = existsSync(join(repoRoot, 'node_modules/.bin/turbo'))
   ? [
       // Formatting rewrites files, so it must finish before the checks read them.
       formatUncommittedFiles(repoRoot),
-      ...CHECKS.map((check) => failureReport(repoRoot, check)),
+      ...CHECKS.map((check) => runCheck(repoRoot, check)),
     ].filter(Boolean)
   : [
       `Dependencies are not installed in ${repoRoot}. Run \`pnpm install\` there, then finish again.`,

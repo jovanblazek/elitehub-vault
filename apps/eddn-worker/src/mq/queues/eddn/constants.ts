@@ -231,26 +231,31 @@ export const EXCLUDED_STATION_GOVERNMENTS = new Set([
   'carrier',
 ])
 
-const lookup = <T extends object>(map: T, value: string | undefined): T[keyof T] | undefined =>
-  map[value?.toLowerCase() as keyof T]
+const lookupIgnoringCase = <T extends object>(
+  map: T,
+  value: string | undefined
+): T[keyof T] | undefined => map[value?.toLowerCase() as keyof T]
 
-export const mapGovernment = (value?: string) => lookup(FactionGovernmentMap, value)
+export const mapGovernment = (value?: string) => lookupIgnoringCase(FactionGovernmentMap, value)
 
-export const mapAllegiance = (value?: string) => lookup(AllegianceMap, value)
+export const mapAllegiance = (value?: string) => lookupIgnoringCase(AllegianceMap, value)
 
-export const mapEconomy = (value?: string) => lookup(EconomyMap, value)
+export const mapEconomy = (value?: string) => lookupIgnoringCase(EconomyMap, value)
 
-export const mapSecurity = (value?: string) => lookup(SystemSecurityMap, value)
+export const mapSecurity = (value?: string) => lookupIgnoringCase(SystemSecurityMap, value)
 
-export const mapPowerplayState = (value?: string) => lookup(PowerplayStateMap, value)
+export const mapPowerplayState = (value?: string) => lookupIgnoringCase(PowerplayStateMap, value)
 
 // Can be null, do not throw away the data if happiness parsing fails
-export const mapHappiness = (value?: string) => lookup(FactionHappinessMap, value) ?? null
+export const mapHappiness = (value?: string) =>
+  lookupIgnoringCase(FactionHappinessMap, value) ?? null
 
-export const mapStationType = (value?: string) => lookup(StationTypeMap, value)
+export const mapStationType = (value?: string) => lookupIgnoringCase(StationTypeMap, value)
 
-export const mapFactionState = (value?: string) => lookup(FactionStateMap, value)
+export const mapFactionState = (value?: string) => lookupIgnoringCase(FactionStateMap, value)
 
-export const mapFactionConflictType = (value?: string) => lookup(FactionConflictTypeMap, value)
+export const mapFactionConflictType = (value?: string) =>
+  lookupIgnoringCase(FactionConflictTypeMap, value)
 
-export const mapFactionConflictStatus = (value?: string) => lookup(FactionConflictStatusMap, value)
+export const mapFactionConflictStatus = (value?: string) =>
+  lookupIgnoringCase(FactionConflictStatusMap, value)

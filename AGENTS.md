@@ -12,7 +12,7 @@
 - `pnpm test` runs workspace tests
 - `pnpm format` formats code and Markdown with Prettier
 - `pnpm drizzle:generate` delegates to `packages/db` and generates migrations
-- `pnpm drizzle:check` fails if `schema.ts` has changes without a committed migration, and needs no database
+- `pnpm drizzle:check` fails if `schema.ts` has changes without a migration, and needs no database
 - `pnpm drizzle:migrate` delegates to `packages/db` and runs pending migrations
 - `pnpm drizzle:studio` delegates to `packages/db` and opens Drizzle Studio
 

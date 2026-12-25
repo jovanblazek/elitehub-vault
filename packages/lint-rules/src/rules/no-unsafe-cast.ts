@@ -1,4 +1,9 @@
-import type { Rule } from '@oxlint/plugins'
+import type { ESTree, Rule } from '@oxlint/plugins'
+
+type Cast = ESTree.TSAsExpression | ESTree.TSTypeAssertion
+
+const isCast = (node: ESTree.Node): node is Cast =>
+  node.type === 'TSAsExpression' || node.type === 'TSTypeAssertion'
 
 export const noUnsafeCast: Rule = {
   meta: {
@@ -11,16 +16,16 @@ export const noUnsafeCast: Rule = {
     schema: [],
   },
   create(context) {
-    return {
-      TSAsExpression(node) {
-        const { expression, typeAnnotation } = node
-        const isDoubleAssertion =
-          expression.type === 'TSAsExpression' &&
-          ['TSUnknownKeyword', 'TSAnyKeyword'].includes(expression.typeAnnotation.type)
-        if (isDoubleAssertion || typeAnnotation.type === 'TSNeverKeyword') {
-          context.report({ node, messageId: 'noUnsafeCast' })
-        }
-      },
+    const checkCast = (node: Cast) => {
+      const { expression, typeAnnotation } = node
+      const isDoubleAssertion =
+        isCast(expression) &&
+        ['TSUnknownKeyword', 'TSAnyKeyword'].includes(expression.typeAnnotation.type)
+      if (isDoubleAssertion || typeAnnotation.type === 'TSNeverKeyword') {
+        context.report({ node, messageId: 'noUnsafeCast' })
+      }
     }
+
+    return { TSAsExpression: checkCast, TSTypeAssertion: checkCast }
   },
 }

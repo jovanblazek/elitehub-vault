@@ -94,6 +94,24 @@ const hasRequiredStationData = (
   !!message.StationFaction &&
   message.DistFromStarLS !== undefined
 
+const upsertControllingFaction = async (
+  tx: Transaction,
+  message: DockedLocationMessage | EDDNJournalDockedMessage
+) => {
+  const [controllingFaction] = await upsertFactions(tx, [
+    {
+      Name: message.StationFaction.Name,
+      Government: message.StationGovernment ?? 'Unknown',
+      Allegiance: message.StationAllegiance ?? DEFAULT_STATION_ALLEGIANCE,
+    },
+  ])
+  if (!controllingFaction) {
+    throw new Error(`Failed to upsert faction: ${message.StationFaction.Name}`)
+  }
+
+  return controllingFaction
+}
+
 export const upsertStationFromLocation = async (
   tx: Transaction,
   message: EDDNJournalLocationMessage,
@@ -107,18 +125,7 @@ export const upsertStationFromLocation = async (
     return
   }
 
-  const [controllingFaction] = await upsertFactions(tx, [
-    {
-      Name: message.StationFaction.Name,
-      Government: message.StationGovernment ?? 'Unknown',
-      Allegiance: message.StationAllegiance ?? DEFAULT_STATION_ALLEGIANCE,
-    },
-  ])
-
-  if (!controllingFaction) {
-    throw new Error(`Failed to upsert faction: ${message.StationFaction.Name}`)
-  }
-
+  const controllingFaction = await upsertControllingFaction(tx, message)
   const stationData = buildStationDataFromLocation(message, systemId, controllingFaction.id)
   await upsertStation(tx, stationData)
 }
@@ -132,18 +139,7 @@ export const upsertStationFromDocked = async (
     return
   }
 
-  const [controllingFaction] = await upsertFactions(tx, [
-    {
-      Name: message.StationFaction.Name,
-      Government: message.StationGovernment,
-      Allegiance: message.StationAllegiance ?? DEFAULT_STATION_ALLEGIANCE,
-    },
-  ])
-
-  if (!controllingFaction) {
-    throw new Error(`Failed to upsert faction: ${message.StationFaction.Name}`)
-  }
-
+  const controllingFaction = await upsertControllingFaction(tx, message)
   const stationData = buildStationDataFromDocked(message, systemId, controllingFaction.id)
   await upsertStation(tx, stationData)
 }

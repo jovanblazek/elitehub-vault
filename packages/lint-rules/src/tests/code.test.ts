@@ -9,6 +9,7 @@ testRule('no-unsafe-cast', noUnsafeCast, {
     'const a = value as unknown as string',
     'const a = value as any as string',
     'const a = value as never',
+    'const a = <string>(<unknown>value)',
   ]),
 })
 
@@ -39,6 +40,7 @@ testRule('require-log-label', requireLogLabel, {
     "console.info('Started')",
   ],
   invalid: reports('noLabel', [
+    "this.logger.info('Started')",
     "logger.info('Started')",
     "logger.error(error, 'Failed')",
     'logger.warn({ id }, `Failed ${id}`)',

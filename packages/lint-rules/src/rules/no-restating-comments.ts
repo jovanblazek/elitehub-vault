@@ -67,8 +67,7 @@ const SYNTAX_PATTERNS = new Map([
   ['<assignment>', /^\s*(?!const\b|let\b|var\b)[\w$.[\]]+\s*[-+]?=[^=>]/],
 ])
 
-/** Splits `getUserById` and `user_id` into lowercase words. */
-function splitWords(text: string) {
+function splitIntoWords(text: string) {
   const separated = text
     .replaceAll(/([a-z0-9])([A-Z])/g, '$1 $2')
     .replaceAll(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
@@ -95,11 +94,13 @@ function findVerb(word: string) {
 
 function restatesCode(comment: string, code: string, maxWords: number) {
   // "Checks if the user is active" states a condition, but only the one that the code tests.
-  const text = comment.replace(/^(checks?|determines?|returns?) (?:if|whether)\b/i, '$1')
+  const text = comment
+    .replace(/^this (?:function|method|helper|class)\s+/i, '')
+    .replace(/^(checks?|determines?|returns?) (?:if|whether)\b/i, '$1')
   if (REASON_PATTERN.test(text) || DETAIL_PATTERN.test(text)) {
     return false
   }
-  const [firstWord = '', ...otherWords] = splitWords(text)
+  const [firstWord = '', ...otherWords] = splitIntoWords(text)
   const verb = findVerb(firstWord)
   if (!verb || otherWords.length >= maxWords) {
     return false
@@ -107,7 +108,7 @@ function restatesCode(comment: string, code: string, maxWords: number) {
 
   const contentWords = [verb, ...otherWords].filter((word) => !STOP_WORDS.has(word))
   const codeWords = [
-    ...splitWords(code),
+    ...splitIntoWords(code),
     ...[...SYNTAX_PATTERNS].filter(([, pattern]) => pattern.test(code)).map(([name]) => name),
   ]
   const missingWords = contentWords.filter(

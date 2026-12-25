@@ -73,7 +73,7 @@ pnpm lint                # Lint code with Oxlint
 pnpm depcruise           # Check module boundaries and import cycles
 pnpm knip                # Report unused files, exports and dependencies
 pnpm drizzle:generate    # Delegate to packages/db and generate migrations
-pnpm drizzle:check       # Fail if the schema changed without a committed migration
+pnpm drizzle:check       # Fail if the schema changed without a migration
 pnpm drizzle:migrate     # Delegate to packages/db and run migrations
 pnpm drizzle:studio      # Delegate to packages/db and open Drizzle Studio
 
@@ -111,6 +111,7 @@ Use targeted runs when possible:
    - `pnpm lint`
    - `pnpm depcruise`
    - `pnpm knip`
+   - `pnpm drizzle:check`
    - `pnpm format`
    - relevant tests from the testing section
 5. **Submit a pull request** with a clear description of changes, or cause of a bug.
@@ -129,7 +130,7 @@ See `.env.example` for all available configuration options. Key variables:
 
 Oxlint enforces most of this, including rules against comments that repeat the code. The custom rules live in `packages/lint-rules`. To disable a rule for one line, give a reason: `// oxlint-disable-next-line <rule> -- <reason>`.
 
-- Use ES modules and keep `.js` extensions in imports, even in `.ts` files.
+- Use ES modules and keep `.js` extensions in imports, even in `.ts` files. Only `packages/lint-rules` uses `.ts`, because it runs without a build.
 - Prefer named imports when practical.
 - Prefix logs with a component label such as `[API]` or `[EDDN Worker]`.
 - Use Drizzle for database access.

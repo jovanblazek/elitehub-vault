@@ -9,6 +9,7 @@ This document summarizes the runtime architecture at a high level.
 - `apps/eddn-worker` - consumes queue jobs and writes state into PostgreSQL
 - `packages/db` - shared Drizzle schema and migrations
 - `packages/eddn-contracts` - shared EDDN message types and filters
+- `packages/lint-rules` - custom Oxlint rules
 - `packages/queue-contracts` - shared queue and realtime payload contracts
 - `packages/runtime-config` - shared env/logging/Redis/Sentry helpers
 

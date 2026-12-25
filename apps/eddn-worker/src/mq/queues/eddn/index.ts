@@ -51,7 +51,7 @@ export const createEddnWorker = () =>
             // The listener drops this event, so it only arrives by mistake.
             case 'CarrierJump':
             default:
-              logger.warn({ event }, '[EDDNWorker] Unknown event type')
+              logger.warn({ event }, '[EDDN Worker] Unknown event type')
           }
         }
       )
