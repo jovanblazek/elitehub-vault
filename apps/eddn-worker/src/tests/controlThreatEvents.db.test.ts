@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { beforeEach, test } from 'vitest'
-import { emptyDatabase, receive, takeEvents } from '../../../../testing/factionMessages.js'
+import { emptyDatabase, receive, takeEvents } from './factionMessages.js'
 
 const A = 'Faction A'
 const B = 'Faction B'

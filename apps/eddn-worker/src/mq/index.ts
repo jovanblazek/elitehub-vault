@@ -26,10 +26,13 @@ export const initMQ = () => {
 
         // Only capture to Sentry if max attempts reached (permanent failure)
         if (job.attemptsMade >= (job.opts.attempts || 3)) {
+          // Maintenance jobs have no EDDN message
+          const eddnEvent: string = job.data?.message?.event ?? 'none'
           Sentry.captureException(error, {
             tags: {
               component: 'bullmq-worker',
               event_type: 'job_failed_permanently',
+              eddn_event: eddnEvent,
               job_id: job.id || 'unknown',
             },
             contexts: {
@@ -42,7 +45,8 @@ export const initMQ = () => {
               },
             },
             level: 'error',
-            fingerprint: ['bullmq', 'permanent_failure', job.name || 'unknown'],
+            // Job names contain the star system, so grouping by name would open an issue per system.
+            fingerprint: ['bullmq', 'permanent_failure', eddnEvent, '{{ default }}'],
           })
         }
       } else {

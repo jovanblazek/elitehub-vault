@@ -71,7 +71,7 @@ export const FactionStatesByDistancePlugin = extendSchema((build) => {
                 nullable: false,
               }))
 
-              return connection($factionStates as never)
+              return connection($factionStates)
             },
           },
         },

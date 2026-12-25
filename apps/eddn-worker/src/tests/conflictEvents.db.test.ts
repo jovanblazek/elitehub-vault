@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { beforeEach, test } from 'vitest'
-import { emptyDatabase, receive, takeEvents } from '../../../../testing/factionMessages.js'
+import { emptyDatabase, receive, takeEvents } from './factionMessages.js'
 
 const system = { controller: 'Faction A', influences: { 'Faction A': 0.6, 'Faction B': 0.3 } }
 const sides: [string, string] = ['Faction A', 'Faction B']

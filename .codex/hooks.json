@@ -7,7 +7,7 @@
             "type": "command",
             "command": "node \"$(git rev-parse --show-toplevel)/scripts/agent-stop-check.mjs\"",
             "timeout": 600,
-            "statusMessage": "Running typecheck and lint"
+            "statusMessage": "Running code checks"
           }
         ]
       }

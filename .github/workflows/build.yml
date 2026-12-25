@@ -67,6 +67,9 @@ jobs:
       - name: Knip
         run: pnpm knip
 
+      - name: Check for a missing migration
+        run: pnpm drizzle:check
+
       - name: Build
         run: pnpm build
 

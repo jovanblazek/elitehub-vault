@@ -1,4 +1,3 @@
-// oxlint-disable no-await-in-loop
 import { eq, sql } from 'drizzle-orm'
 import { EventOutbox, SystemPowerplayPowers } from '@elitehub/db'
 import {

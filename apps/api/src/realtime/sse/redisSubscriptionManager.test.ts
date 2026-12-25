@@ -6,7 +6,7 @@ import {
   type RedisSubscriberLike,
   type RoutedRealtimeEvent,
 } from './redisSubscriptionManager.js'
-import { __setSseTelemetryClientForTests } from './sseTelemetry.js'
+import { setSseTelemetryClientForTests } from './sseTelemetry.js'
 
 class FakeRedisSubscriber extends EventEmitter {
   public readonly subscribedChannels: string[] = []
@@ -136,7 +136,7 @@ test('RedisSubscriptionManager resubscribes demanded routing keys on ready', asy
 test('RedisSubscriptionManager captures telemetry for subscriber errors', async () => {
   const exceptions: Array<{ error: unknown; options: unknown }> = []
   try {
-    __setSseTelemetryClientForTests({
+    setSseTelemetryClientForTests({
       captureException: (error, options) => {
         exceptions.push({ error, options })
         return 'event-exception'
@@ -164,6 +164,6 @@ test('RedisSubscriptionManager captures telemetry for subscriber errors', async 
 
     await manager.stop()
   } finally {
-    __setSseTelemetryClientForTests(null)
+    setSseTelemetryClientForTests(null)
   }
 })

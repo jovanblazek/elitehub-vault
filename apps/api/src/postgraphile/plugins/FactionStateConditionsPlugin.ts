@@ -1,5 +1,6 @@
 import { addPgTableCondition } from 'postgraphile/utils'
-import { PgCodec, sql, sqlValueWithCodec } from 'postgraphile/@dataplan/pg'
+import type { PgCodec } from 'postgraphile/@dataplan/pg'
+import { sql, sqlValueWithCodec } from 'postgraphile/@dataplan/pg'
 
 type FactionStateArrayColumn = 'pendingStates' | 'activeStates' | 'recoveringStates'
 

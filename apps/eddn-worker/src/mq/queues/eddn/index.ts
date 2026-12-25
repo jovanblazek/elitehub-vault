@@ -26,51 +26,32 @@ export const createEddnWorker = () =>
           },
         },
         async () => {
-          try {
-            const { event } = job.data.message
-            Sentry.addBreadcrumb({
-              category: 'bullmq',
-              message: `Processing job ${job.name}`,
-              level: 'info',
-              data: {
-                event,
-                attempt: job.attemptsMade,
-                queueWaitMs,
-              },
-            })
+          const { event } = job.data.message
+          Sentry.addBreadcrumb({
+            category: 'bullmq',
+            message: `Processing job ${job.name}`,
+            level: 'info',
+            data: {
+              event,
+              attempt: job.attemptsMade,
+              queueWaitMs,
+            },
+          })
 
-            switch (event) {
-              case 'FSDJump':
-                return processFSDJumpEvent(job.data.message)
-              case 'Docked':
-                return processDockedEvent(job.data.message)
-              case 'Location':
-                return processLocationEvent(job.data.message)
-              default:
-                logger.warn({ event }, '[EDDNWorker] Unknown event type')
-            }
-          } catch (error) {
-            logger.error(error, '[EDDNWorker] Error processing job')
-            Sentry.captureException(error, {
-              tags: {
-                component: 'bullmq-worker',
-                event_type: job.data.message.event,
-                job_id: job.id || 'unknown',
-              },
-              contexts: {
-                job: {
-                  id: job.id,
-                  name: job.name,
-                  event: job.data.message.event,
-                },
-              },
-              fingerprint: ['bullmq', job.data.message.event, (error as Error).message],
-            })
-
-            throw new Error(
-              `Failed to process EDDN job, event: ${job?.data?.message?.event ?? 'Unknown event'}`,
-              { cause: error }
-            )
+          switch (event) {
+            case 'FSDJump':
+              await processFSDJumpEvent(job.data.message)
+              break
+            case 'Docked':
+              await processDockedEvent(job.data.message)
+              break
+            case 'Location':
+              await processLocationEvent(job.data.message)
+              break
+            // The listener drops this event, so it only arrives by mistake.
+            case 'CarrierJump':
+            default:
+              logger.warn({ event }, '[EDDN Worker] Unknown event type')
           }
         }
       )

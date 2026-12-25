@@ -14,9 +14,48 @@ function readStdinJson() {
   }
 }
 
-function failureReport(repoRoot, script) {
-  // --continue reports every failing workspace, not only the first one.
-  const result = spawnSync('pnpm', [script, '--output-logs=errors-only', '--continue'], {
+// --continue reports every failing workspace, not only the first one.
+const TURBO_FLAGS = ['--output-logs=errors-only', '--continue']
+const CHECKS = [
+  { script: 'typecheck', flags: TURBO_FLAGS },
+  { script: 'lint', flags: TURBO_FLAGS },
+  { script: 'depcruise', flags: [] },
+  { script: 'knip', flags: [] },
+]
+
+const FORMATTED_FILE = /\.(?:[cm]?js|tsx?|json|css|md|ya?ml)$/
+
+function gitOutput(repoRoot, args) {
+  const result = spawnSync('git', args, { cwd: repoRoot, encoding: 'utf8' })
+  return result.status === 0 ? result.stdout : null
+}
+
+// Counts unmerged commits too, because an agent can commit with --no-verify. If git fails,
+// for example because origin/main is missing, the checks still run.
+function hasChanges(repoRoot) {
+  return (
+    gitOutput(repoRoot, ['status', '--porcelain']) !== '' ||
+    gitOutput(repoRoot, ['rev-list', '-1', 'origin/main..HEAD']) !== ''
+  )
+}
+
+function formatUncommittedFiles(repoRoot) {
+  const files = [
+    gitOutput(repoRoot, ['diff', '--name-only', '--diff-filter=d', '-z', 'HEAD']),
+    gitOutput(repoRoot, ['ls-files', '--others', '--exclude-standard', '-z']),
+  ]
+    .flatMap((output) => output?.split('\0') ?? [])
+    .filter((file) => FORMATTED_FILE.test(file))
+  return files.length > 0
+    ? runCheck(repoRoot, {
+        script: 'prettier',
+        flags: ['--write', '--log-level=warn', ...files],
+      })
+    : null
+}
+
+function runCheck(repoRoot, { script, flags }) {
+  const result = spawnSync('pnpm', [script, ...flags], {
     cwd: repoRoot,
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024,
@@ -40,7 +79,7 @@ function comparableReport(report) {
     .filter(
       (line) => !/\b\d+(\.\d+)?m?s\b|cache (hit|miss|bypass)|^\s*(Tasks|Cached|Time):/.test(line)
     )
-    .sort()
+    .toSorted()
     .join('\n')
 }
 
@@ -51,12 +90,20 @@ const repoRoot =
   spawnSync('git', ['rev-parse', '--show-toplevel'], {
     cwd: cwd ?? process.cwd(),
     encoding: 'utf8',
-  }).stdout?.trim() || process.cwd()
+  }).stdout.trim() || process.cwd()
 const lastReportFile = join(tmpdir(), `elitehub-agent-stop-check-${sessionId ?? 'unknown'}.txt`)
+
+if (!hasChanges(repoRoot)) {
+  process.exit(0)
+}
 
 // A new worktree has no dependencies, and the checks would only report "turbo: command not found".
 const failures = existsSync(join(repoRoot, 'node_modules/.bin/turbo'))
-  ? ['typecheck', 'lint'].map((script) => failureReport(repoRoot, script)).filter(Boolean)
+  ? [
+      // Formatting rewrites files, so it must finish before the checks read them.
+      formatUncommittedFiles(repoRoot),
+      ...CHECKS.map((check) => runCheck(repoRoot, check)),
+    ].filter(Boolean)
   : [
       `Dependencies are not installed in ${repoRoot}. Run \`pnpm install\` there, then finish again.`,
     ]
@@ -67,17 +114,14 @@ if (failures.length === 0) {
 
 const report = failures.join('\n\n')
 const comparable = comparableReport(report)
-let lastReport = null
-try {
-  lastReport = readFileSync(lastReportFile, 'utf8')
-} catch {}
+const lastReport = existsSync(lastReportFile) ? readFileSync(lastReportFile, 'utf8') : null
 
 // Re-prompt while the agent makes progress. If the same failure comes back after a
 // repair pass, the agent cannot fix it, so let it stop instead of looping forever.
 if (comparable === lastReport) {
   process.stdout.write(
     JSON.stringify({
-      systemMessage: `Typecheck or lint still fails with the same errors:\n\n${report}`,
+      systemMessage: `The code checks still fail with the same errors:\n\n${report}`,
     })
   )
   process.exit(0)
@@ -88,7 +132,8 @@ process.stdout.write(
   JSON.stringify({
     decision: 'block',
     reason: [
-      'Typecheck or lint failed. Fix the issues, then re-run the failing commands.',
+      'Code checks failed. Fix the issues, then re-run the failing commands.',
+      'Fix the code. Do not turn off or loosen a rule, or disable it in a comment, to pass.',
       'If a finding is pre-existing or intentional, say so clearly instead of hiding it.',
       '',
       report,

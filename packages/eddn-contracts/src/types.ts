@@ -20,7 +20,7 @@ export interface EDDNJournalMessage {
     softwareName: string
     softwareVersion: string
     /**
-     * Timestamp upon receipt at the gateway. If present, this property will be overwritten by the gateway; submitters are not intended to populate this property.
+     * Timestamp upon receipt at the gateway. If present, this property will be overwritten by the gateway. Submitters are not intended to populate this property.
      */
     gatewayTimestamp?: string
     [k: string]: unknown
@@ -150,12 +150,12 @@ export interface EDDNJournalDockedMessage {
   Multicrew?: boolean
   StarPos: number[]
   StarSystem: string
-  StationEconomies: StationEconomy[]
+  StationEconomies?: StationEconomy[]
   StationEconomy: string
   StationFaction: StationFaction
   StationGovernment: string
   StationName: string
-  StationServices: string[]
+  StationServices?: string[]
   StationType: string
   SystemAddress: number
   Taxi?: boolean

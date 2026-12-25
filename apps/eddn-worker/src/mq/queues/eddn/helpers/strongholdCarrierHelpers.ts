@@ -54,7 +54,7 @@ const getStrongholdCarrierPredicate = (systemId: string) =>
     eq(Stations.landingPadsSmall, STRONGHOLD_CARRIER_SMALL_PADS),
     eq(Stations.landingPadsMedium, STRONGHOLD_CARRIER_MEDIUM_PADS),
     eq(Stations.landingPadsLarge, STRONGHOLD_CARRIER_LARGE_PADS)
-  )!
+  )
 
 export const findStrongholdCarriersInSystem = async (tx: Transaction, systemId: string) =>
   tx
