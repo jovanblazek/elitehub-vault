@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { FactionConflicts } from '@elitehub/db/schema'
 import { beforeEach, test } from 'vitest'
-import { db } from '../../../../db/db.js'
-import { emptyDatabase, receive } from '../../../../testing/factionMessages.js'
+import { db } from '../db/db.js'
+import { emptyDatabase, receive } from './factionMessages.js'
 
 const A = 'Faction A'
 const B = 'Faction B'
@@ -24,9 +24,9 @@ test('updatedAt moves only for a conflict that changed', async () => {
 
   const conflicts = await db.select().from(FactionConflicts).orderBy(FactionConflicts.updatedAt)
   assert.equal(conflicts.length, 2)
-  assert.deepEqual(conflicts[0].updatedAt, longAgo)
-  assert.equal(conflicts[0].status, 'Active')
-  assert.ok(conflicts[1].updatedAt > longAgo)
+  assert.deepEqual(conflicts[0]!.updatedAt, longAgo)
+  assert.equal(conflicts[0]!.status, 'Active')
+  assert.ok(conflicts[1]!.updatedAt > longAgo)
 })
 
 test('a conflict that is no longer listed is removed, and an unchanged one stays', async () => {
@@ -40,6 +40,6 @@ test('a conflict that is no longer listed is removed, and an unchanged one stays
   assert.equal(after.length, 1)
   assert.deepEqual(
     after,
-    before.filter(({ id }) => id === after[0].id)
+    before.filter(({ id }) => id === after[0]!.id)
   )
 })
