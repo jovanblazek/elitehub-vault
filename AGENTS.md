@@ -4,7 +4,7 @@ EliteHub Vault ingests Elite Dangerous events from EDDN into PostgreSQL and serv
 
 Run the scripts in the root `package.json` from the workspace root.
 
-- Test one workspace with `pnpm --filter @elitehub/api test`. Append part of a file name, such as `sseBroker`, to run only matching test files. Tests import workspace packages from source, so they need no build.
+- Test one workspace with its root script, such as `pnpm test:api`. Add `-- sseBroker` to run only matching test files. These scripts go through Turbo, which first builds the workspace packages that the tests load from `dist`. pnpm handles its own `--filter` flag without Turbo, so `pnpm --filter <name> test` and `pnpm test --filter=<name>` skip that build.
 - A stop hook runs `pnpm typecheck` and `pnpm lint` when you finish. CI also runs the checks below, so run them yourself when they apply:
   - `pnpm depcruise` when imports between modules change. It rejects import cycles, app-to-app imports and package-to-app imports.
   - `pnpm knip` when you add or remove files, exports or dependencies.
