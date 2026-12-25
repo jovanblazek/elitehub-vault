@@ -7,6 +7,7 @@ For deeper internals:
 - Architecture and data flow: [docs/architecture.md](architecture.md)
 - Database migration details: [docs/database-migrations.md](database-migrations.md)
 - SSE API behavior and payloads: [docs/sse.md](sse.md)
+- Checking a change against the running pipeline: [docs/verification.md](verification.md)
 - Repository engineering conventions: [AGENTS.md](../AGENTS.md)
 
 This repository uses a Turborepo monorepo with applications under `apps/*` and shared libraries under `packages/*`.
