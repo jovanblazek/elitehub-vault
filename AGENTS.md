@@ -6,7 +6,14 @@ EDDN → `apps/eddn-listener` → BullMQ → `apps/eddn-worker` → PostgreSQL �
 
 - Test one workspace with `pnpm turbo test --filter=@elitehub/api`, and add `-- sseBroker` to run only matching files. `pnpm --filter <name> test` skips the build that tests need.
 - A stop hook runs typecheck and lint. Run `pnpm depcruise` when imports between modules change, and `pnpm knip` when you add or remove files, exports or dependencies.
-- The tests do not touch PostgreSQL, Redis or a running API. When you change a migration, trigger, GraphQL plugin, route, event processor or SSE code, also run the real path as described in `docs/verification.md`, and report what you ran and what it showed.
+
+# Verifying against the running app
+
+The tests do not touch PostgreSQL, Redis or a running API. When you change a migration, trigger, GraphQL plugin, route, event processor or SSE code, also check it in the running app and report what you ran and what it showed.
+
+1. Run `pnpm docker:up`, `pnpm drizzle:migrate`, then `pnpm dev` in the background. Live EDDN data arrives within seconds. Each worktree gets its own empty database but shares the ports in `.env`, so change them there if they are taken.
+2. Query `POST /graphql` (no API key needed), the database, or the SSE stream. For SSE, use `key:generate` and `debug:sse` in `apps/api`.
+3. Stop what you started.
 
 # Things the code does not make obvious
 
