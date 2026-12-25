@@ -1,121 +1,61 @@
-# Development Commands
+EliteHub Vault ingests Elite Dangerous events from EDDN into PostgreSQL and serves them through a public GraphQL API and an SSE stream. It is a pnpm and Turborepo monorepo.
 
-- `pnpm dev` runs all workspace `dev` scripts through Turbo
-- `pnpm dev:api` runs `apps/api` and its local workspace dependencies
-- `pnpm dev:eddn-listener` runs `apps/eddn-listener` and its local workspace dependencies
-- `pnpm dev:eddn-worker` runs `apps/eddn-worker` and its local workspace dependencies
-- `pnpm build` builds the full workspace
-- `pnpm typecheck` type checks the full workspace
-- `pnpm lint` runs Oxlint across the workspace
-- `pnpm depcruise` runs dependency-cruiser to reject import cycles, app-to-app imports, and package-to-app imports
-- `pnpm knip` reports unused files, exports and dependencies across the workspace
-- `pnpm test` runs workspace tests
-- `pnpm format` formats code and Markdown with Prettier
-- `pnpm drizzle:generate` delegates to `packages/db` and generates migrations
-- `pnpm drizzle:migrate` delegates to `packages/db` and runs pending migrations
-- `pnpm drizzle:studio` delegates to `packages/db` and opens Drizzle Studio
+# Commands
 
-# Monorepo Structure
+Run the scripts in the root `package.json` from the workspace root.
 
-- `apps/api` contains the Koa API, PostGraphile integration, auth, SSE endpoints, and the outbox relay
-- `apps/eddn-listener` connects to EDDN over ZeroMQ and pushes jobs into BullMQ
-- `apps/eddn-worker` consumes BullMQ jobs and writes state into PostgreSQL
-- `packages/db` owns schema, DB utilities, migrations, and DB maintenance scripts
-- `packages/eddn-contracts` holds shared EDDN message types and filters
-- `packages/queue-contracts` holds queue names, job payloads, and realtime payload contracts
-- `packages/runtime-config` holds shared env loading, logging, Redis, and Sentry helpers
-- `packages/typescript-config` holds shared TS config presets
-
-# Environment
-
-- The repo loads environment variables from the workspace root `.env`
-- `packages/runtime-config` resolves the default env path automatically, so app-local `.env` files are not required
-- Override the env file path with `DOTENV_CONFIG_PATH` if needed
-
-# Code Style
-
-- Use ES modules and keep `.js` extensions in imports, even in `.ts` files
-- Prefer named imports when practical
-- Prefix logs with a component label such as `[API]` or `[EDDN Worker]`
-- Use Drizzle for database access
-- Use `db.transaction()` for multi-step database writes
-- Keep app runtime instances process-local; do not share live Redis, BullMQ, or DB clients across apps
-- Comments explain why, never what. Do not restate what the code already says. "What" comments are allowed only on code that is very hard to read, or code that is not important to understand, such as dev tools and one-time scripts
-
-# Workflow
-
-- Typecheck after a meaningful set of code changes
-- Prefer targeted tests over broad test runs when validating a local change
-- If you touch docs for setup or commands, keep them aligned with root `package.json`, `turbo.json`, and actual workspace package names
-- Prefer root workspace scripts when documenting commands unless package-local invocation is specifically relevant
-
-# Database Migrations
-
-Database migration ownership lives in `packages/db`. Root `pnpm drizzle:*` scripts are convenience wrappers, not Turbo pipeline tasks.
-
-When modifying schema in `packages/db/src/schema.ts`:
-
-1. Generate migration with `pnpm drizzle:generate`
-2. Review generated SQL in `packages/db/drizzle/`
-3. Run migration with `pnpm drizzle:migrate`
-4. Commit both `schema.ts` and the generated migration files
-
-If local Drizzle migration bookkeeping gets corrupted, `packages/db` also exposes `pnpm db:recreate-migrations-table`.
+- Test one workspace with `pnpm --filter @elitehub/api test`. Append part of a file name, such as `sseBroker`, to run only matching test files. Tests import workspace packages from source, so they need no build.
+- A stop hook runs `pnpm typecheck` and `pnpm lint` when you finish. CI also runs the checks below, so run them yourself when they apply:
+  - `pnpm depcruise` when imports between modules change. It rejects import cycles, app-to-app imports and package-to-app imports.
+  - `pnpm knip` when you add or remove files, exports or dependencies.
+  - `pnpm test` for the workspaces whose behavior changed.
 
 # Architecture
 
-## Data Pipeline
+EDDN (ZeroMQ) → `apps/eddn-listener` → BullMQ on Redis → `apps/eddn-worker` → PostgreSQL → `apps/api`
 
-1. EDDN feed over ZeroMQ
-2. `apps/eddn-listener`
-3. BullMQ queue in Redis
-4. `apps/eddn-worker`
-5. PostgreSQL
-6. `apps/api`
+- Apps deploy independently. Shared code goes in `packages/*`, but each app creates its own Redis, BullMQ and database clients.
+- PostgreSQL triggers write the `eventOutbox` rows behind realtime events. The worker only changes the state tables. `EventOutboxRelay` in `apps/api` then publishes the rows to Redis for the SSE broker.
+- The trigger functions exist only in the SQL files in `packages/db/drizzle/`, not in `schema.ts`. Later migrations replace some of them, so search for the newest definition before you change one.
 
-## Realtime SSE Pipeline
+Read these when the task touches their area:
 
-1. Worker-side processors write realtime candidates into `eventOutbox`
-2. `EventOutboxRelay` polls outbox rows, validates payloads, and publishes Redis channel events
-3. Redis channel format is event-scoped and key-scoped:
-   `events:systemPowerplayUpdated:power:<powerId>` or
-   `events:<faction-event-type>:faction:<factionId>`
-4. `/realtime/sse` authenticates the API key and opens a stream through `sseService`
-5. `SseBroker` manages active connections, Redis subscriptions, connection filtering, and SSE framing
+- `docs/architecture.md`: data pipeline, faction state history and its retention
+- `docs/sse.md`: SSE parameters, payloads and connection behavior. It is the public contract, so update it with any change to that behavior.
+- `docs/database-migrations.md`: migration workflow and recovery of the local migrations table
 
-## Realtime SSE Scope
+# Database changes
 
-- Endpoint: `GET /realtime/sse`
-- Auth: API key required via `X-API-Key`
-- Supported event types:
-  - `systemPowerplayUpdated`
-  - `factionPresenceChanged`
-  - `factionStateChanged`
-  - `factionControlThreatChanged`
-- Required params:
-  - always `eventType`
-  - for `systemPowerplayUpdated`: one to four `powerId` values
-  - for faction events: one to twenty `factionId` values
-- Optional params: up to twenty `systemId` values
-- Concurrent SSE quota is sourced from `apiKeys.maxSseConnections` with default `3`
+PostGraphile builds the public GraphQL schema from the `public` database schema, so a new table, column or function is exposed to API consumers by default, and renaming or dropping one breaks them. Hide internal ones in `apps/api/src/postgraphile/plugins/SmartTagsPlugin.ts`.
 
-## SSE Runtime Behavior
+1. Edit `packages/db/src/schema.ts`.
+2. Run `pnpm drizzle:generate`. For triggers, functions or data changes, which Drizzle cannot derive from the schema, run `pnpm drizzle:generate --custom --name <name>` and write the SQL yourself.
+3. Review the generated SQL in `packages/db/drizzle/`.
+4. Apply it with `pnpm drizzle:migrate`. This uses `POSTGRES_CONNECTION_STRING` from the shell or the root `.env`, and ignores `DOTENV_CONFIG_PATH`.
+5. Commit `schema.ts` together with everything generated in `packages/db/drizzle/`.
 
-- Sends a `retry: 2000` hint on open
-- Emits keepalive comments every 15 seconds
-- Routes messages by `(eventType, routingKey)` where routing key is `powerId` or `factionId`, and optionally filters by `systemId`
-- Closes slow clients under backpressure
-- Reconciles Redis subscriptions on reconnect
-- Logs periodic broker summaries and connection lifecycle events
+# Adding a realtime event type
 
-# Important Files
+Typecheck does not catch every place that lists the event types. Update all of these:
 
-- `apps/api/src/index.ts` is the API entry point
-- `apps/eddn-listener/src/index.ts` is the EDDN ingestion entry point
-- `apps/eddn-worker/src/index.ts` is the worker entry point
-- `packages/db/src/schema.ts` is the main shared database schema
-- `apps/api/src/realtime/eventOutboxRelay.ts` owns outbox polling and Redis publish fan-out
-- `apps/api/src/realtime/sse/sseService.ts` owns SSE session orchestration and quota checks
-- `apps/api/src/realtime/sse/sseBroker.ts` owns connection registry, filtering, and backpressure handling
-- `apps/api/src/realtime/sse/redisSubscriptionManager.ts` owns Redis subscribe and unsubscribe lifecycle
-- `apps/api/src/realtime/sse/subscriptionParams.ts` owns SSE query parsing and validation
+- `packages/queue-contracts/src/realtime.ts`: event name, payload schemas and channel
+- a migration with the trigger that writes the `eventOutbox` row
+- `apps/api/src/realtime/eventPublishTargets.ts`
+- `apps/api/src/realtime/sse/eventRegistry.ts`
+- `apps/api/src/realtime/sse/subscriptionParams.ts`
+- `docs/sse.md`, `docs/architecture.md` and the SSE section of `README.md`
+
+# Environment
+
+All apps and packages load the `.env` in the workspace root. Set `DOTENV_CONFIG_PATH` to load a different file.
+
+# Code style
+
+- Use Drizzle for database access, and `db.transaction()` when a change needs more than one write.
+- Start log messages with a component label, such as `[SSE]` or `[ApiKeyAuth]`.
+- Let names and structure say what the code does, and use comments to explain why. A comment about what the code does is fine only in code that is very hard to read, or in dev tools and one-time scripts.
+
+# Commits and docs
+
+- Use Conventional Commits, such as `feat(api): ...`. semantic-release picks the next version from them on `main`.
+- When a command or setup step changes, update `docs/contributors.md` as well.
