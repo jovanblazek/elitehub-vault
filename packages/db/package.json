@@ -6,10 +6,12 @@
   "exports": {
     ".": {
       "types": "./src/index.ts",
+      "source": "./src/index.ts",
       "import": "./dist/index.js"
     },
     "./schema": {
       "types": "./src/schema.ts",
+      "source": "./src/schema.ts",
       "import": "./dist/schema.js"
     }
   },

@@ -1,13 +1,11 @@
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
 
-const currentDir = path.dirname(fileURLToPath(import.meta.url))
-
 export default defineConfig({
-  resolve: {
-    alias: {
-      '@elitehub/queue-contracts': path.resolve(currentDir, '../../packages/queue-contracts/src/index.ts'),
+  ssr: {
+    resolve: {
+      // Workspace packages export src under "source", so tests need no build and never see a stale dist.
+      // Vite's own default also has "module", which picks dependency builds that Node cannot load.
+      conditions: ['source', 'node', 'development|production'],
     },
   },
   test: {

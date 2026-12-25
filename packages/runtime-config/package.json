@@ -6,10 +6,12 @@
   "exports": {
     ".": {
       "types": "./src/index.ts",
+      "source": "./src/index.ts",
       "import": "./dist/index.js"
     },
     "./sentry": {
       "types": "./src/sentry.ts",
+      "source": "./src/sentry.ts",
       "import": "./dist/sentry.js"
     }
   },
