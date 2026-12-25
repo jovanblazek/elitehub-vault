@@ -10,21 +10,7 @@
  * target resource, ref name, and remote attribute instead of duplicating the registry lookup
  * and ref-shaping logic.
  */
-type PgRelationLike = {
-  localAttributes: string[]
-  remoteAttributes: string[]
-  remoteResource?: {
-    codec?: {
-      name: string
-    }
-  }
-  remoteResourceOptions?: {
-    codec?: {
-      name: string
-    }
-    name?: string
-  }
-}
+type PgRelations = GraphileBuild.BuildInput['pgRegistry']['pgRelations'][string]
 
 type RegisterFilterRefOptions = {
   build: Partial<GraphileBuild.Build> & GraphileBuild.BuildBase
@@ -35,18 +21,13 @@ type RegisterFilterRefOptions = {
 }
 
 const findReverseRelationName = (
-  relations: Record<string, PgRelationLike>,
+  relations: PgRelations,
   remoteCodecName: string,
   remoteAttribute: string
 ) => {
   const relationEntry = Object.entries(relations).find(([, relation]) => {
-    const candidateRemoteCodecName =
-      relation?.remoteResource?.codec?.name ??
-      relation?.remoteResourceOptions?.codec?.name ??
-      relation?.remoteResourceOptions?.name
-
     return (
-      candidateRemoteCodecName === remoteCodecName &&
+      relation.remoteResource.codec.name === remoteCodecName &&
       relation.localAttributes.length === 1 &&
       relation.localAttributes[0] === 'id' &&
       relation.remoteAttributes.length === 1 &&
@@ -64,8 +45,8 @@ export const addFilterableRelationRef = ({
   refName,
   remoteAttribute,
 }: RegisterFilterRefOptions) => {
-  const sourceResource = build?.pgResources?.[sourceResourceName]
-  const targetResource = build?.pgResources?.[targetResourceName]
+  const sourceResource = build.pgResources?.[sourceResourceName]
+  const targetResource = build.pgResources?.[targetResourceName]
 
   if (!sourceResource || !targetResource) {
     throw new Error(`Missing pg resources '${sourceResourceName}' or '${targetResourceName}'.`)
@@ -78,7 +59,7 @@ export const addFilterableRelationRef = ({
   }
 
   const relationName = findReverseRelationName(
-    relations as unknown as Record<string, PgRelationLike>,
+    relations,
     targetResource.codec.name,
     remoteAttribute
   )
@@ -95,8 +76,7 @@ export const addFilterableRelationRef = ({
       singular: false,
       extensions: {
         tags: {
-          behavior:
-            'filterable -manyRelation:resource:list -manyRelation:resource:connection',
+          behavior: 'filterable -manyRelation:resource:list -manyRelation:resource:connection',
         },
       },
     },

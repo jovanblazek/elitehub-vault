@@ -20,9 +20,6 @@ import { deleteStrongholdCarriersInSystem } from './strongholdCarrierHelpers.js'
 
 type PowerplayMessage = EDDNJournalLocationMessage | EDDNJournalFSDJumpMessage
 
-/**
- * Upserts powerplay powers and returns the inserted records
- */
 const upsertPowerplayPowers = async (tx: Transaction, message: PowerplayMessage) => {
   const incomingPowersLowercased = [...(message.Powers ?? []), message.ControllingPower]
     .map((power) => power?.toLowerCase())
@@ -147,9 +144,6 @@ const upsertPowerplayConflicts = async (
   )
 }
 
-/**
- * Processes all powerplay-related data for a system
- */
 export const processPowerplayData = async (
   tx: Transaction,
   message: PowerplayMessage,

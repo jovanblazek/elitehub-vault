@@ -2,7 +2,6 @@ import crypto from 'node:crypto'
 import { env } from '../env.js'
 
 const API_KEY_PREFIX = 'eh_live_'
-const TEST_API_KEY_SECRET_PEPPER = 'test-api-key-secret-pepper-000000000000'
 
 export type ParsedOpaqueApiKey = {
   publicId: string
@@ -32,10 +31,8 @@ export const parseOpaqueApiKey = (value: string): ParsedOpaqueApiKey | null => {
   }
 }
 
-const getApiKeySecretPepper = () => env.API_KEY_SECRET_PEPPER ?? TEST_API_KEY_SECRET_PEPPER
-
 export const hashApiKeySecret = (secret: string) =>
-  crypto.createHmac('sha256', getApiKeySecretPepper()).update(secret).digest('hex')
+  crypto.createHmac('sha256', env.API_KEY_SECRET_PEPPER).update(secret).digest('hex')
 
 export const timingSafeEqualHex = (input: string, expected: string) => {
   const inputBuffer = Buffer.from(input)

@@ -7,14 +7,15 @@ export function addValidationRules(
   return {
     name,
     grafserv: {
-      hooks: {
-        init(info, event) {
+      middleware: {
+        setPreset(next, event) {
           const { validationRules } = event
           if (Array.isArray(newValidationRules)) {
             validationRules.push(...newValidationRules)
           } else {
             validationRules.push(newValidationRules)
           }
+          return next()
         },
       },
     },

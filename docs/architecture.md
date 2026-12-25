@@ -9,6 +9,7 @@ This document summarizes the runtime architecture at a high level.
 - `apps/eddn-worker` - consumes queue jobs and writes state into PostgreSQL
 - `packages/db` - shared Drizzle schema and migrations
 - `packages/eddn-contracts` - shared EDDN message types and filters
+- `packages/lint-rules` - custom Oxlint rules
 - `packages/queue-contracts` - shared queue and realtime payload contracts
 - `packages/runtime-config` - shared env/logging/Redis/Sentry helpers
 
@@ -36,7 +37,7 @@ flowchart TD
 
 ## Realtime SSE Pipeline
 
-1. Worker processors write realtime candidates into `eventOutbox`.
+1. PostgreSQL triggers write realtime candidates into `eventOutbox` when the worker changes state tables.
 2. API relay reads outbox rows and publishes to Redis channels.
 3. SSE connections subscribe by event type and routing key.
 4. Broker fans out matching events to connected clients.

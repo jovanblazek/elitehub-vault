@@ -65,7 +65,7 @@ export const StationsByDistancePlugin = extendSchema((build) => {
                 nullable: false,
               }))
 
-              return connection($stations as never)
+              return connection($stations)
             },
           },
         },

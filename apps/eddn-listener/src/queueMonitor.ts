@@ -84,7 +84,7 @@ export const startQueueMonitor = (queue: Queue<EDDNJournalMessage>) => {
   }
 
   const runMonitor = () => {
-    void monitorQueueHealth().catch((error) => {
+    void monitorQueueHealth().catch((error: unknown) => {
       logger.error(error, '[EDDN Listener] Queue health monitor failed')
       Sentry.captureException(error, {
         tags: {

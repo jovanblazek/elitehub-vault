@@ -1,8 +1,7 @@
 import type { Middleware } from 'koa'
 import { apiRateLimiter } from '../../auth/apiRateLimiter.js'
-import { requireApiKey } from '../auth/requireApiKey.js'
+import { requireApiKey, respondWithRateLimitDecision } from '../auth/requireApiKey.js'
 import { openRealtimeSseConnection } from '../../realtime/sse/sseService.js'
-import { respondWithRateLimitDecision } from '../auth/requireApiKey.js'
 
 export const sseRoute: Middleware = async (ctx, next) => {
   if (ctx.path !== '/realtime/sse') {

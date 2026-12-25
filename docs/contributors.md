@@ -13,8 +13,8 @@ This repository uses a Turborepo monorepo with applications under `apps/*` and s
 
 ## Prerequisites
 
-- **Node.js** 22.14.0 or higher
-- **pnpm** 9.x or higher
+- **Node.js** 24.22.1 or a later 24.x version
+- **pnpm** 9.x
 - **Docker** and Docker Compose (for local database)
 
 ## Quick Start
@@ -69,10 +69,12 @@ pnpm dev:eddn-worker     # Run apps/eddn-worker and its local dependencies
 pnpm typecheck           # Type check the code
 pnpm build               # Build all apps and packages
 pnpm format              # Format all code with Prettier
+pnpm test                # Run all tests
 pnpm lint                # Lint code with Oxlint
 pnpm depcruise           # Check module boundaries and import cycles
 pnpm knip                # Report unused files, exports and dependencies
 pnpm drizzle:generate    # Delegate to packages/db and generate migrations
+pnpm drizzle:check       # Fail if the schema changed without a migration
 pnpm drizzle:migrate     # Delegate to packages/db and run migrations
 pnpm drizzle:studio      # Delegate to packages/db and open Drizzle Studio
 
@@ -83,17 +85,18 @@ pnpm docker:down         # Stop services
 
 ## Testing
 
-Automated tests run through `pnpm test` (Turbo) and currently live in multiple workspaces, including:
-
-- `apps/api/src/**/*.test.ts`
-- `packages/queue-contracts/src/**/*.test.ts`
+Automated tests run through `pnpm test` (Turbo) and live next to the code they cover, in `src/**/*.test.ts`. Turbo builds the workspace packages they depend on first, so use the `pnpm turbo` commands below. `pnpm --filter <name> test` skips that build.
 
 Use targeted runs when possible:
 
 - API route, auth, SSE, or GraphQL behavior changed:
-  `pnpm --filter @elitehub/api test`
+  `pnpm turbo test --filter=@elitehub/api`
+- EDDN ingestion changed:
+  `pnpm turbo test --filter=@elitehub/eddn-listener` or `pnpm turbo test --filter=@elitehub/eddn-worker`
 - Realtime contracts, event payloads, or queue schemas changed:
-  `pnpm --filter @elitehub/queue-contracts test`
+  `pnpm turbo test --filter=@elitehub/queue-contracts`
+- Custom lint rules changed:
+  `pnpm turbo test --filter=@elitehub/lint-rules`
 - Cross-workspace or risky changes:
   `pnpm test`
 
@@ -107,6 +110,7 @@ Use targeted runs when possible:
    - `pnpm lint`
    - `pnpm depcruise`
    - `pnpm knip`
+   - `pnpm drizzle:check`
    - `pnpm format`
    - relevant tests from the testing section
 5. **Submit a pull request** with a clear description of changes, or cause of a bug.
@@ -123,7 +127,9 @@ See `.env.example` for all available configuration options. Key variables:
 
 ## Code Style
 
-- Use ES modules and keep `.js` extensions in imports, even in `.ts` files.
+Oxlint enforces most of this, including rules against comments that repeat the code. The custom rules live in `packages/lint-rules`. Lint disable comments are not allowed. If no fix is possible, propose an exception for that file and rule in the `overrides` of `.oxlintrc.json`, with a comment that gives the reason.
+
+- Use ES modules and keep `.js` extensions in imports, even in `.ts` files. Only `packages/lint-rules` uses `.ts`, because it runs without a build.
 - Prefer named imports when practical.
 - Prefix logs with a component label such as `[API]` or `[EDDN Worker]`.
 - Use Drizzle for database access.

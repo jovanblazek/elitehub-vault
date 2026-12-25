@@ -3,7 +3,7 @@ import { EventEmitter } from 'node:events'
 import { test } from 'vitest'
 import type { ServerResponse } from 'node:http'
 import { SseBroker } from './sseBroker.js'
-import { __setSseTelemetryClientForTests } from './sseTelemetry.js'
+import { setSseTelemetryClientForTests } from './sseTelemetry.js'
 
 type FakeDemandManager = {
   start: () => void
@@ -19,12 +19,10 @@ const createFakeDemandManager = (): FakeDemandManager => ({
   decrements: [],
   start: () => {},
   stop: async () => {},
-  // oxlint-disable-next-line consistent-function-scoping
-  incrementDemand: async function incrementDemand(eventType: string, routingKey: string) {
+  async incrementDemand(eventType: string, routingKey: string) {
     this.increments.push(`${eventType}:${routingKey}`)
   },
-  // oxlint-disable-next-line consistent-function-scoping
-  decrementDemand: async function decrementDemand(eventType: string, routingKey: string) {
+  async decrementDemand(eventType: string, routingKey: string) {
     this.decrements.push(`${eventType}:${routingKey}`)
   },
 })
@@ -243,7 +241,7 @@ test('SseBroker closes connection on backpressure threshold', async () => {
 test('SseBroker captures telemetry on write failure', async () => {
   const exceptions: Array<{ error: unknown; options: unknown }> = []
   try {
-    __setSseTelemetryClientForTests({
+    setSseTelemetryClientForTests({
       captureException: (error, options) => {
         exceptions.push({ error, options })
         return 'event-exception'
@@ -285,6 +283,6 @@ test('SseBroker captures telemetry on write failure', async () => {
     assert.equal(response.writableEnded, true)
     assert.ok(exceptions.length > 0)
   } finally {
-    __setSseTelemetryClientForTests(null)
+    setSseTelemetryClientForTests(null)
   }
 })

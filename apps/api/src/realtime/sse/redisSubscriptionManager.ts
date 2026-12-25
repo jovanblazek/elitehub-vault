@@ -20,12 +20,7 @@ export type RoutedRealtimeEvent = {
 
 export type RedisSubscriberLike = Pick<
   Redis,
-  | 'subscribe'
-  | 'unsubscribe'
-  | 'quit'
-  | 'on'
-  | 'removeListener'
-  | 'setMaxListeners'
+  'subscribe' | 'unsubscribe' | 'quit' | 'on' | 'removeListener' | 'setMaxListeners'
 >
 
 const getDemandKey = (eventType: RealtimeEventType, routingKey: string): DemandKey =>
@@ -319,7 +314,7 @@ export class RedisSubscriptionManager {
 
     const current = previous
       .then(operation)
-      .catch((error) => {
+      .catch((error: unknown) => {
         logger.error({ error, eventType, routingKey }, '[SSE] Subscription operation failed')
       })
       .finally(() => {

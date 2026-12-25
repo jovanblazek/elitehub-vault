@@ -1,4 +1,5 @@
-import { SQL, sql } from 'drizzle-orm'
+import type { SQL } from 'drizzle-orm'
+import { sql } from 'drizzle-orm'
 import {
   pgTable,
   uuid,
@@ -18,8 +19,8 @@ import {
   check,
 } from 'drizzle-orm/pg-core'
 
-function enumToPgEnum<T extends Record<string, any>>(myEnum: T): [T[keyof T], ...T[keyof T][]] {
-  return Object.values(myEnum).map((value: any) => `${value}`) as any
+function enumToPgEnum<T extends Record<string, string>>(myEnum: T) {
+  return Object.values(myEnum) as [T[keyof T], ...T[keyof T][]]
 }
 
 const citext = customType<{ data: string }>({

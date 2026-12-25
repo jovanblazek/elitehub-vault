@@ -49,9 +49,7 @@ const createPopulationConditionBuild = () => {
   }
 }
 
-const getPopulationConditionFieldType = (
-  plugin: typeof SystemMinPopulationConditionPlugin | typeof SystemMaxPopulationConditionPlugin
-) => {
+const getPopulationConditionFieldType = (plugin: GraphileConfig.Plugin) => {
   const { build, bigIntType } = createPopulationConditionBuild()
   const schemaHooks = plugin.schema?.hooks as {
     build: (build: unknown) => unknown
@@ -64,31 +62,27 @@ const getPopulationConditionFieldType = (
 
   schemaHooks.build(build)
 
-  const fields = schemaHooks.GraphQLInputObjectType_fields(
-    {},
-    build as never,
-    {
-      scope: {
-        isPgCondition: true,
-        pgCodec: {
-          attributes: { population: true },
-          extensions: {
-            pg: {
-              serviceName: 'main',
-              schemaName: 'public',
-              name: 'systems',
-            },
+  const fields = schemaHooks.GraphQLInputObjectType_fields({}, build, {
+    scope: {
+      isPgCondition: true,
+      pgCodec: {
+        attributes: { population: true },
+        extensions: {
+          pg: {
+            serviceName: 'main',
+            schemaName: 'public',
+            name: 'systems',
           },
         },
       },
-      fieldWithHooks(
-        _scope: unknown,
-        spec: { type: unknown } | ((context: unknown) => { type: unknown })
-      ) {
-        return typeof spec === 'function' ? spec({} as never) : spec
-      },
-    } as never
-  )
+    },
+    fieldWithHooks(
+      _scope: unknown,
+      spec: { type: unknown } | ((context: unknown) => { type: unknown })
+    ) {
+      return typeof spec === 'function' ? spec({}) : spec
+    },
+  })
 
   return {
     type: Object.values(fields)[0]?.type,
@@ -103,7 +97,7 @@ test('min population filters systems at or above the inclusive threshold', () =>
 
   assert.equal(fragments.length, 1)
 
-  const compiled = sql.compile(fragments[0])
+  const compiled = sql.compile(fragments[0]!)
   assert.equal(compiled.text, '"system"."population" >= $1')
   assert.deepEqual(compiled.values, [5000000])
 })
@@ -115,7 +109,7 @@ test('max population filters systems at or below the inclusive threshold', () =>
 
   assert.equal(fragments.length, 1)
 
-  const compiled = sql.compile(fragments[0])
+  const compiled = sql.compile(fragments[0]!)
   assert.equal(compiled.text, '"system"."population" <= $1')
   assert.deepEqual(compiled.values, [9000000])
 })
