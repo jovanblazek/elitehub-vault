@@ -35,6 +35,6 @@ function typecheckAffectedWorkspaces(files) {
 
 export default {
   '*.{js,mjs,cjs,ts,tsx,json,css,md,yml,yaml}': onExistingFiles('prettier --write'),
-  '*.{js,mjs,cjs,ts,tsx}': [onExistingFiles('oxlint'), () => 'pnpm lint:disable-comments'],
+  '{apps,packages}/**/*.{js,mjs,cjs,ts,tsx}': onExistingFiles('oxlint'),
   '{apps,packages}/*/**/*.{ts,tsx,json}': typecheckAffectedWorkspaces,
 }

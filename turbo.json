@@ -23,9 +23,6 @@
         "$TURBO_ROOT$/packages/typescript-config/*.json"
       ]
     },
-    "//#lint:root": {
-      "cache": false
-    },
     "test": {
       "dependsOn": ["^build"],
       "outputs": []

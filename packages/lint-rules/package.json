@@ -9,7 +9,7 @@
   "scripts": {
     "test": "NODE_ENV=test vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "lint": "oxlint src"
+    "lint": "oxlint"
   },
   "devDependencies": {
     "@elitehub/typescript-config": "workspace:*",

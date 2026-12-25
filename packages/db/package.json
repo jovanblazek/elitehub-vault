@@ -17,7 +17,7 @@
     "build": "tsc -p tsconfig.json",
     "dev": "tsc -p tsconfig.json --watch --preserveWatchOutput",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.scripts.json",
-    "lint": "oxlint src",
+    "lint": "oxlint",
     "drizzle:generate": "drizzle-kit generate",
     "drizzle:check": "tsx src/scripts/checkMigrations.ts",
     "drizzle:migrate": "drizzle-kit migrate",

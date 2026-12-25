@@ -24,6 +24,7 @@
     "typescript/no-unsafe-type-assertion": "off",
 
     "elitehub/no-commented-out-code": "error",
+    "elitehub/no-disable-comments": "error",
     "elitehub/no-placeholder-comments": "error",
     "elitehub/no-restating-comments": "error",
     "elitehub/no-section-separators": "error",
@@ -80,7 +81,7 @@
       }
     },
     {
-      "files": ["**/src/scripts/**", "scripts/**", "*.mjs"],
+      "files": ["**/src/scripts/**"],
       "rules": {
         "eslint/no-console": "off",
         "node/no-process-env": "off",

@@ -1,5 +1,6 @@
 import type { Plugin } from '@oxlint/plugins'
 import { noCommentedOutCode } from './rules/no-commented-out-code.ts'
+import { noDisableComments } from './rules/no-disable-comments.ts'
 import { noPlaceholderComments } from './rules/no-placeholder-comments.ts'
 import { noRestatingComments } from './rules/no-restating-comments.ts'
 import { noSectionSeparators } from './rules/no-section-separators.ts'
@@ -12,6 +13,7 @@ const plugin: Plugin = {
   meta: { name: 'elitehub' },
   rules: {
     'no-commented-out-code': noCommentedOutCode,
+    'no-disable-comments': noDisableComments,
     'no-placeholder-comments': noPlaceholderComments,
     'no-restating-comments': noRestatingComments,
     'no-section-separators': noSectionSeparators,

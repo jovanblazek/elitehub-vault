@@ -1,6 +1,18 @@
+import { noDisableComments } from '../rules/no-disable-comments.ts'
 import { noUnsafeCast } from '../rules/no-unsafe-cast.ts'
 import { requireLogLabel } from '../rules/require-log-label.ts'
 import { reports, testRule } from './testRule.ts'
+
+testRule('no-disable-comments', noDisableComments, {
+  valid: ['// Disable the button while saving\nrun()', "const text = '// oxlint-disable-line'"],
+  invalid: reports('noDisableComment', [
+    '/* oxlint-disable */\nrun()',
+    '/* eslint-disable no-console */\nrun()',
+    '/* oxlint-disable elitehub/no-disable-comments */\nrun()',
+    'run() // oxlint-disable-line',
+    'run()\n// oxlint-disable-next-line no-console -- A reason.\nrun()',
+  ]),
+})
 
 testRule('no-unsafe-cast', noUnsafeCast, {
   valid: ['const a = value as string', 'const a = value as unknown'],
