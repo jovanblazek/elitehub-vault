@@ -37,7 +37,7 @@ flowchart TD
 
 ## Realtime SSE Pipeline
 
-1. Worker processors write realtime candidates into `eventOutbox`.
+1. PostgreSQL triggers write realtime candidates into `eventOutbox` when the worker changes state tables.
 2. API relay reads outbox rows and publishes to Redis channels.
 3. SSE connections subscribe by event type and routing key.
 4. Broker fans out matching events to connected clients.
