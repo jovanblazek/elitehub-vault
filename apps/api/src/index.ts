@@ -20,7 +20,6 @@ const bodyLimit = `${MAX_REQUEST_LENGTH}b`
 koaApp.use(bodyParser({ jsonLimit: bodyLimit, formLimit: bodyLimit }))
 koaApp.use(routeAccessMiddleware)
 
-// Registered before the first await, so a fast connection cannot emit `ready` unheard.
 Redis.on('ready', () => {
   logger.info('[Redis] Connection established')
   eventOutboxRelay.start()
