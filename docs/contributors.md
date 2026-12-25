@@ -13,8 +13,8 @@ This repository uses a Turborepo monorepo with applications under `apps/*` and s
 
 ## Prerequisites
 
-- **Node.js** 22.14.0 or higher
-- **pnpm** 9.x or higher
+- **Node.js** 24.22.1 or a later 24.x version
+- **pnpm** 9.x
 - **Docker** and Docker Compose (for local database)
 
 ## Quick Start
@@ -69,6 +69,7 @@ pnpm dev:eddn-worker     # Run apps/eddn-worker and its local dependencies
 pnpm typecheck           # Type check the code
 pnpm build               # Build all apps and packages
 pnpm format              # Format all code with Prettier
+pnpm test                # Run all tests
 pnpm lint                # Lint code with Oxlint
 pnpm depcruise           # Check module boundaries and import cycles
 pnpm knip                # Report unused files, exports and dependencies
@@ -83,17 +84,16 @@ pnpm docker:down         # Stop services
 
 ## Testing
 
-Automated tests run through `pnpm test` (Turbo) and currently live in multiple workspaces, including:
-
-- `apps/api/src/**/*.test.ts`
-- `packages/queue-contracts/src/**/*.test.ts`
+Automated tests run through `pnpm test` (Turbo) and live next to the code they cover, in `src/**/*.test.ts`. Turbo builds the workspace packages they depend on first, so use the `pnpm turbo` commands below. `pnpm --filter <name> test` skips that build.
 
 Use targeted runs when possible:
 
 - API route, auth, SSE, or GraphQL behavior changed:
-  `pnpm --filter @elitehub/api test`
+  `pnpm turbo test --filter=@elitehub/api`
+- EDDN ingestion changed:
+  `pnpm turbo test --filter=@elitehub/eddn-listener` or `pnpm turbo test --filter=@elitehub/eddn-worker`
 - Realtime contracts, event payloads, or queue schemas changed:
-  `pnpm --filter @elitehub/queue-contracts test`
+  `pnpm turbo test --filter=@elitehub/queue-contracts`
 - Cross-workspace or risky changes:
   `pnpm test`
 

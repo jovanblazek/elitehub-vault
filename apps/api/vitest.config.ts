@@ -7,7 +7,10 @@ const currentDir = path.dirname(fileURLToPath(import.meta.url))
 export default defineConfig({
   resolve: {
     alias: {
-      '@elitehub/queue-contracts': path.resolve(currentDir, '../../packages/queue-contracts/src/index.ts'),
+      '@elitehub/queue-contracts': path.resolve(
+        currentDir,
+        '../../packages/queue-contracts/src/index.ts'
+      ),
     },
   },
   test: {
