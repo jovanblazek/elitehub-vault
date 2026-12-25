@@ -83,7 +83,7 @@ export const shouldUpsertSystem = (
   data: ReturnType<typeof buildFullSystemData>
 ): boolean => {
   const hasPopulation = data.population > 0
-  const hasGovernment = data.government != null
+  const hasGovernment = data.government !== null && data.government !== undefined
   const hasFactions = (message.Factions?.length ?? 0) > 0
   const hasStation =
     message.event === 'Location' &&
