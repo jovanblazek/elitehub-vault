@@ -6,6 +6,7 @@ This document summarizes the runtime architecture at a high level.
 
 - `apps/api` - Koa API, PostGraphile integration, auth, SSE, and realtime relay
 - `apps/eddn-listener` - subscribes to EDDN (ZeroMQ) and enqueues jobs to BullMQ
+- `apps/eddn-listener-rs` - Rust replacement for `apps/eddn-listener` that uses far less memory. Run only one of the two, because each enqueues every message
 - `apps/eddn-worker` - consumes queue jobs and writes state into PostgreSQL
 - `packages/db` - shared Drizzle schema and migrations
 - `packages/eddn-contracts` - shared EDDN message types and filters
@@ -28,6 +29,24 @@ flowchart TD
     A --> B --> C --> D --> E --> F
     E --> G
 ```
+
+## Listener Contract
+
+TypeScript owns the contract between the Rust listener and the worker. These checks replace the compiler errors that a TypeScript listener would give:
+
+| Change                                                                                  | What fails                                        |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| A field that the listener reads is renamed or changes type in `packages/eddn-contracts` | `pnpm typecheck`, in `contract/renderContract.ts` |
+| A type, filter rule, queue name or job option changes, but `src/contract.rs` is old     | `pnpm test`                                       |
+| The new `src/contract.rs` does not fit the Rust code                                    | `cargo clippy`                                    |
+| A new default job option is not supported by the Rust BullMQ crate                      | `cargo test`                                      |
+| A new queue option is not in the generated contract                                     | `pnpm test`                                       |
+| The two filters disagree on a case in `fixtures/filter.json`                            | `pnpm test` or `cargo test`                       |
+| The Rust and Node BullMQ versions stop understanding each other                         | `test:e2e`                                        |
+
+A new filter rule is not caught until `fixtures/filter.json` has a case for it, so add one with each rule.
+
+The listener reads only the fields it filters on and forwards the rest of the payload unchanged. A change to any other field of the message types therefore needs no Rust change. EDDN itself can still send data that does not match the types, and only the worker's validation catches that.
 
 ## Faction State History
 

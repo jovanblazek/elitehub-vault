@@ -6,6 +6,9 @@ on:
       - '**/Dockerfile'
       - '.dockerignore'
       - '**/package.json'
+      - '**/Cargo.toml'
+      - '**/Cargo.lock'
+      - '**/rust-toolchain.toml'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
       - 'turbo.json'
@@ -24,6 +27,8 @@ jobs:
             dockerfile: apps/api/Dockerfile
           - name: eddn-listener
             dockerfile: apps/eddn-listener/Dockerfile
+          - name: eddn-listener-rs
+            dockerfile: apps/eddn-listener-rs/Dockerfile
           - name: eddn-worker
             dockerfile: apps/eddn-worker/Dockerfile
           - name: db-migrator
@@ -48,6 +53,7 @@ jobs:
           cache-to: type=gha,mode=max,scope=${{ matrix.name }}
 
       - name: Verify Node version
+        if: ${{ matrix.name != 'eddn-listener-rs' }}
         run: |
           expected="v$(cat .nvmrc)"
           actual="$(docker run --rm elitehub-${{ matrix.name }}:ci node -v)"

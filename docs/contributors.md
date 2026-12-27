@@ -16,6 +16,7 @@ This repository uses a Turborepo monorepo with applications under `apps/*` and s
 - **Node.js** 24.22.1 or a later 24.x version
 - **pnpm** 9.x
 - **Docker** and Docker Compose (for local database)
+- **Rust** through [rustup](https://rustup.rs), plus CMake and a C++ compiler (only for `apps/eddn-listener-rs`)
 
 ## Quick Start
 
@@ -86,7 +87,7 @@ pnpm docker:down         # Stop services
 
 ## Testing
 
-Automated tests run through `pnpm test` (Turbo) and live next to the code they cover, in `src/**/*.test.ts`. Turbo builds the workspace packages they depend on first, so use the `pnpm turbo` commands below. `pnpm --filter <name> test` skips that build.
+Automated tests run through `pnpm test` (Turbo) and live next to the code they cover, in `src/**/*.test.ts` (`contract/` for the Rust listener). Turbo builds the workspace packages they depend on first, so use the `pnpm turbo` commands below. `pnpm --filter <name> test` skips that build.
 
 Use targeted runs when possible:
 
@@ -104,6 +105,28 @@ Use targeted runs when possible:
   `pnpm test`
 
 Database tests (`*.db.test.ts`) run the worker code against a real PostgreSQL, because much of the realtime event logic is in triggers. Each run drops and migrates the throwaway `db-test` database. It never touches the one from `.env`.
+
+### Rust listener
+
+`pnpm dev` runs the TypeScript listener. To run the Rust one instead, start the API and worker with `pnpm dev:api` and `pnpm dev:eddn-worker`, then run these commands in `apps/eddn-listener-rs`:
+
+```bash
+cargo run                                   # Start the listener with the root .env file
+cargo fmt --check                           # Check the formatting
+cargo clippy --all-targets -- -D warnings   # Lint and type check
+cargo test                                  # Run unit tests
+```
+
+`src/contract.rs` is generated from `packages/eddn-contracts` and `packages/queue-contracts`. After you change those, run `pnpm --filter @elitehub/eddn-listener-rs contract:generate`, then `cargo clippy` to see what the Rust code must handle. [docs/architecture.md](architecture.md#listener-contract) lists what each check catches.
+
+The end-to-end test sends a message through the compiled listener to a real BullMQ worker. It consumes jobs, so give it a throwaway Redis:
+
+```bash
+docker run --rm -d --name listener-e2e-redis -p 6390:6379 redis:8
+cargo build
+E2E_REDIS_PORT=6390 E2E_LISTENER_BINARY=target/debug/eddn-listener pnpm test:e2e
+docker stop listener-e2e-redis
+```
 
 ## Contributing Guidelines
 

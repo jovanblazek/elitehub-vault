@@ -1,0 +1,274 @@
+{
+  "now": "2026-01-01T12:00:00Z",
+  "cases": [
+    {
+      "name": "supported event FSDJump",
+      "jobName": "journal-processing:FSDJump:Sol",
+      "message": {
+        "$schemaRef": "https://eddn.edcd.io/schemas/journal/1",
+        "header": {
+          "uploaderID": "u",
+          "softwareName": "EDDiscovery",
+          "softwareVersion": "1",
+          "gameversion": "4.1.0.0"
+        },
+        "message": {
+          "event": "FSDJump",
+          "StarSystem": "Sol",
+          "timestamp": "2026-01-01T12:00:00Z"
+        }
+      }
+    },
+    {
+      "name": "unsupported event",
+      "jobName": null,
+      "message": {
+        "$schemaRef": "https://eddn.edcd.io/schemas/journal/1",
+        "header": {
+          "uploaderID": "u",
+          "softwareName": "EDDiscovery",
+          "softwareVersion": "1",
+          "gameversion": "4.1.0.0"
+        },
+        "message": {
+          "event": "CarrierJump",
+          "StarSystem": "Sol",
+          "timestamp": "2026-01-01T12:00:00Z"
+        }
+      }
+    },
+    {
+      "name": "other schema",
+      "jobName": null,
+      "message": {
+        "$schemaRef": "https://eddn.edcd.io/schemas/commodity/3",
+        "header": {
+          "uploaderID": "u",
+          "softwareName": "EDDiscovery",
+          "softwareVersion": "1",
+          "gameversion": "4.1.0.0"
+        },
+        "message": {
+          "event": "FSDJump",
+          "StarSystem": "Sol",
+          "timestamp": "2026-01-01T12:00:00Z"
+        }
+      }
+    },
+    {
+      "name": "software E:D Market Connector [Windows]",
+      "jobName": "journal-processing:FSDJump:Sol",
+      "message": {
+        "$schemaRef": "https://eddn.edcd.io/schemas/journal/1",
+        "header": {
+          "uploaderID": "u",
+          "softwareName": "E:D Market Connector [Windows]",
+          "softwareVersion": "1",
+          "gameversion": "4.1.0.0"
+        },
+        "message": {
+          "event": "FSDJump",
+          "StarSystem": "Sol",
+          "timestamp": "2026-01-01T12:00:00Z"
+        }
+      }
+    },
+    {
+      "name": "unsupported software",
+      "jobName": null,
+      "message": {
+        "$schemaRef": "https://eddn.edcd.io/schemas/journal/1",
+        "header": {
+          "uploaderID": "u",
+          "softwareName": "My EDDI",
+          "softwareVersion": "1",
+          "gameversion": "4.1.0.0"
+        },
+        "message": {
+          "event": "FSDJump",
+          "StarSystem": "Sol",
+          "timestamp": "2026-01-01T12:00:00Z"
+        }
+      }
+    },
+    {
+      "name": "legacy game",
+      "jobName": null,
+      "message": {
+        "$schemaRef": "https://eddn.edcd.io/schemas/journal/1",
+        "header": {
+          "uploaderID": "u",
+          "softwareName": "EDDiscovery",
+          "softwareVersion": "1",
+          "gameversion": "3.8.0.0"
+        },
+        "message": {
+          "event": "FSDJump",
+          "StarSystem": "Sol",
+          "timestamp": "2026-01-01T12:00:00Z"
+        }
+      }
+    },
+    {
+      "name": "missing game version",
+      "jobName": null,
+      "message": {
+        "$schemaRef": "https://eddn.edcd.io/schemas/journal/1",
+        "header": {
+          "uploaderID": "u",
+          "softwareName": "EDDiscovery",
+          "softwareVersion": "1"
+        },
+        "message": {
+          "event": "FSDJump",
+          "StarSystem": "Sol",
+          "timestamp": "2026-01-01T12:00:00Z"
+        }
+      }
+    },
+    {
+      "name": "empty system",
+      "jobName": null,
+      "message": {
+        "$schemaRef": "https://eddn.edcd.io/schemas/journal/1",
+        "header": {
+          "uploaderID": "u",
+          "softwareName": "EDDiscovery",
+          "softwareVersion": "1",
+          "gameversion": "4.1.0.0"
+        },
+        "message": {
+          "event": "FSDJump",
+          "StarSystem": "",
+          "timestamp": "2026-01-01T12:00:00Z"
+        }
+      }
+    },
+    {
+      "name": "exactly 10 minutes old",
+      "jobName": "journal-processing:FSDJump:Sol",
+      "message": {
+        "$schemaRef": "https://eddn.edcd.io/schemas/journal/1",
+        "header": {
+          "uploaderID": "u",
+          "softwareName": "EDDiscovery",
+          "softwareVersion": "1",
+          "gameversion": "4.1.0.0"
+        },
+        "message": {
+          "event": "FSDJump",
+          "StarSystem": "Sol",
+          "timestamp": "2026-01-01T11:50:00Z"
+        }
+      }
+    },
+    {
+      "name": "older than 10 minutes",
+      "jobName": null,
+      "message": {
+        "$schemaRef": "https://eddn.edcd.io/schemas/journal/1",
+        "header": {
+          "uploaderID": "u",
+          "softwareName": "EDDiscovery",
+          "softwareVersion": "1",
+          "gameversion": "4.1.0.0"
+        },
+        "message": {
+          "event": "FSDJump",
+          "StarSystem": "Sol",
+          "timestamp": "2026-01-01T11:49:59Z"
+        }
+      }
+    },
+    {
+      "name": "exactly 5 minutes ahead",
+      "jobName": "journal-processing:FSDJump:Sol",
+      "message": {
+        "$schemaRef": "https://eddn.edcd.io/schemas/journal/1",
+        "header": {
+          "uploaderID": "u",
+          "softwareName": "EDDiscovery",
+          "softwareVersion": "1",
+          "gameversion": "4.1.0.0"
+        },
+        "message": {
+          "event": "FSDJump",
+          "StarSystem": "Sol",
+          "timestamp": "2026-01-01T12:05:00Z"
+        }
+      }
+    },
+    {
+      "name": "more than 5 minutes ahead",
+      "jobName": null,
+      "message": {
+        "$schemaRef": "https://eddn.edcd.io/schemas/journal/1",
+        "header": {
+          "uploaderID": "u",
+          "softwareName": "EDDiscovery",
+          "softwareVersion": "1",
+          "gameversion": "4.1.0.0"
+        },
+        "message": {
+          "event": "FSDJump",
+          "StarSystem": "Sol",
+          "timestamp": "2026-01-01T12:05:01Z"
+        }
+      }
+    },
+    {
+      "name": "timestamp with an offset",
+      "jobName": "journal-processing:FSDJump:Sol",
+      "message": {
+        "$schemaRef": "https://eddn.edcd.io/schemas/journal/1",
+        "header": {
+          "uploaderID": "u",
+          "softwareName": "EDDiscovery",
+          "softwareVersion": "1",
+          "gameversion": "4.1.0.0"
+        },
+        "message": {
+          "event": "FSDJump",
+          "StarSystem": "Sol",
+          "timestamp": "2026-01-01T14:00:00.500+02:00"
+        }
+      }
+    },
+    {
+      "name": "invalid timestamp",
+      "jobName": null,
+      "message": {
+        "$schemaRef": "https://eddn.edcd.io/schemas/journal/1",
+        "header": {
+          "uploaderID": "u",
+          "softwareName": "EDDiscovery",
+          "softwareVersion": "1",
+          "gameversion": "4.1.0.0"
+        },
+        "message": {
+          "event": "FSDJump",
+          "StarSystem": "Sol",
+          "timestamp": "yesterday"
+        }
+      }
+    },
+    {
+      "name": "system name with quotes and unicode",
+      "jobName": "journal-processing:Docked:Ī \"x\" ☃",
+      "message": {
+        "$schemaRef": "https://eddn.edcd.io/schemas/journal/1",
+        "header": {
+          "uploaderID": "u",
+          "softwareName": "EDDiscovery",
+          "softwareVersion": "1",
+          "gameversion": "4.1.0.0"
+        },
+        "message": {
+          "event": "Docked",
+          "StarSystem": "Ī \"x\" ☃",
+          "timestamp": "2026-01-01T12:00:00Z"
+        }
+      }
+    }
+  ]
+}

@@ -154,6 +154,27 @@ importers:
         specifier: 4.23.13
         version: 4.23.13
 
+  apps/eddn-listener-rs:
+    devDependencies:
+      '@elitehub/eddn-contracts':
+        specifier: workspace:*
+        version: link:../../packages/eddn-contracts
+      '@elitehub/queue-contracts':
+        specifier: workspace:*
+        version: link:../../packages/queue-contracts
+      '@elitehub/typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      bullmq:
+        specifier: 5.76.4
+        version: 5.76.4
+      tsx:
+        specifier: 4.23.13
+        version: 4.23.13
+      zeromq:
+        specifier: 6.7.0
+        version: 6.7.0
+
   apps/eddn-worker:
     dependencies:
       '@elitehub/db':
@@ -9244,7 +9265,7 @@ snapshots:
       conventional-commits-filter: 5.0.0
       handlebars: 4.7.10
       meow: 13.2.0
-      semver: 7.8.5
+      semver: 7.8.6
 
   conventional-commits-filter@5.0.0: {}
 
@@ -10373,13 +10394,13 @@ snapshots:
   normalize-package-data@6.0.2:
     dependencies:
       hosted-git-info: 7.0.2
-      semver: 7.8.5
+      semver: 7.8.6
       validate-npm-package-license: 3.0.4
 
   normalize-package-data@8.0.0:
     dependencies:
       hosted-git-info: 9.0.3
-      semver: 7.8.5
+      semver: 7.8.6
       validate-npm-package-license: 3.0.4
 
   normalize-url@9.0.1: {}

@@ -1,0 +1,35 @@
+[package]
+name = "eddn-listener"
+version = "1.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+# 1.5.1 to 1.5.4 pin a yanked serde version, so Cargo cannot resolve them.
+bullmq = { package = "bullmq-official", version = "=1.5.0" }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+dotenvy = "0.15"
+flate2 = "1"
+sentry = { version = "0.49", default-features = false, features = ["backtrace", "contexts", "panic", "rustls", "ureq"] }
+serde = { version = "1", features = ["derive"] }
+# Forward payloads unchanged: keep the key order and the exact value of floats.
+serde_json = { version = "1", features = ["float_roundtrip", "preserve_order"] }
+tokio = { version = "1", features = ["macros", "rt", "signal", "sync", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+ureq = "3"
+# Bindings to libzmq, which zeromq.js also uses. The pure Rust crate does not wait for an offline endpoint.
+zmq = "0.10"
+
+# Code that the generated contract adds or removes must be handled, not ignored.
+[lints.rust]
+dead_code = "deny"
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = "deny"
+
+[profile.release]
+codegen-units = 1
+lto = true
+strip = true

@@ -6,6 +6,7 @@ EDDN → `apps/eddn-listener` → BullMQ → `apps/eddn-worker` → PostgreSQL �
 
 - Test one workspace with `pnpm turbo test --filter=@elitehub/api`, and add `-- sseBroker` to run only matching files. `pnpm --filter <name> test` skips the build that tests need.
 - `pnpm test:db` runs the worker code and the triggers against the throwaway `db-test` container. Start it with `docker compose up -d db-test`.
+- `apps/eddn-listener-rs` is Rust. After a change there or in the two contract packages, run `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` and `cargo test` in it. The stop hook does not.
 - A stop hook runs typecheck, lint, `pnpm depcruise` and `pnpm knip`.
 - When a check fails, fix the code. Do not turn off or loosen a rule to pass.
 - `pnpm lint` rejects every lint disable comment. If no fix is possible, ask the user to approve an exception for that file and rule in the `overrides` of `.oxlintrc.json`, with a comment that gives the reason.
@@ -23,6 +24,8 @@ EDDN → `apps/eddn-listener` → BullMQ → `apps/eddn-worker` → PostgreSQL �
 # Things the code does not make obvious
 
 - PostGraphile exposes every new table, column and function in the public API by default. Hide internal ones in `SmartTagsPlugin.ts`. Renaming or dropping one breaks API consumers.
+- `src/contract.rs` in `apps/eddn-listener-rs` is generated from `packages/eddn-contracts` and `packages/queue-contracts`. After you change those, run its `contract:generate` script and make the Rust code handle the result.
+- `apps/eddn-listener` and `apps/eddn-listener-rs` do the same job. Until one is removed, change both.
 - PostgreSQL triggers write the `eventOutbox` rows, not the worker. They exist only in the SQL files in `packages/db/drizzle/`, and later migrations replace some of them, so find the newest definition.
 - Typecheck misses some places that list the realtime event types. To add one, search for both `factionStateChanged` and `FACTION_STATE_CHANGED`, and handle the new type everywhere they appear.
 

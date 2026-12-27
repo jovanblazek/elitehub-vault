@@ -1,0 +1,21 @@
+{
+  "name": "@elitehub/eddn-listener-rs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "contract:generate": "tsx --conditions=types contract/generate.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "oxlint",
+    "test": "NODE_ENV=test vitest run --project contract",
+    "test:e2e": "NODE_ENV=test vitest run --project e2e"
+  },
+  "devDependencies": {
+    "@elitehub/eddn-contracts": "workspace:*",
+    "@elitehub/queue-contracts": "workspace:*",
+    "@elitehub/typescript-config": "workspace:*",
+    "bullmq": "5.76.4",
+    "tsx": "4.23.13",
+    "zeromq": "6.7.0"
+  }
+}
