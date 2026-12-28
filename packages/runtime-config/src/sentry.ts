@@ -30,6 +30,10 @@ export const initializeSentry = ({
       tags: {
         service: serviceName,
       },
+      // Tags only reach errors, spans carry attributes.
+      attributes: {
+        service: serviceName,
+      },
     },
     tracesSampler: ({ attributes, inheritOrSampleWith }) => {
       // Do not sample SSE requests, because of long running connections they skew the latency metrics.
@@ -52,8 +56,6 @@ export const initializeSentry = ({
     integrations,
     // The OTel plugin in the API creates its spans through `@opentelemetry/api`.
     enableOpenTelemetrySetup: true,
-    // Streamed spans would lose the `service` and GraphQL operation tags.
-    traceLifecycle: 'static',
     beforeSend(event) {
       if (event.breadcrumbs) {
         event.breadcrumbs = event.breadcrumbs.map((breadcrumb) => {
