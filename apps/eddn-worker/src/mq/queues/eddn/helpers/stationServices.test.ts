@@ -5,7 +5,6 @@ import {
   deriveServicesV2FromLegacyServices,
   normalizeStationServices,
   prepareStationWritePayload,
-  UnsupportedServicesReporter,
 } from './stationServices.js'
 
 test('normalizeStationServices keeps supported lowercase services and reports unsupported values', () => {
@@ -13,7 +12,7 @@ test('normalizeStationServices keeps supported lowercase services and reports un
 
   const result = normalizeStationServices({
     rawServices: ['Dock', 'BlackMarket', 'CarrierFuel', '  SHOP  '],
-    unsupportedServicesReporter: new UnsupportedServicesReporter(sentry),
+    sentry,
     stationContext: { marketId: 42, name: 'Jameson Memorial', systemId: 'sys-1' },
   })
 
@@ -26,8 +25,8 @@ test('deriveServicesV2FromLegacyServices returns supported subset from legacy se
   const sentry = { captureMessage: vi.fn() }
 
   const result = deriveServicesV2FromLegacyServices({
-    legacyServices: ['dock', 'carrierfuel', 'repair'],
-    unsupportedServicesReporter: new UnsupportedServicesReporter(sentry),
+    legacyServices: ['dock', 'unknownservicea', 'repair'],
+    sentry,
     stationContext: { marketId: 9, name: 'Legacy Port', systemId: 'sys-2' },
   })
 
@@ -41,9 +40,9 @@ test('buildStationWritePayload backfills servicesV2 from legacy services when pe
   const result = buildStationWritePayload({
     incomingLegacyServices: undefined,
     incomingServicesV2: undefined,
-    persistedServices: ['dock', 'carrierfuel', 'repair'],
+    persistedServices: ['dock', 'unknownserviceb', 'repair'],
     persistedServicesV2: [],
-    unsupportedServicesReporter: new UnsupportedServicesReporter(sentry),
+    sentry,
     stationContext: { marketId: 7, name: 'Backfill Hub', systemId: 'sys-3' },
   })
 
@@ -57,9 +56,9 @@ test('prepareStationWritePayload backfills servicesV2 on writes when incoming se
 
   const result = prepareStationWritePayload({
     incomingServices: undefined,
-    persistedServices: ['dock', 'carrierfuel', 'repair'],
+    persistedServices: ['dock', 'unknownservicec', 'repair'],
     persistedServicesV2: [],
-    unsupportedServicesReporter: new UnsupportedServicesReporter(sentry),
+    sentry,
     stationContext: { marketId: 11, name: 'Carrier Relay', systemId: 'sys-4' },
   })
 

@@ -22,13 +22,13 @@ type SentryLike = {
 
 type NormalizeStationServicesInput = {
   rawServices: string[] | undefined
-  unsupportedServicesReporter: UnsupportedServicesReporter
+  sentry: SentryLike
   stationContext: StationContext
 }
 
 type DeriveServicesV2FromLegacyServicesInput = {
   legacyServices: unknown[] | undefined
-  unsupportedServicesReporter: UnsupportedServicesReporter
+  sentry: SentryLike
   stationContext: StationContext
 }
 
@@ -37,7 +37,7 @@ type BuildStationWritePayloadInput = {
   incomingServicesV2: StationService[] | undefined
   persistedServices: unknown[] | undefined
   persistedServicesV2: StationService[] | undefined
-  unsupportedServicesReporter: UnsupportedServicesReporter
+  sentry: SentryLike
   stationContext: StationContext
 }
 
@@ -45,7 +45,7 @@ type PrepareStationWritePayloadInput = {
   incomingServices: string[] | undefined
   persistedServices: unknown[] | undefined
   persistedServicesV2: StationService[] | undefined
-  unsupportedServicesReporter: UnsupportedServicesReporter
+  sentry: SentryLike
   stationContext: StationContext
 }
 
@@ -75,62 +75,50 @@ const partitionStationServices = (services: readonly string[]) => {
   }
 }
 
-const MAX_TRACKED_SERVICE_NAMES = 1000
+const reportedServices = new Set<string>()
 
-// EDDN accepts uploads from anyone, so reporting every message would let one uploader fill the
-// Sentry quota.
-export class UnsupportedServicesReporter {
-  private readonly sentry: SentryLike
-  private readonly reportedServices = new Set<string>()
-
-  constructor(sentry: SentryLike) {
-    this.sentry = sentry
+const warnAboutNewUnsupportedServices = ({
+  sentry,
+  stationContext,
+  unsupportedServices,
+  source,
+}: {
+  sentry: SentryLike
+  stationContext: StationContext
+  unsupportedServices: string[]
+  source: 'eddn' | 'legacy-services'
+}) => {
+  const newServices = unsupportedServices.filter((service) => !reportedServices.has(service))
+  if (newServices.length === 0) {
+    return
   }
 
-  report({
-    services,
-    stationContext,
-    source,
-  }: {
-    services: string[]
-    stationContext: StationContext
-    source: 'eddn' | 'legacy-services'
-  }) {
-    const newServices = services.filter((service) => !this.reportedServices.has(service))
-    if (newServices.length === 0) {
-      return
-    }
-
-    if (this.reportedServices.size + newServices.length > MAX_TRACKED_SERVICE_NAMES) {
-      this.reportedServices.clear()
-    }
-    for (const service of newServices) {
-      this.reportedServices.add(service)
-    }
-
-    this.sentry.captureMessage('Unsupported station services received', {
-      level: 'warning',
-      tags: {
-        component: 'station-services',
-        source,
-      },
-      contexts: {
-        station: {
-          marketId: stationContext.marketId,
-          name: stationContext.name,
-          systemId: stationContext.systemId,
-        },
-        stationServices: {
-          unsupportedServices: newServices,
-        },
-      },
-    })
+  for (const service of newServices) {
+    reportedServices.add(service)
   }
+
+  sentry.captureMessage('Unsupported station services received', {
+    level: 'warning',
+    tags: {
+      component: 'station-services',
+      source,
+    },
+    contexts: {
+      station: {
+        marketId: stationContext.marketId,
+        name: stationContext.name,
+        systemId: stationContext.systemId,
+      },
+      stationServices: {
+        unsupportedServices: newServices,
+      },
+    },
+  })
 }
 
 export const normalizeStationServices = ({
   rawServices,
-  unsupportedServicesReporter,
+  sentry,
   stationContext,
 }: NormalizeStationServicesInput) => {
   if (rawServices === undefined) {
@@ -143,9 +131,10 @@ export const normalizeStationServices = ({
   const legacyServices = normalizeServiceValues(rawServices)
   const { supportedServices, unsupportedServices } = partitionStationServices(legacyServices)
 
-  unsupportedServicesReporter.report({
-    services: unsupportedServices,
+  warnAboutNewUnsupportedServices({
+    sentry,
     stationContext,
+    unsupportedServices,
     source: 'eddn',
   })
 
@@ -157,16 +146,17 @@ export const normalizeStationServices = ({
 
 export const deriveServicesV2FromLegacyServices = ({
   legacyServices,
-  unsupportedServicesReporter,
+  sentry,
   stationContext,
 }: DeriveServicesV2FromLegacyServicesInput) => {
   const normalizedLegacyServices = normalizeServiceValues(legacyServices ?? [])
   const { supportedServices, unsupportedServices } =
     partitionStationServices(normalizedLegacyServices)
 
-  unsupportedServicesReporter.report({
-    services: unsupportedServices,
+  warnAboutNewUnsupportedServices({
+    sentry,
     stationContext,
+    unsupportedServices,
     source: 'legacy-services',
   })
 
@@ -178,7 +168,7 @@ export const buildStationWritePayload = ({
   incomingServicesV2,
   persistedServices,
   persistedServicesV2,
-  unsupportedServicesReporter,
+  sentry,
   stationContext,
 }: BuildStationWritePayloadInput) => {
   if (incomingLegacyServices !== undefined) {
@@ -202,7 +192,7 @@ export const buildStationWritePayload = ({
     services: undefined,
     servicesV2: deriveServicesV2FromLegacyServices({
       legacyServices: persistedServices,
-      unsupportedServicesReporter,
+      sentry,
       stationContext,
     }),
   }
@@ -212,13 +202,13 @@ export const prepareStationWritePayload = ({
   incomingServices,
   persistedServices,
   persistedServicesV2,
-  unsupportedServicesReporter,
+  sentry,
   stationContext,
 }: PrepareStationWritePayloadInput) => {
   // Transitional shim: keep `servicesV2` in sync on every write until the legacy JSON column is removed.
   const normalizedServices = normalizeStationServices({
     rawServices: incomingServices,
-    unsupportedServicesReporter,
+    sentry,
     stationContext,
   })
 
@@ -227,7 +217,7 @@ export const prepareStationWritePayload = ({
     incomingServicesV2: normalizedServices.servicesV2,
     persistedServices,
     persistedServicesV2,
-    unsupportedServicesReporter,
+    sentry,
     stationContext,
   })
 }

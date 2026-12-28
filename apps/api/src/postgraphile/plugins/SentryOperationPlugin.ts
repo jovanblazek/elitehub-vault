@@ -1,23 +1,7 @@
 import { hash } from 'node:crypto'
 import * as Sentry from '@sentry/node'
-import { Lexer, Source, TokenKind } from 'postgraphile/graphql'
 import { isApiKeyConsumer } from '../../auth/apiConsumer.js'
 import { getApiConsumerFromRequestContext } from '../requestContext.js'
-
-// Hashing tokens instead of raw text lets reformatted copies of one unnamed operation group
-// together.
-function hashDocument(document: string) {
-  const lexer = new Lexer(new Source(document))
-  const tokens: string[] = []
-  try {
-    for (let token = lexer.advance(); token.kind !== TokenKind.EOF; token = lexer.advance()) {
-      tokens.push(token.kind, token.value)
-    }
-  } catch {
-    return undefined
-  }
-  return hash('sha1', tokens.join('\n'))
-}
 
 /**
  * Attaches the GraphQL operation and the API key that sent it to the Sentry trace and to any
@@ -49,7 +33,7 @@ export const SentryOperationPlugin: GraphileConfig.Plugin = {
           Sentry.getRootSpan(activeSpan).setAttributes({
             'graphql.operation.name': operation.name,
             'graphql.document': operation.document,
-            'graphql.document.hash': operation.document && hashDocument(operation.document),
+            'graphql.document.hash': operation.document && hash('sha1', operation.document),
             'graphql.variables': operation.variables,
             'consumer.id': apiKey?.id ?? 'anonymous',
             'consumer.name': apiKey?.name ?? 'anonymous',
