@@ -30,33 +30,32 @@ export const initializeSentry = ({
       tags: {
         service: serviceName,
       },
+      // Tags only reach errors, spans carry attributes.
+      attributes: {
+        service: serviceName,
+      },
     },
     tracesSampler: ({ attributes, inheritOrSampleWith }) => {
-      const normalizedRequest = attributes?.normalizedRequest as
-        { method?: string; url?: string } | undefined
-
       // Do not sample SSE requests, because of long running connections they skew the latency metrics.
-      if (
-        normalizedRequest?.method === 'GET' &&
-        normalizedRequest.url?.startsWith('/realtime/sse')
-      ) {
+      if (attributes['url.path'] === '/realtime/sse') {
         return 0
       }
 
       if (!isProduction) {
-        if (attributes?.['sentry.op'] === 'queue.process') {
+        if (attributes['sentry.op'] === 'queue.process') {
           return 0.03
         }
         return inheritOrSampleWith(1)
       }
 
-      if (attributes?.['sentry.op'] === 'queue.process') {
+      if (attributes['sentry.op'] === 'queue.process') {
         return 0.03
       }
       return inheritOrSampleWith(0.2)
     },
     integrations,
-    sendDefaultPii: true,
+    // The OTel plugin in the API creates its spans through `@opentelemetry/api`.
+    enableOpenTelemetrySetup: true,
     beforeSend(event) {
       if (event.breadcrumbs) {
         event.breadcrumbs = event.breadcrumbs.map((breadcrumb) => {

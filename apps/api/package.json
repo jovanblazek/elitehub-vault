@@ -23,7 +23,7 @@
     "@haathie/postgraphile-otel": "0.1.0",
     "@haathie/postgraphile-reasonable-limits": "0.2.0",
     "@haathie/postgraphile-targeted-conditions": "0.1.1",
-    "@sentry/node": "10.73.0",
+    "@sentry/node": "11.29.0",
     "@t3-oss/env-core": "0.13.11",
     "drizzle-orm": "0.45.4",
     "ioredis": "5.10.1",
