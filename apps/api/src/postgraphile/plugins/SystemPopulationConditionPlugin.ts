@@ -53,10 +53,7 @@ export const SystemMinPopulationConditionPlugin = addPgTableCondition(
     description: 'Matches systems whose population is at or above the provided value.',
     type: build.getInputTypeByName(build.inflection.builtin('BigInt')),
     apply(condition, value) {
-      applyMinPopulationInput(
-        condition as ConditionLike,
-        value as number | string | null | undefined
-      )
+      applyMinPopulationInput(condition, value as number | string | null | undefined)
     },
   })
 )
@@ -71,10 +68,7 @@ export const SystemMaxPopulationConditionPlugin = addPgTableCondition(
     description: 'Matches systems whose population is at or below the provided value.',
     type: build.getInputTypeByName(build.inflection.builtin('BigInt')),
     apply(condition, value) {
-      applyMaxPopulationInput(
-        condition as ConditionLike,
-        value as number | string | null | undefined
-      )
+      applyMaxPopulationInput(condition, value as number | string | null | undefined)
     },
   })
 )

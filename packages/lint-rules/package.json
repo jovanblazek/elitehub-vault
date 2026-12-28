@@ -13,6 +13,6 @@
   },
   "devDependencies": {
     "@elitehub/typescript-config": "workspace:*",
-    "@oxlint/plugins": "1.97.0"
+    "@oxlint/plugins": "1.100.0"
   }
 }

@@ -13,7 +13,7 @@ This repository uses a Turborepo monorepo with applications under `apps/*` and s
 
 ## Prerequisites
 
-- **Node.js** 24.22.1 or a later 24.x version
+- **Node.js** 26.15.1 or a later 26.x version
 - **pnpm** 9.x
 - **Docker** and Docker Compose (for local database)
 

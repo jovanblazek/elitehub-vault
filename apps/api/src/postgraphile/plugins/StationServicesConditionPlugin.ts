@@ -59,7 +59,7 @@ export const StationServicesConditionPlugin = addPgTableCondition(
       type: new build.graphql.GraphQLList(new build.graphql.GraphQLNonNull(itemType)),
       apply(condition, value) {
         applyStationServicesInput(
-          condition as ConditionLike,
+          condition,
           value as readonly string[] | null | undefined,
           arrayCodec
         )

@@ -59,7 +59,7 @@ export const StationTypeConditionPlugin = addPgTableCondition(
       type: new build.graphql.GraphQLList(new build.graphql.GraphQLNonNull(stationType)),
       apply(condition, value) {
         applyStationTypeInput(
-          condition as ConditionLike,
+          condition,
           value as readonly StationType[] | null | undefined,
           stationTypeCodec.sqlType
         )

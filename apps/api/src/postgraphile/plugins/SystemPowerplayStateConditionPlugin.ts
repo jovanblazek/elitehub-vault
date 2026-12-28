@@ -59,7 +59,7 @@ export const SystemPowerplayStateConditionPlugin = addPgTableCondition(
       type: new build.graphql.GraphQLList(new build.graphql.GraphQLNonNull(powerplayState)),
       apply(condition, value) {
         applySystemPowerplayStateInput(
-          condition as ConditionLike,
+          condition,
           value as readonly PowerplayState[] | null | undefined,
           powerplayStateCodec.sqlType
         )
