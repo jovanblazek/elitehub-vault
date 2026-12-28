@@ -32,14 +32,8 @@ export const initializeSentry = ({
       },
     },
     tracesSampler: ({ attributes, inheritOrSampleWith }) => {
-      const normalizedRequest = attributes.normalizedRequest as
-        { method?: string; url?: string } | undefined
-
       // Do not sample SSE requests, because of long running connections they skew the latency metrics.
-      if (
-        normalizedRequest?.method === 'GET' &&
-        normalizedRequest.url?.startsWith('/realtime/sse')
-      ) {
+      if (attributes['url.path'] === '/realtime/sse') {
         return 0
       }
 
