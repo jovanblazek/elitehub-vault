@@ -17,7 +17,7 @@
     "@elitehub/runtime-config": "workspace:*",
     "@sentry/node": "10.73.0",
     "@t3-oss/env-core": "0.13.11",
-    "bullmq": "5.76.4",
+    "bullmq": "6.9.3",
     "zeromq": "6.8.0",
     "zod": "4.6.7"
   },
