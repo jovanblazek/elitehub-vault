@@ -14,7 +14,6 @@ import logger from './utils/logger.js'
 import { Redis } from './utils/redis.js'
 
 const koaApp = new Koa()
-Sentry.setupKoaErrorHandler(koaApp)
 
 const bodyLimit = `${MAX_REQUEST_LENGTH}b`
 koaApp.use(bodyParser({ jsonLimit: bodyLimit, formLimit: bodyLimit }))
