@@ -51,6 +51,10 @@ export const initializeSentry = ({
       if (attributes['sentry.op'] === 'queue.process') {
         return 0.03
       }
+      // BullMQ polls Redis outside of any job, and each call would become a trace of its own.
+      if (attributes['db.system.name'] === 'redis') {
+        return 0
+      }
       return inheritOrSampleWith(0.2)
     },
     integrations,
