@@ -22,8 +22,10 @@ import {
   isSystemCurrentlyStronghold,
   normalizeStrongholdCarrierName,
 } from './strongholdCarrierHelpers.js'
-import { prepareStationWritePayload } from './stationServices.js'
+import { prepareStationWritePayload, UnsupportedServicesReporter } from './stationServices.js'
 import logger from '../../../../utils/logger.js'
+
+const unsupportedServicesReporter = new UnsupportedServicesReporter(Sentry)
 
 // The journal omits StationAllegiance for independent stations.
 // Unpopulated systems send an empty SystemAllegiance instead, so this default is station-only.
@@ -149,7 +151,7 @@ const upsertStation = async (tx: Transaction, data: typeof Stations.$inferInsert
     incomingServices: Array.isArray(data.services) ? data.services : undefined,
     persistedServices: undefined,
     persistedServicesV2: undefined,
-    sentry: Sentry,
+    unsupportedServicesReporter,
     stationContext: {
       marketId: data.marketId ?? null,
       name: data.name,
@@ -238,7 +240,7 @@ const upsertRegularStation = async (
       incomingServices: data.services as string[] | undefined,
       persistedServices: stationBySystemAndName.services as unknown[] | undefined,
       persistedServicesV2: stationBySystemAndName.servicesV2,
-      sentry: Sentry,
+      unsupportedServicesReporter,
       stationContext: {
         marketId: data.marketId ?? null,
         name: data.name,
@@ -272,7 +274,7 @@ const upsertRegularStation = async (
     incomingServices: data.services as string[] | undefined,
     persistedServices: survivor.services as unknown[] | undefined,
     persistedServicesV2: survivor.servicesV2,
-    sentry: Sentry,
+    unsupportedServicesReporter,
     stationContext: {
       marketId: data.marketId ?? null,
       name: data.name,
@@ -329,7 +331,7 @@ const upsertStrongholdCarrier = async (
     incomingServices: data.services as string[] | undefined,
     persistedServices: survivor.services as unknown[] | undefined,
     persistedServicesV2: survivor.servicesV2,
-    sentry: Sentry,
+    unsupportedServicesReporter,
     stationContext: {
       marketId: data.marketId ?? null,
       name: data.name,

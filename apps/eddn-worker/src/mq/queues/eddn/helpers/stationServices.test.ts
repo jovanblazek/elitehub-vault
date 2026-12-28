@@ -5,6 +5,7 @@ import {
   deriveServicesV2FromLegacyServices,
   normalizeStationServices,
   prepareStationWritePayload,
+  UnsupportedServicesReporter,
 } from './stationServices.js'
 
 test('normalizeStationServices keeps supported lowercase services and reports unsupported values', () => {
@@ -12,7 +13,7 @@ test('normalizeStationServices keeps supported lowercase services and reports un
 
   const result = normalizeStationServices({
     rawServices: ['Dock', 'BlackMarket', 'CarrierFuel', '  SHOP  '],
-    sentry,
+    unsupportedServicesReporter: new UnsupportedServicesReporter(sentry),
     stationContext: { marketId: 42, name: 'Jameson Memorial', systemId: 'sys-1' },
   })
 
@@ -26,7 +27,7 @@ test('deriveServicesV2FromLegacyServices returns supported subset from legacy se
 
   const result = deriveServicesV2FromLegacyServices({
     legacyServices: ['dock', 'carrierfuel', 'repair'],
-    sentry,
+    unsupportedServicesReporter: new UnsupportedServicesReporter(sentry),
     stationContext: { marketId: 9, name: 'Legacy Port', systemId: 'sys-2' },
   })
 
@@ -42,7 +43,7 @@ test('buildStationWritePayload backfills servicesV2 from legacy services when pe
     incomingServicesV2: undefined,
     persistedServices: ['dock', 'carrierfuel', 'repair'],
     persistedServicesV2: [],
-    sentry,
+    unsupportedServicesReporter: new UnsupportedServicesReporter(sentry),
     stationContext: { marketId: 7, name: 'Backfill Hub', systemId: 'sys-3' },
   })
 
@@ -58,7 +59,7 @@ test('prepareStationWritePayload backfills servicesV2 on writes when incoming se
     incomingServices: undefined,
     persistedServices: ['dock', 'carrierfuel', 'repair'],
     persistedServicesV2: [],
-    sentry,
+    unsupportedServicesReporter: new UnsupportedServicesReporter(sentry),
     stationContext: { marketId: 11, name: 'Carrier Relay', systemId: 'sys-4' },
   })
 
