@@ -40,7 +40,7 @@ export const StationMaxDistanceFromStarConditionPlugin = addPgTableCondition(
       'Filters stations to those at or below the provided distance from the arrival star.',
     type: build.graphql.GraphQLFloat,
     apply(condition, value) {
-      applyMaxDistanceFromStarInput(condition as ConditionLike, value as number | null)
+      applyMaxDistanceFromStarInput(condition, value as number | null)
     },
   })
 )

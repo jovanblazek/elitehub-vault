@@ -18,24 +18,24 @@
     "@elitehub/db": "workspace:*",
     "@elitehub/queue-contracts": "workspace:*",
     "@elitehub/runtime-config": "workspace:*",
-    "@escape.tech/graphql-armor": "3.2.0",
+    "@escape.tech/graphql-armor": "3.2.1",
     "@graphile/simplify-inflection": "9.0.1",
     "@haathie/postgraphile-otel": "0.1.0",
     "@haathie/postgraphile-reasonable-limits": "0.2.0",
     "@haathie/postgraphile-targeted-conditions": "0.1.1",
     "@sentry/node": "10.73.0",
     "@t3-oss/env-core": "0.13.11",
-    "drizzle-orm": "0.45.2",
+    "drizzle-orm": "0.45.4",
     "ioredis": "5.10.1",
-    "koa": "3.2.1",
+    "koa": "3.3.1",
     "koa-bodyparser": "4.4.1",
-    "lru-cache": "11.5.2",
-    "pg": "8.23.0",
-    "postgraphile": "5.2.2",
+    "lru-cache": "11.6.8",
+    "pg": "8.23.1",
+    "postgraphile": "5.3.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "@elitehub/typescript-config": "workspace:*",
-    "tsx": "4.23.13"
+    "tsx": "4.23.16"
   }
 }

@@ -5,17 +5,16 @@
 # so the deploy workflow can treat "finished" as "migrations applied".
 # A failed migration exits the container, which fails the deployment.
 
-ARG NODE_IMAGE=node:24.22.1-trixie-slim@sha256:43b9ba1142b8dcf33fa8f922ca1be85714adc444e0586c7cf7726daaeabc1bea
+ARG NODE_IMAGE=node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e
 
 FROM ${NODE_IMAGE} AS base
-ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
-    TURBO_TELEMETRY_DISABLED=1
-RUN corepack enable
+ENV TURBO_TELEMETRY_DISABLED=1
+RUN npm install --global pnpm@9.15.9
 WORKDIR /repo
 
 FROM base AS prune
 COPY . .
-RUN pnpm dlx turbo@2.10.12 prune @elitehub/db --docker
+RUN pnpm dlx turbo@2.11.17 prune @elitehub/db --docker
 
 FROM base AS build
 COPY --from=prune /repo/out/json/ .

@@ -69,7 +69,7 @@ export const StationMinLandingPadSizeConditionPlugin = addPgTableCondition(
         },
       }),
       apply(condition, value) {
-        applyMinLandingPadSizeInput(condition as ConditionLike, value as LandingPadSize | null)
+        applyMinLandingPadSizeInput(condition, value as LandingPadSize | null)
       },
     }
   }
