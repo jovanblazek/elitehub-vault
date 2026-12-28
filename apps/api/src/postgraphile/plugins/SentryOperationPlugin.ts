@@ -1,3 +1,4 @@
+import { hash } from 'node:crypto'
 import * as Sentry from '@sentry/node'
 import { isApiKeyConsumer } from '../../auth/apiConsumer.js'
 import { getApiConsumerFromRequestContext } from '../requestContext.js'
@@ -6,6 +7,9 @@ import { getApiConsumerFromRequestContext } from '../requestContext.js'
  * Attaches the GraphQL operation and the API key that sent it to the Sentry trace and to any
  * error captured during the request. It runs before validation, so rejected documents are
  * recorded too.
+ *
+ * Span attributes use the `consumer.*` prefix because Sentry's server-side scrubbing redacts
+ * attribute names that contain `api_key`.
  */
 export const SentryOperationPlugin: GraphileConfig.Plugin = {
   name: 'SentryOperationPlugin',
@@ -25,13 +29,14 @@ export const SentryOperationPlugin: GraphileConfig.Plugin = {
           : undefined
 
         const activeSpan = Sentry.getActiveSpan()
-        if (activeSpan) {
+        if (activeSpan?.isRecording()) {
           Sentry.getRootSpan(activeSpan).setAttributes({
             'graphql.operation.name': operation.name,
             'graphql.document': operation.document,
+            'graphql.document.hash': operation.document && hash('sha1', operation.document),
             'graphql.variables': operation.variables,
-            'api_key.id': apiKey?.id ?? 'anonymous',
-            'api_key.name': apiKey?.name ?? 'anonymous',
+            'consumer.id': apiKey?.id ?? 'anonymous',
+            'consumer.name': apiKey?.name ?? 'anonymous',
           })
         }
 
