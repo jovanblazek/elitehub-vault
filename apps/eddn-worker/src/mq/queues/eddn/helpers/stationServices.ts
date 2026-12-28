@@ -75,7 +75,9 @@ const partitionStationServices = (services: readonly string[]) => {
   }
 }
 
-const warnUnsupportedStationServices = ({
+const reportedServices = new Set<string>()
+
+const warnAboutNewUnsupportedServices = ({
   sentry,
   stationContext,
   unsupportedServices,
@@ -86,8 +88,13 @@ const warnUnsupportedStationServices = ({
   unsupportedServices: string[]
   source: 'eddn' | 'legacy-services'
 }) => {
-  if (unsupportedServices.length === 0) {
+  const newServices = unsupportedServices.filter((service) => !reportedServices.has(service))
+  if (newServices.length === 0) {
     return
+  }
+
+  for (const service of newServices) {
+    reportedServices.add(service)
   }
 
   sentry.captureMessage('Unsupported station services received', {
@@ -103,7 +110,7 @@ const warnUnsupportedStationServices = ({
         systemId: stationContext.systemId,
       },
       stationServices: {
-        unsupportedServices,
+        unsupportedServices: newServices,
       },
     },
   })
@@ -124,7 +131,7 @@ export const normalizeStationServices = ({
   const legacyServices = normalizeServiceValues(rawServices)
   const { supportedServices, unsupportedServices } = partitionStationServices(legacyServices)
 
-  warnUnsupportedStationServices({
+  warnAboutNewUnsupportedServices({
     sentry,
     stationContext,
     unsupportedServices,
@@ -143,9 +150,10 @@ export const deriveServicesV2FromLegacyServices = ({
   stationContext,
 }: DeriveServicesV2FromLegacyServicesInput) => {
   const normalizedLegacyServices = normalizeServiceValues(legacyServices ?? [])
-  const { supportedServices, unsupportedServices } = partitionStationServices(normalizedLegacyServices)
+  const { supportedServices, unsupportedServices } =
+    partitionStationServices(normalizedLegacyServices)
 
-  warnUnsupportedStationServices({
+  warnAboutNewUnsupportedServices({
     sentry,
     stationContext,
     unsupportedServices,

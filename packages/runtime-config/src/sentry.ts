@@ -1,11 +1,10 @@
 import * as Sentry from '@sentry/node'
 import { env } from './environment.js'
 
-type InitializeSentryOptions = {
+type InitializeSentryOptions = Pick<Sentry.NodeOptions, 'integrations' | 'ignoreSpans'> & {
   serviceName: string
   dsn: string | undefined
   release?: string
-  integrations?: NonNullable<Parameters<typeof Sentry.init>[0]>['integrations']
 }
 
 export const initializeSentry = ({
@@ -13,6 +12,7 @@ export const initializeSentry = ({
   dsn,
   release,
   integrations = [],
+  ignoreSpans = [],
 }: InitializeSentryOptions) => {
   const isProduction = env.NODE_ENV === 'production'
 
@@ -36,11 +36,6 @@ export const initializeSentry = ({
       },
     },
     tracesSampler: ({ attributes, inheritOrSampleWith }) => {
-      // Do not sample SSE requests, because of long running connections they skew the latency metrics.
-      if (attributes['url.path'] === '/realtime/sse') {
-        return 0
-      }
-
       if (!isProduction) {
         if (attributes['sentry.op'] === 'queue.process') {
           return 0.03
@@ -58,6 +53,7 @@ export const initializeSentry = ({
       return inheritOrSampleWith(0.2)
     },
     integrations,
+    ignoreSpans,
     // The OTel plugin in the API creates its spans through `@opentelemetry/api`.
     enableOpenTelemetrySetup: true,
     beforeSend(event) {
