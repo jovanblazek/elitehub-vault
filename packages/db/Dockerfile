@@ -9,7 +9,7 @@ ARG NODE_IMAGE=node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0b
 
 FROM ${NODE_IMAGE} AS base
 ENV TURBO_TELEMETRY_DISABLED=1
-RUN npm install --global pnpm@9.15.9
+RUN npm install --global pnpm@12.31.0
 WORKDIR /repo
 
 FROM base AS prune
