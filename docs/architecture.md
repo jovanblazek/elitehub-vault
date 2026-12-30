@@ -35,6 +35,13 @@ flowchart TD
 - The worker ignores stale messages and old data sent after the tick.
 - Each hour, a job on the `maintenance` queue deletes history rows that are older than 30 days. For each faction and system, the job keeps the newest old row.
 
+## Galaxy Tick Detection
+
+- The daily BGS tick is not announced by the game. Every 2 minutes, a job on the `maintenance` queue looks for it in `factionStateHistory`.
+- A tick is a burst of faction state changes in several systems within a short time, after a period without such a burst.
+- Each detected tick is one row in `galaxyTicks`. `startedAt` is the first state change of the burst, usually 15 to 30 minutes before `detectedAt`. After a long time without a tick, the detection can be 1 to 2 hours late.
+- The thresholds are constants in `galaxyTickDetection.ts`.
+
 ## Realtime SSE Pipeline
 
 1. PostgreSQL triggers write realtime candidates into `eventOutbox` when the worker changes state tables.
@@ -51,9 +58,11 @@ flowchart TD
   - `factionPresenceChanged`
   - `factionStateChanged`
   - `factionControlThreatChanged`
+  - `galaxyTickDetected`
 - Routing keys:
   - `powerId` for `systemPowerplayUpdated`
   - `factionId` for faction events
+  - none for `galaxyTickDetected`
 - Optional narrowing: `systemId` filters
 
 For payload-level details, examples, and semantics, see [docs/sse.md](sse.md).

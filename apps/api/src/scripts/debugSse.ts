@@ -4,6 +4,7 @@ import {
   FACTION_CONTROL_THREAT_CHANGED_EVENT,
   FACTION_PRESENCE_CHANGED_EVENT,
   FACTION_STATE_CHANGED_EVENT,
+  GALAXY_TICK_DETECTED_EVENT,
   SYSTEM_POWERPLAY_UPDATED_EVENT,
 } from '@elitehub/queue-contracts'
 
@@ -26,6 +27,7 @@ const printUsage = () => {
   console.log(`Usage:
   pnpm debug:sse -- --eventType ${SYSTEM_POWERPLAY_UPDATED_EVENT} --powerId p1 [--powerId p2] [options]
   pnpm debug:sse -- --eventType ${FACTION_STATE_CHANGED_EVENT} --factionId f1 [--factionId f2] [options]
+  pnpm debug:sse -- --eventType ${GALAXY_TICK_DETECTED_EVENT} [options]
 
 Options:
   --baseUrl <url>         Base URL (default: http://localhost:${process.env.PORT})

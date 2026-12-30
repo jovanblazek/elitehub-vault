@@ -4,6 +4,9 @@ export const SYSTEM_POWERPLAY_UPDATED_EVENT = 'systemPowerplayUpdated' as const
 export const FACTION_PRESENCE_CHANGED_EVENT = 'factionPresenceChanged' as const
 export const FACTION_STATE_CHANGED_EVENT = 'factionStateChanged' as const
 export const FACTION_CONTROL_THREAT_CHANGED_EVENT = 'factionControlThreatChanged' as const
+export const GALAXY_TICK_DETECTED_EVENT = 'galaxyTickDetected' as const
+
+export const GALAXY_TICK_DETECTED_CHANNEL = `events:${GALAXY_TICK_DETECTED_EVENT}`
 
 const getFactionScopedChannel = (eventType: string, factionId: string) =>
   `events:${eventType}:faction:${factionId}`
@@ -129,11 +132,22 @@ export type FactionControlThreatChangedPayload = {
   timestamp: string
 }
 
+const GalaxyTickDetectedOutboxPayloadSchema = z.object({
+  startedAt: z.iso.datetime({ offset: true }),
+})
+
+export type GalaxyTickDetectedPayload = {
+  event: typeof GALAXY_TICK_DETECTED_EVENT
+  startedAt: string
+  timestamp: string
+}
+
 export type RealtimePayload =
   | SystemPowerplayUpdatedPayload
   | FactionPresenceChangedPayload
   | FactionStateChangedPayload
   | FactionControlThreatChangedPayload
+  | GalaxyTickDetectedPayload
 
 const trackedFields = new Set<string>(SYSTEM_POWERPLAY_TRACKED_FIELDS)
 
@@ -332,6 +346,25 @@ export const buildFactionControlThreatChangedPublishTarget = (args: {
       threshold: parsedPayload.threshold,
       createdAt: args.createdAt,
     }),
+  }
+}
+
+export const buildGalaxyTickDetectedPublishTarget = (args: {
+  outboxPayload: unknown
+  createdAt: Date | string
+}): { channel: string; payload: GalaxyTickDetectedPayload } | null => {
+  const parsedPayload = GalaxyTickDetectedOutboxPayloadSchema.safeParse(args.outboxPayload)
+  if (!parsedPayload.success) {
+    return null
+  }
+
+  return {
+    channel: GALAXY_TICK_DETECTED_CHANNEL,
+    payload: {
+      event: GALAXY_TICK_DETECTED_EVENT,
+      startedAt: new Date(parsedPayload.data.startedAt).toISOString(),
+      timestamp: timestampFromCreatedAt(args.createdAt),
+    },
   }
 }
 

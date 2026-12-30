@@ -112,3 +112,17 @@ test('parseSseSubscriptionQuery rejects more than 20 factionIds', () => {
 
   assert.match(parsed.error, /factionId/i)
 })
+
+test('parseSseSubscriptionQuery needs no routing key for galaxy ticks', () => {
+  const parsed = parseSseSubscriptionQuery(new URLSearchParams('eventType=galaxyTickDetected'))
+
+  assert.deepEqual(parsed, {
+    success: true,
+    data: {
+      eventType: 'galaxyTickDetected',
+      routingKeyParam: null,
+      routingKeys: ['galaxy'],
+      systemIds: null,
+    },
+  })
+})

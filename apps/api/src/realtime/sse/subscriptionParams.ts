@@ -3,8 +3,10 @@ import {
   FACTION_CONTROL_THREAT_CHANGED_EVENT,
   FACTION_PRESENCE_CHANGED_EVENT,
   FACTION_STATE_CHANGED_EVENT,
+  GALAXY_TICK_DETECTED_EVENT,
   SYSTEM_POWERPLAY_UPDATED_EVENT,
 } from '@elitehub/queue-contracts'
+import { GALAXY_TICK_ROUTING_KEY } from './eventRegistry.js'
 
 const SystemIdSchema = z.array(z.string().min(1)).max(20).optional()
 
@@ -41,7 +43,15 @@ type FactionSubscriptionQuery = {
   systemIds: string[] | null
 }
 
-type SseSubscriptionQuery = PowerplaySubscriptionQuery | FactionSubscriptionQuery
+type GalaxyTickSubscriptionQuery = {
+  eventType: typeof GALAXY_TICK_DETECTED_EVENT
+  routingKeyParam: null
+  routingKeys: string[]
+  systemIds: null
+}
+
+type SseSubscriptionQuery =
+  PowerplaySubscriptionQuery | FactionSubscriptionQuery | GalaxyTickSubscriptionQuery
 
 const dedupeList = (values: string[]) => Array.from(new Set(values))
 
@@ -55,6 +65,18 @@ export const parseSseSubscriptionQuery = (
 ): { success: true; data: SseSubscriptionQuery } | { success: false; error: string } => {
   const eventType = searchParams.get('eventType') ?? undefined
   const systemIds = searchParams.getAll('systemId')
+
+  if (eventType === GALAXY_TICK_DETECTED_EVENT) {
+    return {
+      success: true,
+      data: {
+        eventType,
+        routingKeyParam: null,
+        routingKeys: [GALAXY_TICK_ROUTING_KEY],
+        systemIds: null,
+      },
+    }
+  }
 
   if (eventType === SYSTEM_POWERPLAY_UPDATED_EVENT) {
     const parsed = PowerplaySubscriptionQuerySchema.safeParse({
