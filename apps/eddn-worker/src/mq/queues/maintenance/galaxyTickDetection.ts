@@ -15,10 +15,6 @@ const RECENT_CHANGE_GAP = sql.raw(`interval '4 hours'`)
 
 const HISTORY_WINDOW = sql`(${MAX_TICK_AGE} + ${QUIET_TIME_BEFORE_TICK} + ${RECENT_CHANGE_GAP})`
 
-/**
- * The game does not announce the daily BGS tick, but faction states change only during it.
- * The time of day is not used, because it moves.
- */
 const insertNewGalaxyTick = async () => {
   const result = await db.execute<{ startedAt: string }>(sql`
     WITH changes AS (

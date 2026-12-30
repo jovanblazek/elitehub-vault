@@ -37,10 +37,8 @@ flowchart TD
 
 ## Galaxy Tick Detection
 
-- The daily BGS tick is not announced by the game. Every 2 minutes, a job on the `maintenance` queue looks for it in `factionStateHistory`.
-- A tick is a burst of faction state changes in several systems within a short time, after a period without such a burst.
-- Each detected tick is one row in `galaxyTicks`. `startedAt` is the first state change of the burst, usually 15 to 30 minutes before `detectedAt`. After long maintenance, `startedAt` itself can be 1 to 2 hours too late.
-- The thresholds are constants in `galaxyTickDetection.ts`.
+- Every 2 minutes, a job on the `maintenance` queue looks for a new tick in `factionStateHistory`: a burst of state changes in several systems.
+- The job writes each new tick as a row in `galaxyTicks`.
 
 ## Realtime SSE Pipeline
 
