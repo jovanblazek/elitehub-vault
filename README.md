@@ -81,25 +81,25 @@ Example query (get all conflicts for the faction "Anti Xeno Initiative"):
 
 ```graphql
 query MyQuery {
-  factionByName(name: "Anti Xeno Initiative") {
-    id
-    name
-    factionConflicts {
-      edges {
-        node {
+  factionConflicts(condition: { involvesFactionIds: ["51acfdae-4d60-4ebe-a564-ef65dccad913"] }) {
+    edges {
+      node {
+        id
+        factionWonDays
+        opponentWonDays
+        faction {
           id
-          factionWonDays
-          opponentWonDays
-          opponentFaction {
-            id
-            name
-          }
-          system {
-            name
-          }
+          name
         }
-        cursor
+        opponentFaction {
+          id
+          name
+        }
+        system {
+          name
+        }
       }
+      cursor
     }
   }
 }
@@ -110,43 +110,47 @@ Example response:
 ```json
 {
   "data": {
-    "factionByName": {
-      "id": "51acfdae-4d60-4ebe-a564-ef65dccad913",
-      "name": "Anti Xeno Initiative",
-      "factionConflicts": {
-        "edges": [
-          {
-            "node": {
-              "id": "2d5348b3-df9b-4434-b2f9-b5f165cec523",
-              "factionWonDays": 3,
-              "opponentWonDays": 2,
-              "opponentFaction": {
-                "id": "999be1f9-c035-483c-bb47-a243ee344f9b",
-                "name": "OrioN Navy"
-              },
-              "system": {
-                "name": "LHS 2"
-              }
+    "factionConflicts": {
+      "edges": [
+        {
+          "node": {
+            "id": "2d5348b3-df9b-4434-b2f9-b5f165cec523",
+            "factionWonDays": 3,
+            "opponentWonDays": 2,
+            "faction": {
+              "id": "51acfdae-4d60-4ebe-a564-ef65dccad913",
+              "name": "Anti Xeno Initiative"
             },
-            "cursor": "WyI2NjhkNWYxYWE2IiwiMmQ1MzQ4YjMtZGY5Yi00NDM0LWIyZjktYjVmMTY1Y2VjNTIzIl0="
+            "opponentFaction": {
+              "id": "999be1f9-c035-483c-bb47-a243ee344f9b",
+              "name": "OrioN Navy"
+            },
+            "system": {
+              "name": "LHS 2"
+            }
           },
-          {
-            "node": {
-              "id": "3aaacd25-1dab-4538-b9c0-f83ce8cf5dd4",
-              "factionWonDays": 0,
-              "opponentWonDays": 0,
-              "opponentFaction": {
-                "id": "d1061512-78c8-4bba-80a8-d262a5d6f462",
-                "name": "Noblemen of LHS 475"
-              },
-              "system": {
-                "name": "Crucis Sector VJ-R a4-2"
-              }
+          "cursor": "WyI2NjhkNWYxYWE2IiwiMmQ1MzQ4YjMtZGY5Yi00NDM0LWIyZjktYjVmMTY1Y2VjNTIzIl0="
+        },
+        {
+          "node": {
+            "id": "3aaacd25-1dab-4538-b9c0-f83ce8cf5dd4",
+            "factionWonDays": 0,
+            "opponentWonDays": 0,
+            "faction": {
+              "id": "51acfdae-4d60-4ebe-a564-ef65dccad913",
+              "name": "Anti Xeno Initiative"
             },
-            "cursor": "WyI2NjhkNWYxYWE2IiwiM2FhYWNkMjUtMWRhYi00NTM4LWI5YzAtZjgzY2U4Y2Y1ZGQ0Il0="
-          }
-        ]
-      }
+            "opponentFaction": {
+              "id": "d1061512-78c8-4bba-80a8-d262a5d6f462",
+              "name": "Noblemen of LHS 475"
+            },
+            "system": {
+              "name": "Crucis Sector VJ-R a4-2"
+            }
+          },
+          "cursor": "WyI2NjhkNWYxYWE2IiwiM2FhYWNkMjUtMWRhYi00NTM4LWI5YzAtZjgzY2U4Y2Y1ZGQ0Il0="
+        }
+      ]
     }
   }
 }
@@ -154,10 +158,9 @@ Example response:
 
 The response mirrors the query structure:
 
-- `factionByName` is the top-level field you requested
-- `id` and `name` are returned directly on that faction
-- `factionConflicts.edges` contains related conflict records
-- each `node` contains the conflict fields you asked for, plus nested `opponentFaction` and `system` objects
+- `factionConflicts` is the top-level field you requested
+- `factionConflicts.edges` contains the matching conflict records
+- each `node` contains the conflict fields you asked for, plus nested `faction`, `opponentFaction` and `system` objects
 
 Minimal `curl` example:
 
@@ -166,7 +169,7 @@ Without API key:
 ```bash
 curl https://vault.elitehub.eu/graphql \
   -H "Content-Type: application/json" \
-  -d '{"query":"query MyQuery { factionByName(name: \"Anti Xeno Initiative\") { id name factionConflicts { edges { node { id factionWonDays opponentWonDays opponentFaction { id name } system { name } } cursor } } } }"}'
+  -d '{"query":"query MyQuery { factionConflicts(condition: { involvesFactionIds: [\"51acfdae-4d60-4ebe-a564-ef65dccad913\"] }) { edges { node { id factionWonDays opponentWonDays faction { id name } opponentFaction { id name } system { name } } cursor } } }"}'
 ```
 
 With API key for higher limits:
@@ -175,7 +178,7 @@ With API key for higher limits:
 curl https://vault.elitehub.eu/graphql \
   -H "Content-Type: application/json" \
   -H "X-API-Key: your-api-key" \
-  -d '{"query":"query MyQuery { factionByName(name: \"Anti Xeno Initiative\") { id name factionConflicts { edges { node { id factionWonDays opponentWonDays opponentFaction { id name } system { name } } cursor } } } }"}'
+  -d '{"query":"query MyQuery { factionConflicts(condition: { involvesFactionIds: [\"51acfdae-4d60-4ebe-a564-ef65dccad913\"] }) { edges { node { id factionWonDays opponentWonDays faction { id name } opponentFaction { id name } system { name } } cursor } } }"}'
 ```
 
 ### Realtime SSE Endpoint

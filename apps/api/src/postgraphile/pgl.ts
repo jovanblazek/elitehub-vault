@@ -14,6 +14,8 @@ import { IdToNodeIdPlugin } from './plugins/IdToNodeIdPlugin.js'
 import { FactionsByDistancePlugin } from './plugins/FactionsByDistancePlugin.js'
 import { FactionStatesByDistancePlugin } from './plugins/FactionStatesByDistancePlugin.js'
 import { FactionStateConditionPlugins } from './plugins/FactionStateConditionsPlugin.js'
+import { FactionConflictInvolvesFactionsConditionPlugin } from './plugins/FactionConflictInvolvesFactionsConditionPlugin.js'
+import { FactionConflictStoredSidePlugin } from './plugins/FactionConflictStoredSidePlugin.js'
 import { FactionStateHistoryDefaultOrderPlugin } from './plugins/FactionStateHistoryDefaultOrderPlugin.js'
 import { StationMaxDistanceFromStarConditionPlugin } from './plugins/StationMaxDistanceFromStarConditionPlugin.js'
 import { StationMinLandingPadSizeConditionPlugin } from './plugins/StationMinLandingPadSizeConditionPlugin.js'
@@ -54,6 +56,8 @@ const PGL_Preset: GraphileConfig.Preset = {
     FactionStatesByDistancePlugin,
     ...FactionStateConditionPlugins,
     FactionStateHistoryDefaultOrderPlugin,
+    FactionConflictInvolvesFactionsConditionPlugin,
+    FactionConflictStoredSidePlugin,
     StationMaxDistanceFromStarConditionPlugin,
     StationMinLandingPadSizeConditionPlugin,
     StationServicesConditionPlugin,
