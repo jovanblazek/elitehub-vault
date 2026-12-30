@@ -1,6 +1,7 @@
 import { pgSelect, sql, TYPES } from 'postgraphile/@dataplan/pg'
 import { connection } from 'postgraphile/grafast'
 import { extendSchema, gql } from 'postgraphile/utils'
+import { REFERENCE_ARGS_RULE, referencePositionSql } from '../utils/referencePosition.js'
 
 const RANKED_SYSTEM_LIMIT = 5_000
 
@@ -16,7 +17,13 @@ export const FactionsByDistancePlugin = extendSchema((build) => {
   return {
     typeDefs: gql`
       extend type Query {
-        factionsByDistance(referenceSystemId: UUID!): ${factionConnectionTypeName}
+        """
+        ${REFERENCE_ARGS_RULE}
+        """
+        factionsByDistance(
+          referenceSystemId: UUID
+          referencePosition: PositionInput
+        ): ${factionConnectionTypeName}
       }
     `,
     objects: {
@@ -33,32 +40,17 @@ export const FactionsByDistancePlugin = extendSchema((build) => {
                 identifiers: [],
                 from: {
                   callback: ($select) => {
-                    const referenceSystemId = $select.placeholder(
-                      args.getRaw('referenceSystemId'),
-                      TYPES.uuid
-                    )
+                    const referencePosition = referencePositionSql($select, args)
                     const rankedSystemLimit = sql.literal(String(RANKED_SYSTEM_LIMIT))
 
                     return sql`(
                       with ranked_systems as materialized (
                         select
                           nearby_system.id,
-                          nearby_system.position <-> (
-                            select reference_system.position
-                            from public.systems as reference_system
-                            where reference_system.id = ${referenceSystemId}
-                          ) as __distance
+                          nearby_system.position <-> ${referencePosition} as __distance
                         from public.systems as nearby_system
-                        where exists (
-                          select 1
-                          from public.systems as reference_system
-                          where reference_system.id = ${referenceSystemId}
-                        )
-                        order by nearby_system.position <-> (
-                          select reference_system.position
-                          from public.systems as reference_system
-                          where reference_system.id = ${referenceSystemId}
-                        ), nearby_system.id
+                        where ${referencePosition} is not null
+                        order by nearby_system.position <-> ${referencePosition}, nearby_system.id
                         limit ${rankedSystemLimit}
                       )
                       select ranked_factions.*
