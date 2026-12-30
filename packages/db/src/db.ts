@@ -1,5 +1,8 @@
 import { drizzle } from 'drizzle-orm/node-postgres'
 
+/** PostgreSQL prints a timestamptz in the time zone of the session, so every pool must set this. */
+export const UTC_SESSION_OPTIONS = '-c timezone=UTC'
+
 export type DatabaseConnectionConfig = {
   connectionString: string
 }
@@ -10,5 +13,6 @@ export const createDb = ({ connectionString }: DatabaseConnectionConfig): DbClie
   drizzle({
     connection: {
       connectionString,
+      options: UTC_SESSION_OPTIONS,
     },
   })

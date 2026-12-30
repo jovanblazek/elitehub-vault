@@ -6,7 +6,7 @@ import {
   GALAXY_TICK_DETECTED_EVENT,
   SYSTEM_POWERPLAY_UPDATED_EVENT,
 } from '@elitehub/queue-contracts'
-import { GALAXY_TICK_ROUTING_KEY } from './eventRegistry.js'
+import { GALAXY_TICK_ROUTING_KEY, type RealtimeEventType } from './eventRegistry.js'
 
 const SystemIdSchema = z.array(z.string().min(1)).max(20).optional()
 
@@ -26,32 +26,11 @@ const FactionSubscriptionQuerySchema = z.object({
   systemId: SystemIdSchema,
 })
 
-type PowerplaySubscriptionQuery = {
-  eventType: typeof SYSTEM_POWERPLAY_UPDATED_EVENT
-  routingKeyParam: 'powerId'
+type SseSubscriptionQuery = {
+  eventType: RealtimeEventType
   routingKeys: string[]
   systemIds: string[] | null
 }
-
-type FactionSubscriptionQuery = {
-  eventType:
-    | typeof FACTION_PRESENCE_CHANGED_EVENT
-    | typeof FACTION_STATE_CHANGED_EVENT
-    | typeof FACTION_CONTROL_THREAT_CHANGED_EVENT
-  routingKeyParam: 'factionId'
-  routingKeys: string[]
-  systemIds: string[] | null
-}
-
-type GalaxyTickSubscriptionQuery = {
-  eventType: typeof GALAXY_TICK_DETECTED_EVENT
-  routingKeyParam: null
-  routingKeys: string[]
-  systemIds: null
-}
-
-type SseSubscriptionQuery =
-  PowerplaySubscriptionQuery | FactionSubscriptionQuery | GalaxyTickSubscriptionQuery
 
 const dedupeList = (values: string[]) => Array.from(new Set(values))
 
@@ -71,7 +50,6 @@ export const parseSseSubscriptionQuery = (
       success: true,
       data: {
         eventType,
-        routingKeyParam: null,
         routingKeys: [GALAXY_TICK_ROUTING_KEY],
         systemIds: null,
       },
@@ -96,7 +74,6 @@ export const parseSseSubscriptionQuery = (
       success: true,
       data: {
         eventType: parsed.data.eventType,
-        routingKeyParam: 'powerId',
         routingKeys: dedupeList(parsed.data.powerId),
         systemIds: parsed.data.systemId ? dedupeList(parsed.data.systemId) : null,
       },
@@ -120,7 +97,6 @@ export const parseSseSubscriptionQuery = (
     success: true,
     data: {
       eventType: parsed.data.eventType,
-      routingKeyParam: 'factionId',
       routingKeys: dedupeList(parsed.data.factionId),
       systemIds: parsed.data.systemId ? dedupeList(parsed.data.systemId) : null,
     },

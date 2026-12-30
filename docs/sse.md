@@ -271,7 +271,7 @@ Fields:
 
 ### `galaxyTickDetected`
 
-Emitted once when Vault detects that the daily BGS tick has started. The time is an estimate based on faction state changes that players report, so the event usually arrives 15 to 30 minutes after the start. It can arrive 1 to 2 hours late after long maintenance. Systems do not all update at once, so a single system can change hours after this event.
+Emitted once when Vault detects that the daily BGS tick has started. The time is an estimate based on faction state changes that players report, so the event usually arrives 15 to 30 minutes after the start. After long maintenance, `startedAt` itself can be 1 to 2 hours too late. Systems do not all update at once, so a single system can change hours after this event.
 
 Subscription params:
 

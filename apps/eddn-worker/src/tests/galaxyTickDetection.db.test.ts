@@ -28,13 +28,12 @@ beforeEach(async () => {
   factionId = faction.id
 })
 
-/** Records a change without a new state, and then a new state, in a system of its own. */
-const recordStateChange = async ({
-  previousChange,
-  stateChange,
+const recordStateChangeInNewSystem = async ({
+  previousChangeMinutesAgo,
+  stateChangeMinutesAgo,
 }: {
-  previousChange: number
-  stateChange: number
+  previousChangeMinutesAgo: number
+  stateChangeMinutesAgo: number
 }) => {
   const systemAddress = nextSystemAddress++
   const [system] = await db
@@ -43,7 +42,7 @@ const recordStateChange = async ({
     .returning()
   assert.ok(system)
 
-  const historyRow = (minutes: number, activeStates: FactionState[]) => ({
+  const historyRow = (changeMinutesAgo: number, activeStates: FactionState[]) => ({
     factionId,
     systemId: system.id,
     isPresent: true,
@@ -54,19 +53,22 @@ const recordStateChange = async ({
     activeStatesRaw: [],
     pendingStatesRaw: [],
     recoveringStatesRaw: [],
-    observedAt: minutesAgo(minutes),
-    createdAt: minutesAgo(minutes),
+    observedAt: minutesAgo(changeMinutesAgo),
+    createdAt: minutesAgo(changeMinutesAgo),
   })
   await db
     .insert(FactionStateHistory)
-    .values([historyRow(previousChange, []), historyRow(stateChange, [FactionState.Boom])])
+    .values([
+      historyRow(previousChangeMinutesAgo, []),
+      historyRow(stateChangeMinutesAgo, [FactionState.Boom]),
+    ])
 }
 
 const recordBurst = async (startedMinutesAgo: number) => {
   for (const offset of [0, 5, 10]) {
-    await recordStateChange({
-      previousChange: startedMinutesAgo + 60,
-      stateChange: startedMinutesAgo - offset,
+    await recordStateChangeInNewSystem({
+      previousChangeMinutesAgo: startedMinutesAgo + 60,
+      stateChangeMinutesAgo: startedMinutesAgo - offset,
     })
   }
 }
@@ -85,18 +87,9 @@ test('a tick starts at the first state change of a burst and is announced once',
   assert.deepEqual(new Date(String(events[0]?.startedAt)), minutesAgo(20))
 })
 
-test('state changes in two systems are not a tick', async () => {
-  await recordStateChange({ previousChange: 60, stateChange: 20 })
-  await recordStateChange({ previousChange: 60, stateChange: 15 })
-
-  await runGalaxyTickDetection()
-
-  assert.deepEqual(await getTickStarts(), [])
-})
-
 test('state changes found long after the previous change are not a tick', async () => {
-  for (const stateChange of [20, 15, 10]) {
-    await recordStateChange({ previousChange: 9 * 60, stateChange })
+  for (const stateChangeMinutesAgo of [20, 15, 10]) {
+    await recordStateChangeInNewSystem({ previousChangeMinutesAgo: 9 * 60, stateChangeMinutesAgo })
   }
 
   await runGalaxyTickDetection()

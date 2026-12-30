@@ -1,3 +1,4 @@
+import { UTC_SESSION_OPTIONS } from '@elitehub/db'
 import { postgraphile } from 'postgraphile'
 import { makePgService } from 'postgraphile/adaptors/pg'
 import { PostGraphileAmberPreset } from 'postgraphile/presets/amber'
@@ -77,6 +78,7 @@ const PGL_Preset: GraphileConfig.Preset = {
     makePgService({
       connectionString: env.POSTGRES_CONNECTION_STRING,
       poolConfig: {
+        options: UTC_SESSION_OPTIONS,
         // Grafast's execution timeout cannot cancel a running query
         statement_timeout: EXECUTION_TIMEOUT_MS,
       },

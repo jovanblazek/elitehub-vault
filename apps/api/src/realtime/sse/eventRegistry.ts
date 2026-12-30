@@ -75,7 +75,6 @@ export type RealtimeEventType =
 
 type RealtimeEventSpec = {
   eventType: RealtimeEventType
-  routingKeyParam: 'powerId' | 'factionId' | null
   getChannel: (routingKey: string) => string
   parseRoutingKeyFromChannel: (channel: string) => string | null
   parsePayload: (message: string) => RealtimePayload | null
@@ -124,7 +123,6 @@ const matchesSystemIdFilter = (connection: SseConnectionFilter, payload: Realtim
 const RealtimeEventSpecs: Record<RealtimeEventType, RealtimeEventSpec> = {
   [SYSTEM_POWERPLAY_UPDATED_EVENT]: {
     eventType: SYSTEM_POWERPLAY_UPDATED_EVENT,
-    routingKeyParam: 'powerId',
     getChannel: getSystemPowerplayUpdatedPowerChannel,
     parseRoutingKeyFromChannel: parseRoutingKeyFromChannel('events:systemPowerplayUpdated:power:'),
     parsePayload: (message) => parsePayload(message, SystemPowerplayUpdatedPayloadSchema),
@@ -133,7 +131,6 @@ const RealtimeEventSpecs: Record<RealtimeEventType, RealtimeEventSpec> = {
   },
   [FACTION_PRESENCE_CHANGED_EVENT]: {
     eventType: FACTION_PRESENCE_CHANGED_EVENT,
-    routingKeyParam: 'factionId',
     getChannel: getFactionPresenceChangedFactionChannel,
     parseRoutingKeyFromChannel: parseRoutingKeyFromChannel(
       'events:factionPresenceChanged:faction:'
@@ -144,7 +141,6 @@ const RealtimeEventSpecs: Record<RealtimeEventType, RealtimeEventSpec> = {
   },
   [FACTION_STATE_CHANGED_EVENT]: {
     eventType: FACTION_STATE_CHANGED_EVENT,
-    routingKeyParam: 'factionId',
     getChannel: getFactionStateChangedFactionChannel,
     parseRoutingKeyFromChannel: parseRoutingKeyFromChannel('events:factionStateChanged:faction:'),
     parsePayload: (message) => parsePayload(message, FactionStateChangedPayloadSchema),
@@ -153,7 +149,6 @@ const RealtimeEventSpecs: Record<RealtimeEventType, RealtimeEventSpec> = {
   },
   [FACTION_CONTROL_THREAT_CHANGED_EVENT]: {
     eventType: FACTION_CONTROL_THREAT_CHANGED_EVENT,
-    routingKeyParam: 'factionId',
     getChannel: getFactionControlThreatChangedFactionChannel,
     parseRoutingKeyFromChannel: parseRoutingKeyFromChannel(
       'events:factionControlThreatChanged:faction:'
@@ -164,7 +159,6 @@ const RealtimeEventSpecs: Record<RealtimeEventType, RealtimeEventSpec> = {
   },
   [GALAXY_TICK_DETECTED_EVENT]: {
     eventType: GALAXY_TICK_DETECTED_EVENT,
-    routingKeyParam: null,
     getChannel: () => GALAXY_TICK_DETECTED_CHANNEL,
     parseRoutingKeyFromChannel: (channel) =>
       channel === GALAXY_TICK_DETECTED_CHANNEL ? GALAXY_TICK_ROUTING_KEY : null,
