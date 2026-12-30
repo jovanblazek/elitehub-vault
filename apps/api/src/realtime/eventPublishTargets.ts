@@ -2,10 +2,12 @@ import {
   buildFactionControlThreatChangedPublishTarget,
   buildFactionPresenceChangedPublishTarget,
   buildFactionStateChangedPublishTarget,
+  buildGalaxyTickDetectedPublishTarget,
   buildSystemPowerplayPublishTargets,
   FACTION_CONTROL_THREAT_CHANGED_EVENT,
   FACTION_PRESENCE_CHANGED_EVENT,
   FACTION_STATE_CHANGED_EVENT,
+  GALAXY_TICK_DETECTED_EVENT,
   SYSTEM_POWERPLAY_UPDATED_EVENT,
   type RealtimePayload,
 } from '@elitehub/queue-contracts'
@@ -47,6 +49,14 @@ export const buildPublishTargetsForOutboxRow = (args: {
 
     case FACTION_CONTROL_THREAT_CHANGED_EVENT: {
       const target = buildFactionControlThreatChangedPublishTarget({
+        outboxPayload: args.outboxPayload,
+        createdAt: args.createdAt,
+      })
+      return target ? [target] : []
+    }
+
+    case GALAXY_TICK_DETECTED_EVENT: {
+      const target = buildGalaxyTickDetectedPublishTarget({
         outboxPayload: args.outboxPayload,
         createdAt: args.createdAt,
       })

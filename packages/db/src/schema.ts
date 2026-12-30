@@ -520,6 +520,12 @@ export const SystemFactionControlThreats = pgTable(
   (table) => [index().on(table.factionId), index().on(table.challengerFactionId)]
 )
 
+export const GalaxyTicks = pgTable('galaxyTicks', {
+  id: uuid().primaryKey().defaultRandom(),
+  startedAt: timestamptz().notNull().unique(),
+  detectedAt: timestamptz().notNull().defaultNow(),
+})
+
 export const EventOutbox = pgTable(
   'eventOutbox',
   {

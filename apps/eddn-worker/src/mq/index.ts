@@ -4,6 +4,7 @@ import { createEddnWorker } from './queues/eddn/index.js'
 import {
   createMaintenanceQueue,
   createMaintenanceWorker,
+  scheduleGalaxyTickDetection,
   scheduleHistoryRetention,
 } from './queues/maintenance/index.js'
 import * as Sentry from '@sentry/node'
@@ -14,6 +15,14 @@ export const initMQ = () => {
     logger.error(error, '[EDDN Worker] Failed to register history retention scheduler')
     Sentry.captureException(error, {
       tags: { component: 'bullmq-scheduler', scheduler: 'history-retention' },
+      level: 'error',
+    })
+  })
+
+  scheduleGalaxyTickDetection(maintenanceQueue).catch((error: unknown) => {
+    logger.error(error, '[EDDN Worker] Failed to register galaxy tick detection scheduler')
+    Sentry.captureException(error, {
+      tags: { component: 'bullmq-scheduler', scheduler: 'galaxy-tick-detection' },
       level: 'error',
     })
   })

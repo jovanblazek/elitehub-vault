@@ -187,16 +187,16 @@ curl https://vault.elitehub.eu/graphql \
 
 - an API key in the `X-API-Key` header
 - `eventType=<type>` parameter
-- one or more routing key parameters from table below
+- one or more routing key parameters from table below, except for `galaxyTickDetected`
 
 Supported search params:
 
-| Param       | Required                         | Applies to                                                                     | Notes                                                                                                           |
-| ----------- | -------------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| `eventType` | yes                              | all SSE subscriptions                                                          | One of `systemPowerplayUpdated`, `factionPresenceChanged`, `factionStateChanged`, `factionControlThreatChanged` |
-| `powerId`   | yes for `systemPowerplayUpdated` | powerplay events                                                               | Repeat `1-4` times                                                                                              |
-| `factionId` | yes for faction events           | `factionPresenceChanged`, `factionStateChanged`, `factionControlThreatChanged` | Repeat `1-20` times                                                                                             |
-| `systemId`  | no                               | all SSE subscriptions                                                          | Repeat up to `20` times to further narrow events to specific systems                                            |
+| Param       | Required                         | Applies to                                                                     | Notes                                                                                                                                 |
+| ----------- | -------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `eventType` | yes                              | all SSE subscriptions                                                          | One of `systemPowerplayUpdated`, `factionPresenceChanged`, `factionStateChanged`, `factionControlThreatChanged`, `galaxyTickDetected` |
+| `powerId`   | yes for `systemPowerplayUpdated` | powerplay events                                                               | Repeat `1-4` times                                                                                                                    |
+| `factionId` | yes for faction events           | `factionPresenceChanged`, `factionStateChanged`, `factionControlThreatChanged` | Repeat `1-20` times                                                                                                                   |
+| `systemId`  | no                               | powerplay and faction events                                                   | Repeat up to `20` times to further narrow events to specific systems                                                                  |
 
 Notes:
 
@@ -232,6 +232,7 @@ Supported event types:
 - `factionPresenceChanged`
 - `factionStateChanged`
 - `factionControlThreatChanged`
+- `galaxyTickDetected`
 
 Common error responses:
 

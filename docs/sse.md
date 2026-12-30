@@ -21,7 +21,7 @@ The response is a long-lived HTTP connection with `Content-Type: text/event-stre
 
 ## Subscription Model
 
-Each SSE connection subscribes to exactly one `eventType`, plus one or more routing keys for that event type.
+Each SSE connection subscribes to exactly one `eventType`, plus one or more routing keys for that event type. `galaxyTickDetected` has no routing key.
 
 Supported event types:
 
@@ -29,6 +29,7 @@ Supported event types:
 - `factionPresenceChanged`
 - `factionStateChanged`
 - `factionControlThreatChanged`
+- `galaxyTickDetected`
 
 Search params:
 
@@ -37,7 +38,7 @@ Search params:
 | `eventType` | yes                              | all subscriptions                                                              | 1 value              | Selects which event family the connection receives                  |
 | `powerId`   | yes for `systemPowerplayUpdated` | `systemPowerplayUpdated`                                                       | 1-4 repeated values  | Subscribes to one or more power IDs                                 |
 | `factionId` | yes for faction events           | `factionPresenceChanged`, `factionStateChanged`, `factionControlThreatChanged` | 1-20 repeated values | Subscribes to one or more faction IDs                               |
-| `systemId`  | no                               | all subscriptions                                                              | 0-20 repeated values | Optional allowlist that narrows matching events to specific systems |
+| `systemId`  | no                               | powerplay and faction events                                                   | 0-20 repeated values | Optional allowlist that narrows matching events to specific systems |
 
 Behavior:
 
@@ -82,6 +83,15 @@ curl -N \
   -H "X-API-Key: your-api-key" \
   -H "Accept: text/event-stream" \
   "https://vault.elitehub.eu/realtime/sse?eventType=factionControlThreatChanged&factionId=faction-1"
+```
+
+Galaxy tick:
+
+```bash
+curl -N \
+  -H "X-API-Key: your-api-key" \
+  -H "Accept: text/event-stream" \
+  "https://vault.elitehub.eu/realtime/sse?eventType=galaxyTickDetected"
 ```
 
 ## SSE Wire Format
@@ -258,6 +268,43 @@ Fields:
 - `gap`: influence gap between the controlling faction and the top challenger
 - `threshold`: threshold value used for the threat calculation, currently `0.10`
 - `timestamp`: ISO-8601 timestamp string
+
+### `galaxyTickDetected`
+
+Emitted once when Vault detects that the daily BGS tick has started. The time is an estimate based on faction state changes that players report, so the event usually arrives 15 to 30 minutes after the start. After long maintenance, `startedAt` itself can be 1 to 2 hours too late. Systems do not all update at once, so a single system can change hours after this event.
+
+Subscription params:
+
+- `eventType=galaxyTickDetected`
+
+Payload:
+
+```json
+{
+  "event": "galaxyTickDetected",
+  "startedAt": "2026-02-07T17:43:38.000Z",
+  "timestamp": "2026-02-07T17:58:00.000Z"
+}
+```
+
+Fields:
+
+- `event`: always `galaxyTickDetected`
+- `startedAt`: ISO-8601 timestamp string of the estimated start of the tick
+- `timestamp`: ISO-8601 timestamp string of the detection
+
+The stream does not replay missed events. Query the latest tick each time you connect:
+
+```graphql
+query LatestGalaxyTick {
+  galaxyTicks(first: 1, orderBy: STARTED_AT_DESC) {
+    nodes {
+      startedAt
+      detectedAt
+    }
+  }
+}
+```
 
 ## Consumer Guidance
 

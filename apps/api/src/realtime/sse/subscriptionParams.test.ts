@@ -16,7 +16,6 @@ test('parseSseSubscriptionQuery parses repeated power routing keys and optional 
 
   assert.deepEqual(parsed.data, {
     eventType: 'systemPowerplayUpdated',
-    routingKeyParam: 'powerId',
     routingKeys: ['p1', 'p2'],
     systemIds: ['s1', 's2'],
   })
@@ -36,7 +35,6 @@ test('parseSseSubscriptionQuery parses faction subscriptions', () => {
 
   assert.deepEqual(parsed.data, {
     eventType: 'factionStateChanged',
-    routingKeyParam: 'factionId',
     routingKeys: ['f1', 'f2'],
     systemIds: ['s1'],
   })

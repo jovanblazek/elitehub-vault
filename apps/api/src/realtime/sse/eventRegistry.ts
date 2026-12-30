@@ -3,6 +3,8 @@ import {
   FACTION_CONTROL_THREAT_CHANGED_EVENT,
   FACTION_PRESENCE_CHANGED_EVENT,
   FACTION_STATE_CHANGED_EVENT,
+  GALAXY_TICK_DETECTED_CHANNEL,
+  GALAXY_TICK_DETECTED_EVENT,
   getFactionControlThreatChangedFactionChannel,
   getFactionPresenceChangedFactionChannel,
   getFactionStateChangedFactionChannel,
@@ -51,6 +53,15 @@ const FactionControlThreatChangedPayloadSchema = z.object({
   timestamp: z.string(),
 })
 
+const GalaxyTickDetectedPayloadSchema = z.object({
+  event: z.literal(GALAXY_TICK_DETECTED_EVENT),
+  startedAt: z.string(),
+  timestamp: z.string(),
+})
+
+// Connections are matched to events by routing key, so an event without one needs a fixed value.
+export const GALAXY_TICK_ROUTING_KEY = 'galaxy'
+
 export type SseConnectionFilter = {
   systemIdAllowlist: Set<string> | null
 }
@@ -60,10 +71,10 @@ export type RealtimeEventType =
   | typeof FACTION_PRESENCE_CHANGED_EVENT
   | typeof FACTION_STATE_CHANGED_EVENT
   | typeof FACTION_CONTROL_THREAT_CHANGED_EVENT
+  | typeof GALAXY_TICK_DETECTED_EVENT
 
 type RealtimeEventSpec = {
   eventType: RealtimeEventType
-  routingKeyParam: 'powerId' | 'factionId'
   getChannel: (routingKey: string) => string
   parseRoutingKeyFromChannel: (channel: string) => string | null
   parsePayload: (message: string) => RealtimePayload | null
@@ -106,13 +117,12 @@ const matchesSystemIdFilter = (connection: SseConnectionFilter, payload: Realtim
     return true
   }
 
-  return connection.systemIdAllowlist.has(payload.systemId)
+  return 'systemId' in payload && connection.systemIdAllowlist.has(payload.systemId)
 }
 
 const RealtimeEventSpecs: Record<RealtimeEventType, RealtimeEventSpec> = {
   [SYSTEM_POWERPLAY_UPDATED_EVENT]: {
     eventType: SYSTEM_POWERPLAY_UPDATED_EVENT,
-    routingKeyParam: 'powerId',
     getChannel: getSystemPowerplayUpdatedPowerChannel,
     parseRoutingKeyFromChannel: parseRoutingKeyFromChannel('events:systemPowerplayUpdated:power:'),
     parsePayload: (message) => parsePayload(message, SystemPowerplayUpdatedPayloadSchema),
@@ -121,7 +131,6 @@ const RealtimeEventSpecs: Record<RealtimeEventType, RealtimeEventSpec> = {
   },
   [FACTION_PRESENCE_CHANGED_EVENT]: {
     eventType: FACTION_PRESENCE_CHANGED_EVENT,
-    routingKeyParam: 'factionId',
     getChannel: getFactionPresenceChangedFactionChannel,
     parseRoutingKeyFromChannel: parseRoutingKeyFromChannel(
       'events:factionPresenceChanged:faction:'
@@ -132,7 +141,6 @@ const RealtimeEventSpecs: Record<RealtimeEventType, RealtimeEventSpec> = {
   },
   [FACTION_STATE_CHANGED_EVENT]: {
     eventType: FACTION_STATE_CHANGED_EVENT,
-    routingKeyParam: 'factionId',
     getChannel: getFactionStateChangedFactionChannel,
     parseRoutingKeyFromChannel: parseRoutingKeyFromChannel('events:factionStateChanged:faction:'),
     parsePayload: (message) => parsePayload(message, FactionStateChangedPayloadSchema),
@@ -141,13 +149,21 @@ const RealtimeEventSpecs: Record<RealtimeEventType, RealtimeEventSpec> = {
   },
   [FACTION_CONTROL_THREAT_CHANGED_EVENT]: {
     eventType: FACTION_CONTROL_THREAT_CHANGED_EVENT,
-    routingKeyParam: 'factionId',
     getChannel: getFactionControlThreatChangedFactionChannel,
     parseRoutingKeyFromChannel: parseRoutingKeyFromChannel(
       'events:factionControlThreatChanged:faction:'
     ),
     parsePayload: (message) => parsePayload(message, FactionControlThreatChangedPayloadSchema),
     matchesConnectionFilters: matchesSystemIdFilter,
+    toSseData: (payload) => JSON.stringify(payload),
+  },
+  [GALAXY_TICK_DETECTED_EVENT]: {
+    eventType: GALAXY_TICK_DETECTED_EVENT,
+    getChannel: () => GALAXY_TICK_DETECTED_CHANNEL,
+    parseRoutingKeyFromChannel: (channel) =>
+      channel === GALAXY_TICK_DETECTED_CHANNEL ? GALAXY_TICK_ROUTING_KEY : null,
+    parsePayload: (message) => parsePayload(message, GalaxyTickDetectedPayloadSchema),
+    matchesConnectionFilters: () => true,
     toSseData: (payload) => JSON.stringify(payload),
   },
 }
