@@ -23,6 +23,8 @@ function enumToPgEnum<T extends Record<string, string>>(myEnum: T) {
   return Object.values(myEnum) as [T[keyof T], ...T[keyof T][]]
 }
 
+const timestamptz = () => timestamp({ withTimezone: true })
+
 const citext = customType<{ data: string }>({
   dataType() {
     return 'citext'
@@ -269,9 +271,9 @@ export const Systems = pgTable(
     powerplayStateReinforcement: doublePrecision(),
     powerplayStateUndermining: doublePrecision(),
     // Timestamp of the last EDDN message applied to this system's faction data
-    factionsObservedAt: timestamp({ withTimezone: true }),
-    createdAt: timestamp().notNull().defaultNow(),
-    updatedAt: timestamp().notNull().defaultNow(),
+    factionsObservedAt: timestamptz(),
+    createdAt: timestamptz().notNull().defaultNow(),
+    updatedAt: timestamptz().notNull().defaultNow(),
   },
   (table) => [
     index().on(table.name),
@@ -286,8 +288,8 @@ export const Factions = pgTable('factions', {
   name: citext().notNull().unique(),
   government: FactionGovernmentEnum().notNull(),
   allegiance: AllegianceEnum().notNull(),
-  createdAt: timestamp().notNull().defaultNow(),
-  updatedAt: timestamp().notNull().defaultNow(),
+  createdAt: timestamptz().notNull().defaultNow(),
+  updatedAt: timestamptz().notNull().defaultNow(),
 })
 
 export const SystemFactions = pgTable(
@@ -301,8 +303,8 @@ export const SystemFactions = pgTable(
       .references(() => Factions.id, {
         onDelete: 'cascade',
       }),
-    createdAt: timestamp().notNull().defaultNow(),
-    updatedAt: timestamp().notNull().defaultNow(),
+    createdAt: timestamptz().notNull().defaultNow(),
+    updatedAt: timestamptz().notNull().defaultNow(),
   },
   (table) => [primaryKey({ columns: [table.systemId, table.factionId] })]
 )
@@ -325,8 +327,8 @@ export const FactionStates = pgTable(
     activeStatesRaw: jsonb().default([]).notNull(),
     recoveringStatesRaw: jsonb().default([]).notNull(),
     pendingStatesRaw: jsonb().default([]).notNull(),
-    createdAt: timestamp().notNull().defaultNow(),
-    updatedAt: timestamp().notNull().defaultNow(),
+    createdAt: timestamptz().notNull().defaultNow(),
+    updatedAt: timestamptz().notNull().defaultNow(),
   },
   (table) => [index().on(table.systemId), unique().on(table.factionId, table.systemId)]
 )
@@ -351,9 +353,9 @@ export const FactionStateHistory = pgTable(
     pendingStatesRaw: jsonb(),
     recoveringStatesRaw: jsonb(),
     // EDDN message timestamp (game time)
-    observedAt: timestamp({ withTimezone: true }).notNull(),
+    observedAt: timestamptz().notNull(),
     // Ingestion time, used for ordering
-    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    createdAt: timestamptz().notNull().defaultNow(),
   },
   (table) => [
     check(
@@ -406,8 +408,8 @@ export const FactionConflicts = pgTable(
     opponentStakeStationId: uuid().references(() => Stations.id, {
       onDelete: 'set null',
     }),
-    createdAt: timestamp().notNull().defaultNow(),
-    updatedAt: timestamp().notNull().defaultNow(),
+    createdAt: timestamptz().notNull().defaultNow(),
+    updatedAt: timestamptz().notNull().defaultNow(),
   },
   (table) => [
     unique().on(table.factionId, table.systemId, table.opponentFactionId),
@@ -443,8 +445,8 @@ export const Stations = pgTable(
     landingPadsSmall: smallint().notNull().default(0),
     landingPadsMedium: smallint().notNull().default(0),
     landingPadsLarge: smallint().notNull().default(0),
-    createdAt: timestamp().notNull().defaultNow(),
-    updatedAt: timestamp().notNull().defaultNow(),
+    createdAt: timestamptz().notNull().defaultNow(),
+    updatedAt: timestamptz().notNull().defaultNow(),
   },
   (table) => [
     index().on(table.name),
@@ -457,8 +459,8 @@ export const Stations = pgTable(
 export const PowerplayPowers = pgTable('powerplayPowers', {
   id: uuid().primaryKey().defaultRandom(),
   name: citext().notNull().unique(),
-  createdAt: timestamp().notNull().defaultNow(),
-  updatedAt: timestamp().notNull().defaultNow(),
+  createdAt: timestamptz().notNull().defaultNow(),
+  updatedAt: timestamptz().notNull().defaultNow(),
 })
 
 export const SystemPowerplayPowers = pgTable(
@@ -485,8 +487,8 @@ export const PowerplayConflicts = pgTable(
       .notNull()
       .references(() => PowerplayPowers.id, { onDelete: 'cascade' }),
     conflictProgress: doublePrecision().notNull(),
-    createdAt: timestamp().notNull().defaultNow(),
-    updatedAt: timestamp().notNull().defaultNow(),
+    createdAt: timestamptz().notNull().defaultNow(),
+    updatedAt: timestamptz().notNull().defaultNow(),
   },
   (table) => [unique().on(table.systemId, table.powerId)]
 )
@@ -499,8 +501,8 @@ export const ApiKeys = pgTable('apiKeys', {
   isActive: boolean().notNull().default(true),
   rpmLimit: integer().notNull().default(60),
   maxSseConnections: integer().notNull().default(3),
-  createdAt: timestamp().notNull().defaultNow(),
-  updatedAt: timestamp().notNull().defaultNow(),
+  createdAt: timestamptz().notNull().defaultNow(),
+  updatedAt: timestamptz().notNull().defaultNow(),
 })
 
 export const SystemFactionControlThreats = pgTable(
@@ -513,7 +515,7 @@ export const SystemFactionControlThreats = pgTable(
     challengerFactionId: uuid().references(() => Factions.id, { onDelete: 'set null' }),
     gap: doublePrecision(),
     isThreatened: boolean().notNull().default(false),
-    updatedAt: timestamp().notNull().defaultNow(),
+    updatedAt: timestamptz().notNull().defaultNow(),
   },
   (table) => [index().on(table.factionId), index().on(table.challengerFactionId)]
 )
@@ -525,7 +527,7 @@ export const EventOutbox = pgTable(
     eventType: text().notNull(),
     aggregateId: uuid(),
     payload: jsonb().notNull().default({}),
-    createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    createdAt: timestamptz().notNull().defaultNow(),
   },
   (table) => [
     index().on(table.createdAt),
