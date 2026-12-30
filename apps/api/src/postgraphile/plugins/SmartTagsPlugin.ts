@@ -130,6 +130,18 @@ const smartTagsConfig: Parameters<typeof jsonPgSmartTags>[0] = {
           behavior: '+orderBy',
         },
       },
+      'galaxyTicks.startedAt': {
+        tags: {
+          behavior: 'filterType:range',
+        },
+      },
+    },
+    constraint: {
+      'galaxyTicks.galaxyTicks_startedAt_unique': {
+        tags: {
+          behavior: '-query:resource:single',
+        },
+      },
     },
     procedure: {
       refresh_system_faction_control_threat: {
