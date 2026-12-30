@@ -25,7 +25,9 @@ import {
 } from './plugins/SystemPopulationConditionPlugin.js'
 import { SystemPowerplayStateConditionPlugin } from './plugins/SystemPowerplayStateConditionPlugin.js'
 import { SystemsFactionStatesFilterRefPlugin } from './plugins/SystemsFactionStatesFilterRefPlugin.js'
+import { PositionInputPlugin } from './plugins/PositionInputPlugin.js'
 import { StationsByDistancePlugin } from './plugins/StationsByDistancePlugin.js'
+import { SystemDistanceFromPositionPlugin } from './plugins/SystemDistanceFromPositionPlugin.js'
 import { SystemsByDistancePlugin } from './plugins/SystemsByDistancePlugin.js'
 import * as Sentry from '@sentry/node'
 import { defaultMaskError } from 'postgraphile/grafserv'
@@ -50,6 +52,8 @@ const PGL_Preset: GraphileConfig.Preset = {
     DeprecatedEnumValuesPlugin,
     SystemsFactionStatesFilterRefPlugin,
     TargetedConditionsPlugin,
+    PositionInputPlugin,
+    SystemDistanceFromPositionPlugin,
     FactionsByDistancePlugin,
     FactionStatesByDistancePlugin,
     ...FactionStateConditionPlugins,

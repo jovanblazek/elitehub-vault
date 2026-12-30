@@ -1,6 +1,7 @@
 import { pgSelect, sql, TYPES } from 'postgraphile/@dataplan/pg'
 import { connection } from 'postgraphile/grafast'
 import { extendSchema, gql } from 'postgraphile/utils'
+import { REFERENCE_ARGS_RULE, referencePositionSql } from '../utils/referencePosition.js'
 
 export const SystemsByDistancePlugin = extendSchema((build) => {
   const systemsResource = build.pgResources.systems
@@ -14,7 +15,13 @@ export const SystemsByDistancePlugin = extendSchema((build) => {
   return {
     typeDefs: gql`
       extend type Query {
-        systemsByDistance(referenceSystemId: UUID!): ${systemConnectionTypeName}
+        """
+        ${REFERENCE_ARGS_RULE}
+        """
+        systemsByDistance(
+          referenceSystemId: UUID
+          referencePosition: PositionInput
+        ): ${systemConnectionTypeName}
       }
     `,
     objects: {
@@ -31,28 +38,13 @@ export const SystemsByDistancePlugin = extendSchema((build) => {
                 identifiers: [],
                 name: 'systems_by_distance',
               })
-              const referenceSystemId = $systems.placeholder(
-                args.getRaw('referenceSystemId'),
-                TYPES.uuid
-              )
+              const referencePosition = referencePositionSql($systems, args)
 
-              $systems.where(sql`
-                exists (
-                  select 1
-                  from public.systems as reference_system
-                  where reference_system.id = ${referenceSystemId}
-                )
-              `)
+              $systems.where(sql`${referencePosition} is not null`)
               $systems.orderBy({
                 attribute: 'position',
                 callback: (attributeExpression) => [
-                  sql`(
-                    ${attributeExpression} <-> (
-                      select reference_system.position
-                      from public.systems as reference_system
-                      where reference_system.id = ${referenceSystemId}
-                    )
-                  )`,
+                  sql`(${attributeExpression} <-> ${referencePosition})`,
                   TYPES.float,
                   false,
                 ],

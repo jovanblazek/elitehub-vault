@@ -1,6 +1,7 @@
 import { pgSelect, sql, TYPES } from 'postgraphile/@dataplan/pg'
 import { connection } from 'postgraphile/grafast'
 import { extendSchema, gql } from 'postgraphile/utils'
+import { REFERENCE_ARGS_RULE, referencePositionSql } from '../utils/referencePosition.js'
 
 export const StationsByDistancePlugin = extendSchema((build) => {
   const stationsResource = build.pgResources.stations
@@ -14,7 +15,13 @@ export const StationsByDistancePlugin = extendSchema((build) => {
   return {
     typeDefs: gql`
       extend type Query {
-        stationsByDistance(referenceSystemId: UUID!): ${stationConnectionTypeName}
+        """
+        ${REFERENCE_ARGS_RULE}
+        """
+        stationsByDistance(
+          referenceSystemId: UUID
+          referencePosition: PositionInput
+        ): ${stationConnectionTypeName}
       }
     `,
     objects: {
@@ -31,27 +38,16 @@ export const StationsByDistancePlugin = extendSchema((build) => {
                 identifiers: [],
                 from: {
                   callback: ($select) => {
-                    const referenceSystemId = $select.placeholder(
-                      args.getRaw('referenceSystemId'),
-                      TYPES.uuid
-                    )
+                    const referencePosition = referencePositionSql($select, args)
 
                     return sql`(
                       select
                         station.*,
-                        nearby_system.position <-> (
-                          select reference_system.position
-                          from public.systems as reference_system
-                          where reference_system.id = ${referenceSystemId}
-                        ) as __distance
+                        nearby_system.position <-> ${referencePosition} as __distance
                       from public.systems as nearby_system
                       join public.stations as station
                         on station."systemId" = nearby_system.id
-                      where exists (
-                        select 1
-                        from public.systems as reference_system
-                        where reference_system.id = ${referenceSystemId}
-                      )
+                      where ${referencePosition} is not null
                     )`
                   },
                 },
